@@ -37,6 +37,16 @@ describe('combat', () => {
     expect(s.players.map((p) => p.fame)).toEqual([8000, 8000]);
   });
 
+  it('zero ATK vs zero ATK: both survive (Rulebook v1.0 §6)', () => {
+    let s = arena();
+    const a = place(s, 1, 'SBX-008', 'field');
+    const b = place(s, 0, 'SBX-008', 'field');
+    s.defs['SBX-008'] = { ...s.defs['SBX-008'], atk: 0 };
+    s = act(toBattle(s), 1, { type: 'declareAttack', attacker: a, target: b });
+    expect([s.cards[a].zone, s.cards[b].zone]).toEqual(['field', 'field']);
+    expect(s.players.map((p) => p.fame)).toEqual([8000, 8000]);
+  });
+
   it('attack vs defense: higher ATK destroys without damage; lower ATK takes the difference', () => {
     let s = arena();
     const strong = place(s, 1, 'SBX-011', 'field'); // 2400

@@ -6,7 +6,7 @@ Three categories, kept separate on purpose:
 - **Prototype proposal**: chosen by the dev team so the alpha can run. Configurable, not canon. Needs approval.
 - **Open**: unresolved. Not implemented; nothing invented.
 
-Source: `design-archive/DIVA_WARS_Master_Game_Design.md` (MGD) §1–15.
+Sources: `design-archive/DIVA_WARS_Master_Game_Design.md` (MGD) §1–15, and Brandon's v2.0 handoff in `design-archive/v2.0-handoff/`, whose **Official Rulebook v1.0** (RB) is the approved baseline and supersedes the MGD where they differ. Rows marked *RB v1.0* are confirmed by it.
 
 ## Established (from the creator)
 
@@ -34,10 +34,10 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 | P5 | First player skips first draw and first Battle Phase | on | MGD §4 |
 | P6 | First player chosen by the seeded RNG | random | MGD §4 |
 | P7 | Normal summon or set once per turn | 1 | MGD §4 |
-| P8 | Tributes: Lv1–4 none, Lv5–6 one, Lv7+ two; tributes go to GY | table | MGD §4 |
+| P8 | Tributes: Lv1–4 none, Lv5–6 one, Lv7–8 two, Lv9–10 three, Lv11–12 special (not Normal Summonable); tributes go to the Hall of Fame | table | *RB v1.0* §5 |
 | P9 | Five Diva zones per player | 5 | MGD §4 |
-| P10 | Hand limit at End Phase; player chooses discards | 6 | MGD §4 |
-| P11 | Combat math (atk/atk, atk/def, ties, no piercing, direct attack only into an empty field) | — | MGD §4 Combat |
+| P10 | Hand limit at own End Phase; player chooses discards | 7 | *RB v1.0* §2 |
+| P11 | Combat math (atk/atk, atk/def, ties, zero vs zero both survive, no piercing, direct attack only into an empty field) | — | *RB v1.0* §6 |
 | P12 | One attack per Diva per Battle Phase | 1 | MGD §4 |
 | P13 | Position change once per turn; not on summon turn; not after attacking. Flip summon counts as the change | — | MGD §4 |
 | P14 | Win by opposing Fame 0; lose on a mandatory draw from an empty deck; concede loses; both 0 at once is a draw | — | MGD §3 |

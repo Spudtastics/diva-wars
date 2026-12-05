@@ -80,14 +80,15 @@ function HowTo({ back }: { back: () => void }) {
       <h2>Summoning</h2>
       <ul>
         {r.tributeTable.map((row, i) => (
-          <li key={i}>Level {i === 0 ? 1 : r.tributeTable[i - 1].maxLevel + 1}{row.maxLevel < 99 ? `–${row.maxLevel}` : '+'}: {row.tributes === 0 ? 'no tribute' : `tribute ${row.tributes} of your Divas`}</li>
+          <li key={i}>Level {i === 0 ? 1 : r.tributeTable[i - 1].maxLevel + 1}–{row.maxLevel}: {row.tributes === 0 ? 'no tribute' : `tribute ${row.tributes} of your Divas`}</li>
         ))}
+        <li>Level {r.tributeTable[r.tributeTable.length - 1].maxLevel + 1}+: special summoning only (not in this build).</li>
         <li><b>Summon</b> places a Diva face-up in attack position. <b>Set</b> places it face-down in defense position.</li>
         <li>From the next turn, change a Diva’s position once per turn (not after it attacked), or flip summon a set Diva.</li>
       </ul>
       <h2>Combat</h2>
       <ul>
-        <li><b>Attack vs attack:</b> higher ATK wins; the loser is destroyed and its controller loses the difference in Fame. Equal ATK destroys both.</li>
+        <li><b>Attack vs attack:</b> higher ATK wins; the loser is destroyed and its controller loses the difference in Fame. Equal ATK destroys both (unless both are 0 ATK: both survive).</li>
         <li><b>Attack vs defense:</b> if ATK beats DEF the defender is destroyed (no Fame lost). If ATK is lower, the attacker’s controller loses the difference.</li>
         <li><b>Direct attack</b> is only possible when your rival controls no Divas.</li>
         <li>Face-down Divas are revealed when attacked.</li>

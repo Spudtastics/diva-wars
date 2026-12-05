@@ -2,6 +2,20 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow the alpha milestones.
 
+## [0.2.1] — 2026-12-05
+
+### Added
+- Brandon's v2.0 developer handoff (Official Rulebook v1.0, GDD v2.0, card database v2.0, engine spec, test cases, artwork manifest, roadmap, decision register) archived byte-for-byte in `design-archive/v2.0-handoff/`. The game does not load it; every card in it is still marked "audit required", so play stays on the sandbox cards.
+- First public deployment on Render (`render.yaml`).
+
+### Changed
+- Ruleset `alpha-0.2.1-rulebook-v1.0` follows the approved Rulebook v1.0 where it differs from the old prototype values:
+  - Hand limit 7 (was 6).
+  - Tributes: Lv7–8 two, Lv9–10 three; Lv11–12 cannot be Normal Summoned (was: Lv7+ two).
+  - Zero ATK vs zero ATK: both survive (was: both destroyed).
+  - The discard pile is shown as the **Hall of Fame (HOF)** (was "Graveyard").
+- Tests: 51 (new: Rulebook tribute table, zero-vs-zero combat; hand-limit test updated to 7).
+
 ## [0.2.0] — 2026-12-04
 
 ### Added

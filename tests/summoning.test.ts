@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_RULES, tributesRequired } from '../src/engine/rules.ts';
 import { applyAction, getLegalActions } from '../src/engine';
 import { act, newGame, place } from './helpers';
 
@@ -77,6 +78,13 @@ describe('normal and tribute summoning', () => {
     const s0 = newGame();
     const c = place(s0, 1, 'SBX-001', 'hand');
     expect(applyAction(s0, { actor: 1, action: { type: 'normalSummon', card: c, tributes: [], position: 'attack' } }).ok).toBe(false);
+  });
+
+  it('uses the Rulebook v1.0 tribute table: 0/1/2/3, and none for Level 11+', () => {
+    const t = (lv: number) => tributesRequired(lv, DEFAULT_RULES);
+    expect([1, 4, 5, 6, 7, 8, 9, 10].map(t)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+    expect(t(11)).toBe(Infinity);
+    expect(t(12)).toBe(Infinity);
   });
 
   it('respects a configured tribute table', () => {

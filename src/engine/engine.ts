@@ -174,7 +174,7 @@ function perform(s: GameState, actor: PlayerId, a: Action): void {
     case 'discard':
       me.hand.splice(me.hand.indexOf(a.card), 1);
       toGraveyard(s, a.card);
-      log(s, `${me.name} discards ${name(a.card)} to the hand limit.`);
+      log(s, `${me.name} discards ${name(a.card)} to the hand limit (to the Hall of Fame).`);
       if (me.hand.length <= s.config.handLimit) {
         s.pending = null;
         passTurn(s);
@@ -295,10 +295,10 @@ function resolveAttack(s: GameState, attackerId: string, targetId: string | null
       } else if (ad.atk < td.atk) {
         destroy(s, attackerId);
         damage(s, me, td.atk - ad.atk);
-      } else {
+      } else if (ad.atk > 0) {
         destroy(s, attackerId);
         destroy(s, targetId);
-      }
+      } else log(s, 'Neither Diva falls.'); // Rulebook §6: zero vs zero both survive
     } else if (ad.atk > td.def) destroy(s, targetId);
     else if (ad.atk < td.def) damage(s, me, td.def - ad.atk);
     else log(s, 'Neither Diva falls.');

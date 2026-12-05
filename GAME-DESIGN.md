@@ -1,6 +1,6 @@
 # Game Design — Alpha 0.2 Sandbox Ruleset
 
-This document describes the rules **as implemented** in ruleset `alpha-0.1-sandbox`. They come from the prototype baseline in the designer's Master Game Design document (`design-archive/`, §4), are labeled there as proposals, and are configurable in `src/engine/rules.ts`. For what is established, proposed or open, see [DECISIONS.md](DECISIONS.md).
+This document describes the rules **as implemented** in ruleset `alpha-0.2.1-rulebook-v1.0`. They follow the approved Official Rulebook v1.0 (`design-archive/v2.0-handoff/`) where it covers them, the older prototype baseline otherwise, and are configurable in `src/engine/rules.ts`. For what is established, proposed or open, see [DECISIONS.md](DECISIONS.md).
 
 ## Concept
 
@@ -8,7 +8,7 @@ Two performers duel for the Crown. Each summons Divas onto their stage and battl
 
 ## Zones
 
-Per player: deck, hand, 5 Diva zones, graveyard (GY). Support zones, the Stage zone, the extra deck, banished cards and Hall of Fame are not active in this build.
+Per player: deck, hand, 5 Diva zones, Hall of Fame (HOF, the public discard pile). Support zones, the Stage zone, the Extra Deck and the Silent Void are not active in this build.
 
 ## Setup
 
@@ -25,7 +25,7 @@ Per player: deck, hand, 5 Diva zones, graveyard (GY). Support zones, the Stage z
 | Main 1 | Normal summon or set (once per turn), change positions, flip summon. |
 | Battle | Attack. Not available on turn 1. Optional. |
 | Main 2 | As Main 1, sharing the once-per-turn summon. Only reachable from Battle. |
-| End | If hand > 6, discard (player's choice) down to 6. Turn passes. |
+| End | If hand > 7, discard (player's choice) down to 7. Turn passes. |
 
 From Main 1 a player may go to Battle or end the turn. From Battle they may go to Main 2 or end the turn.
 
@@ -35,10 +35,12 @@ From Main 1 a player may go to Battle or end the turn. From Battle they may go t
 |---|---|
 | 1–4 | 0 |
 | 5–6 | 1 |
-| 7+ | 2 |
+| 7–8 | 2 |
+| 9–10 | 3 |
+| 11–12 | Special procedure only (not in this build) |
 
 - **Summon**: face-up, attack position. **Set**: face-down, defense position. Both use the one normal summon per turn.
-- Tributes are your own Divas on the field and go to the GY. Tributed zones free up for the new Diva.
+- Tributes are your own Divas on the field and go to the Hall of Fame. Tributed zones free up for the new Diva.
 - A summon needs a free zone after tributes.
 
 ## Positions
@@ -53,7 +55,7 @@ Each face-up attack-position Diva may attack once per Battle Phase.
 |---|---|
 | Attack, higher ATK | Target destroyed. Target's controller loses the difference. |
 | Attack, lower ATK | Attacker destroyed. Attacker's controller loses the difference. |
-| Attack, equal ATK | Both destroyed. No Fame lost. |
+| Attack, equal ATK | Both destroyed. No Fame lost. If both have 0 ATK, both survive. |
 | Defense, ATK > DEF | Target destroyed. No Fame lost (no piercing). |
 | Defense, ATK < DEF | Nothing destroyed. Attacker's controller loses the difference. |
 | Defense, ATK = DEF | Nothing happens. |

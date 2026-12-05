@@ -1,0 +1,3871 @@
+{
+  "schemaVersion": "2.0.0",
+  "game": "DIVA WARS",
+  "set": "Generation I Encore",
+  "asOf": "2026-12-04",
+  "status": "audit_required_not_executable",
+  "elements": {
+    "fire": {
+      "icon": "flame",
+      "identity": "power, passion, offense"
+    },
+    "water": {
+      "icon": "blue wave",
+      "identity": "flow, healing, control"
+    },
+    "earth": {
+      "icon": "amber mountain",
+      "identity": "strength, defense, stability"
+    },
+    "wind": {
+      "icon": "turquoise tornado",
+      "identity": "speed, evasion, mobility"
+    },
+    "light": {
+      "icon": "gold starburst",
+      "identity": "purity, support, empowerment"
+    },
+    "shadow": {
+      "icon": "purple crescent",
+      "identity": "deception, negation, disruption"
+    },
+    "lightning": {
+      "icon": "purple bolt",
+      "identity": "burst, multi-strike, overload"
+    },
+    "spirit": {
+      "icon": "blue full-body spirit",
+      "identity": "soul, revival, connection"
+    },
+    "time": {
+      "icon": "blue hourglass",
+      "identity": "delay, reset, manipulation"
+    },
+    "chaos": {
+      "icon": "magenta galaxy",
+      "identity": "unpredictable effects, risk/reward"
+    }
+  },
+  "cards": [
+    {
+      "id": "DW01-001",
+      "name": "Whitney Houston",
+      "title": "The Voice",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 8,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 3500,
+      "defense": 3000,
+      "status": "conflict_review",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "When a Song is activated, gain 500 ATK until end of turn (early version); tribute 1 Spirit or Water Diva. Later artwork changes effects; review.",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_front_in_the_same_o.png",
+      "rawArtworkTranscription": "SS ——————— ae ei Es A\n[DIVA / EFFECT]\n#) Once per turn, you can activate one of these effects:\ne Add 1 “Song” card from your Deck to your hand. 4 ? 5\n4| Target 1 Diva card in your GY; Special Summon it, but its effects are Se fag\nnegated until the end of this turn. | |\n“T will always love you.”\npK ATK 3500 DEF 30008\n| DWO01-001\"S,, SDIVA WARS GENERATION © ge\". Wg “LEGENDARY DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-002",
+      "name": "Madonna",
+      "title": "Queen of Pop",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 8,
+      "elements": [
+        "light",
+        "lightning"
+      ],
+      "atk": 3200,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Copy one Diva effect on field until end of turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Special Summon a Diva from GY; it cannot attack this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "If no other Diva controlled, gain 700 ATK",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_styled_like_dot_div.png",
+      "rawArtworkTranscription": "DIVA / EFFECT]\nI| Once per turn, you can activate one of these effects: f\n© Copy the effect of 1 Diva card on the field until the end of this turn. {\nSpecial Summon 1 Diva card from your GY, but it cannot attack this turn. Af\n¢ If you control no other Diva cards, this card gains 700 ATK. = )\n“Vogue.”\nN (ATK 3200 DEF 2800)\\§\nDA Re NN DES ae Te Re ya eT al\nDWO01-002°8., “DIVA WARS = GENERATION si” 4g. “85. ge LEGENDARY DIVA.\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-003",
+      "name": "Aretha Franklin",
+      "title": "Queen of Soul",
+      "type": "diva",
+      "collection": "legendary",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-004",
+      "name": "Tina Turner",
+      "title": "Queen of Rock",
+      "type": "diva",
+      "collection": "legendary",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-005",
+      "name": "Mariah Carey",
+      "title": "The Whistle Queen",
+      "type": "diva",
+      "collection": "legendary",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-006",
+      "name": "Céline Dion",
+      "title": "The Eternal Heart",
+      "type": "diva",
+      "collection": "legendary",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-007",
+      "name": "Cher",
+      "title": "The Immortal",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 8,
+      "elements": [
+        "time",
+        "lightning"
+      ],
+      "atk": 2900,
+      "defense": 3000,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_collectible_trading_card_style_p.png",
+      "rawArtworkTranscription": "DIVA / EFFECT]\n_ Once per turn, you can activate one of these effects:\n© Once per Duel, if this card would be destroyed, it is not destroyed 99\nand you recover 1500 LP. : |\n\n@ Skip your opponent’s next Battle Phase. a\n\n@ If you control a “Song” card, you can Special Summon 1 Diva card\n\nBe tom. YouriGY: aia Ss a ae BS ces\n_DWO1-007 DIVA WARS — GENERATION f° LEGENDARY DIVA |\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-008",
+      "name": "Dolly Parton",
+      "title": "The Golden Heart",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 7,
+      "elements": [
+        "earth",
+        "light"
+      ],
+      "atk": 2400,
+      "defense": 3200,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_style_artwo.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT\nOnce per turn, you can activate one of these effects:\n@ Gain 1000 LP (Life Points). ,\n@ A Diva you control cannot be destroyed by battle this turn. =< F\n@ Add 1 “Song” card from your Deck to your hand. —\"\nI\\ “Spread a little love.” ers\nie ATK 2400 DEF 3200);\nER IRE Sa Dnaga gig WARREN SE. ary eines cere rereeecre\nDWO1-008/# §-DIVA WARS — GENERATION I yet\" LEGENDARY DIVA |\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-009",
+      "name": "Stevie Nicks",
+      "title": "The Enchantress",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 7,
+      "elements": [
+        "shadow",
+        "time"
+      ],
+      "atk": 2600,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_collectible_trading_card_style_i.png",
+      "rawArtworkTranscription": "2 LUE) ER MBL EE ETE StS EZ\n[DIVA / EFFECT]\nOnce per turn, you can activate one of these effects: A\n@ Take control of 1 opponent’s Diva card until the end of this turn. © © | k\ne Return 1 “Song” card from your GY to your hand. \\bad/\n@ If you control a “Song” card, this card cannot be targeted by card === jf\n\neffects this turn.\n\n“Rhiannon rides again.”\n\n_DW01-009 y°*. DIVA WARS — GENERATION 1.) jigs\" 80\" LEGENDARY DIVA |\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-010",
+      "name": "Britney Spears",
+      "title": "The Pop Princess",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 7,
+      "elements": [
+        "light",
+        "lightning"
+      ],
+      "atk": 2800,
+      "defense": 2200,
+      "status": "conflict_review",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_vibrant_detailed_trading_card_style_illustratio.png",
+      "rawArtworkTranscription": "N\\A lO ant 7 © en eee ~The\nDIVA / EFFECT]\n\nOnce per turn, you can activate one of these effects: )\n@ This card can attack twice during this turn’s Battle Phase. g o 9\n@ Target 1 opponent’s Diva card; it loses 800 ATK until the end of this turn. Bins\n\nBH} @ Add 1 “Song” card from your Deck to your hand. ol\n\nI| “Zhe stage belongs to me.”\n\nN é ATK 2800 DEF 2200);\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-011",
+      "name": "Beyoncé",
+      "title": "The Golden Empress",
+      "type": "diva",
+      "collection": "legendary",
+      "level": 8,
+      "elements": [
+        "fire",
+        "water"
+      ],
+      "atk": 3300,
+      "defense": 2900,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Gain 1000 ATK this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Protect one controlled Diva from effect destruction this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Search a Song or Stage",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "During End Phase return a Diva from GY to hand",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_illustration_a_glos.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT] ¢\nOnce per turn, you can activate one of these effects: e $ , i 2\n@ This card gains 1000 ATK until the end of this turn. \\———— fe |\n@ Target 1 Diva card you control; it cannot be destroyed by card effects this turn.\n@ Add 1 “Song” or “Stage” card from your Deck to your hand.\n@ During your End Phase, you can return 1 Diva card from your GY to your hand.\n“Bow to the Empress.”\nDW01-01 1) 8s DIVA WARS — GENERATION I Siu” “9S SLEGENDARY. DIVA. |\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-012",
+      "name": "Lady Gaga",
+      "title": "Mother Monster",
+      "type": "diva",
+      "collection": "legendary",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-013",
+      "name": "Ella Fitzgerald",
+      "title": "The First Lady of Song",
+      "type": "diva",
+      "collection": "founding",
+      "level": 6,
+      "elements": [
+        "spirit",
+        "wind"
+      ],
+      "atk": 2200,
+      "defense": 2600,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "If controlling a Song, gain 600 ATK this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Search Jazz or Classic Song",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "When Song activated, increase one Diva DEF by 800 this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_collectible_trading_card_style_image_a.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT] ;\nOnce per turn, you can activate one of these effects: ee]\n@ If you control a “Song” card, this card gains 600 ATK until the end of bad /;\nthis turn. —_—_\n@ Add 1 “Jazz” or “Classic” Song card from your Deck to your hand.\n#} @ Once per turn, when a Song card is activated, you can increase 1 Diva card's DEF F\nby by 800 until the end of the turn.\n“Scat, swing, and let the music fly.” XK 7200 DEF 7600\n‘DWO01-013)% { {DIVA WARS — GENERATION 80 98\" oo DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-014",
+      "name": "Billie Holiday",
+      "title": "Lady Day",
+      "type": "diva",
+      "collection": "founding",
+      "level": 5,
+      "elements": [
+        "shadow",
+        "spirit"
+      ],
+      "atk": 1900,
+      "defense": 2400,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_glossy_collectible_card_in_the.png",
+      "rawArtworkTranscription": "DIVA / EFFECT\n\nOnce per turn, you can activate one of these effects: wii\n\n@ Target 1 opponent’s Diva card; it cannot attack until the end of this turn. ess\n\n@ Ifa “Jazz” or “Blues” Song card is in your GY, this card gains 800 ATK.\n\n@ Once per turn, when this card is destroyed, you can Special Summon 1 Level 4 or\nlower Diva card from your GY.\n\n“The blues was my story, and I sang it anyway.”\n\n<DWO1-014 «DIVA WARS — GENERATION [yas 98 8M DIVA,\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-015",
+      "name": "Nina Simone",
+      "title": "The High Priestess",
+      "type": "diva",
+      "collection": "founding",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-016",
+      "name": "Etta James",
+      "title": "The Soul Flame",
+      "type": "diva",
+      "collection": "founding",
+      "level": 6,
+      "elements": [
+        "fire",
+        "spirit"
+      ],
+      "atk": 2300,
+      "defense": 1700,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_diva_wars_trading_card_style_illustrati.png",
+      "rawArtworkTranscription": "EE EE MEAD AE EERE ES”\n[DIVA / EFFECT] r\nOnce per turn, you can activate one of these effects: 4 $ } i ?\n@ This card gains 800 ATK until the end of this turn. —\n@ Ifa “Soul” or “Blues” Song card is in your GY, you can return 1 Diva card\nfrom your GY to your hand.\n@ Once per Duel, when this card would be destroyed, you can banish 1 Song\ncard from your GY instead.\n“At last... the blues heard me.” K 7300 1700\n|» DW01-016 sy DIVA WARS — GENERATION If 4: 88 ¢ 5 R89 “a. DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-017",
+      "name": "Diana Ross",
+      "title": "The Supreme",
+      "type": "diva",
+      "collection": "founding",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-018",
+      "name": "Donna Summer",
+      "title": "Queen of Disco",
+      "type": "diva",
+      "collection": "founding",
+      "level": 5,
+      "elements": [
+        "lightning",
+        "light"
+      ],
+      "atk": 2200,
+      "defense": 1800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_glossy_fantasy_trading_card_sty.png",
+      "rawArtworkTranscription": "a © — LAE a Tw MT SRE ESE A SEO \\4\nDIVA / EFFECT\nOnce per turn, you can activate one of these effects: sli\n@ All “Disco” or “Dance” Song cards in your GY gain 500 ATK. —,\n@ You can make 1 Diva card you control attack twice this turn.\n@ If a “Disco,” “Dance,” or “Pop” Song card is in your GY, you can Special Summon\n1 Level 4 or lower Diva card from your GY.\n“I feel love... and the beat goes on.”\nsDWO1-018'» | DIVA WARS — GENERATION I) /.¥i0 U6, SMB Se Diva\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-019",
+      "name": "Janis Joplin",
+      "title": "The Wild Soul",
+      "type": "diva",
+      "collection": "founding",
+      "level": 4,
+      "elements": [
+        "fire",
+        "wind"
+      ],
+      "atk": 1900,
+      "defense": 1000,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_diva_wars_trading_card_in_the_sa.png",
+      "rawArtworkTranscription": "DIVA / EFFECT\nOnce per turn, you can activate one of these effects:\n@ All “Rock” or “Blues” Divas you control gain 700 ATK until the end of this turn. <~~~—\n@ You can discard 1 card; destroy 1 Spell or Trap card on the field.\n@ If this card is sent to the GY, you can add 1 “Rock” or “Blues” Song card from your\nDeck to your hand.\n“Freedom, music... and a little bit of madness.”\n| es (ATK 1900 DEF 1000)\nDW01-019 _ DIVA WARS — GENERATION I me Wy ee at Ta ie f : 7 __ DIVA’\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-020",
+      "name": "Patsy Cline",
+      "title": "The Heartbroken Angel",
+      "type": "diva",
+      "collection": "founding",
+      "level": 4,
+      "elements": [
+        "earth",
+        "water"
+      ],
+      "atk": 1400,
+      "defense": 2000,
+      "status": "conflict_review",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_illustration_a_gla.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT\n\nOnce per turn, you can activate one of these effects: \\hi/\n@ This card cannot be destroyed by battle this turn. <a\n@ Recover 1 Diva card from your GY to your hand.\n\n@ All “Country” Song cards you control gain 600 DEF until the end of this turn.\n\n“Crazy for loving you...\n\nbut that’s just the way I am.” ATK 1400 DEF 2000\nes Vt » of WT, » = \"\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-021",
+      "name": "Barbra Streisand",
+      "title": "The Timeless Voice",
+      "type": "diva",
+      "collection": "founding",
+      "level": 6,
+      "elements": [
+        "time",
+        "spirit"
+      ],
+      "atk": 2400,
+      "defense": 2700,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_illustration_ornat.png",
+      "rawArtworkTranscription": "DIVA / EFFECT] 7\nOnce per turn, you can activate one of these effects: ai\n@ Negate the activation of 1 Spell or Trap card, and if you do, add that card to your Tae |\n@ Special Summon 1 Level 4 or lower Diva card from your GY.\n@ All “Ballad” or “Broadway” Divas you control gain 800 ATK and 800 DEF until the\nend of this turn.\n“Music has the power to stop time...\nand make us feel forever.” ATK 2 40 0 DEF 2700\nDWO1-021 4% DIVA WARS = GENERATION [12895 15h 8° Dival\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-022",
+      "name": "Gloria Gaynor",
+      "title": "The Survivor",
+      "type": "diva",
+      "collection": "founding",
+      "level": 4,
+      "elements": [
+        "earth",
+        "light"
+      ],
+      "atk": 1600,
+      "defense": 1900,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Banish a GY card instead of destruction of allied Diva",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Recover Diva from GY to hand",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "If controlling Disco or Dance Diva, gain 700 ATK this turn and Special Summon Level 4 or lower Diva from hand",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-023",
+      "name": "Cyndi Lauper",
+      "title": "The Queen of Chaos",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 5,
+      "elements": [
+        "chaos",
+        "lightning"
+      ],
+      "atk": 2100,
+      "defense": 1700,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_colorful_trading_card_style_ill.png",
+      "rawArtworkTranscription": "DIVA / EFFECT +,\nOnce per turn, you can activate one of these effects:\n@ Shuffle 1 card from your hand into your Deck; draw 2 cards. ——~\n@ Target 1 card on the field; until the end of this turn, its effects are negated.\n@ If you control a “Pop,” “New Wave,” or “Dance” Diva, you can Special Summon 1\nLevel 4 or lower Diva from your hand or GY.\n“Girls just want to have fun...\nand a little chaos too!” ATK 2100 DEF 1700)\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-024",
+      "name": "Pat Benatar",
+      "title": "The Heartbreaker",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 6,
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "atk": 2500,
+      "defense": 1800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_collectible_card_design_in_the.png",
+      "rawArtworkTranscription": "DIVA / EFFECT]\n\nOnce per turn, you can activate one of these effects:\n\n@ This card gains 800 ATK until the end of this turn. a\n\n@ Inflict 500 damage to your opponent for each “Rock” or “New Wave” Diva you\ncontrol.\n\n@ If this card destroys a card by battle, you can Special Summon 1 Level 4 or lower —\nDiva from your GY. ae Se\n\n“Hit me with your best shot!” ATK 2 5 0 0 DEF 1 800\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-025",
+      "name": "Annie Lennox",
+      "title": "The Dream Weaver",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 6,
+      "elements": [
+        "chaos",
+        "time"
+      ],
+      "atk": 2300,
+      "defense": 2500,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_illustration_a_vivi.png",
+      "rawArtworkTranscription": "DIVA / EFFECT ¥¥;\nOnce per turn, you can activate one of these effects:\n@ Choose 1 face-up card on the field; its effects are negated until the end of this turn. — |\n@ Look at the top 3 cards of your Deck; add 1 to your hand and place the rest on the bottom\nof your Deck in any order. 7\n@ If you control another “New Wave” or “Synthpop” Diva, you can Special Summon 1 Level 4\nor lower Diva from your GY. — i\n“In the space between dreams... F\nI write a different ending.”\nN phil hth <ATK 2300 DEF 2500),\nDW01-025'<# DIVA WARS — GENERATION I a SD gM ARE DIVAN,\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-026",
+      "name": "Bonnie Tyler",
+      "title": "The Eclipse Queen",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 5,
+      "elements": [
+        "fire",
+        "shadow"
+      ],
+      "atk": 2400,
+      "defense": 1600,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_game_card_design.png",
+      "rawArtworkTranscription": "5: ilies PC ae ee Teas vy ESS DS EE Ae! S\n[DIVA / EFFECT a ¥p\nOnce per turn, you can activate one of these effects:\n\n@ Destroy 1 face-up card on the field. ———s |\n@ If a Diva you control would be destroyed by battle or card effect, it is not destroyed\nand its DEF becomes 0 until the end of this turn.\n@ If you control a “Rock” or “Power Ballad” Diva, this card gains 800 ATK until the\nend of this turn. a ts. BS\n“T’ll be holding on through the darkness... 4\nuntil the light returns!” ATK 2 400 DEF 1 600\nDWO01-026 «* DIVA WARS = GENERATION I) 2 0k 8 2 DIVA\\\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-027",
+      "name": "Janet Jackson",
+      "title": "Commander of Rhythm",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 7,
+      "elements": [
+        "earth",
+        "lightning"
+      ],
+      "atk": 2900,
+      "defense": 2500,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_image_a_vibrant_hi.png",
+      "rawArtworkTranscription": "DIVA / EFFECT]\nOnce per turn, you can activate one of these effects:\n@ Special Summon 1 Level 4 or lower “Rhythm” Diva from your hand or GY. ——\n@ All “Rhythm” Divas you control gain 600 ATK, and cannot be targeted by your\nopponent's card effects until the end of this turn.\n@ Take control of 1 face-up monster your opponent controls until the end of this turn, but\nit cannot attack.\n“It’s a new generation...\nand we’re in formation!”\nN ATK 2900 DEF 2500\nDWO1-027/«# DIVA WARS — GENERATION |) wii 1) gs » DIVAY,\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-028",
+      "name": "Kate Bush",
+      "title": "The Mystic Oracle",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 6,
+      "elements": [
+        "spirit",
+        "time"
+      ],
+      "atk": 2000,
+      "defense": 2700,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_illustrated_trading_card_style_image_a.png",
+      "rawArtworkTranscription": "DIVA / EFFECT! Ve\n\nOnce per turn, you can activate one of these effects:\n\n@ Look at the top 3 cards of your Deck, reveal 1 and add it to your hand, then place\nthe rest on the bottom of your Deck in any order.\n\n@ Choose 1 face-up card on the field; its effects are negated until the end of your\nopponent’s next turn.\n\n@ When your opponent activates a card or effect (Quick Effect): you can delay its\nactivation until the end of the next turn. ’\n\n“Beyond the veil of time...\n\nN I can see what’s coming. ATK 2000 DEF 2700\nDWO1-028'<# <DIVA WARS — GENERATION T 2 2) 898 Divay\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-029",
+      "name": null,
+      "title": null,
+      "type": "diva",
+      "collection": "1980s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "unresolved",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-030",
+      "name": "Belinda Carlisle",
+      "title": "The Heavenly Heart",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 4,
+      "elements": [
+        "light",
+        "wind"
+      ],
+      "atk": 1600,
+      "defense": 1800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_card_illustration_in_the_diva_wa.png",
+      "rawArtworkTranscription": "a. OD ILA oe [a _ te hy\n[DIVA / EFFECT] - ¥P\nOnce per turn, you can activate one of these effects:\n\n@ Special Summon 1 Level 4 or lower Diva from your hand or GY. _— |\n\n@ This turn, Diva cards you control cannot be targeted by your opponent’s card _\neffects. !\n\n@ If you control 2 or more “Pop” or “New Wave” Divas, draw 1 card.\n\n“Heaven is a place... 7 5 ' L\nand the beat takes me there.”\n\n|S < ATK 1600 DEF 1800);\n\nDWO0i-030'<* -DIVA WARS — GENERATION | 2 wh\" 9) © 80S DIVA.\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-031",
+      "name": null,
+      "title": null,
+      "type": "diva",
+      "collection": "1980s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "unresolved",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-032",
+      "name": "Kim Wilde",
+      "title": "The Neon Rebel",
+      "type": "diva",
+      "collection": "1980s",
+      "level": 4,
+      "elements": [
+        "lightning",
+        "fire"
+      ],
+      "atk": 1700,
+      "defense": 1400,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_illustration_a_vibr.png",
+      "rawArtworkTranscription": "DIVA / EFFECT] ¥p\nOnce per turn, you can activate one of these effects: :\n@ This turn, this card can attack twice. —— |\n@ If you control a “Song” Card, this card gains 600 ATK until the end of this turn.\n@ When a “Song” Card is activated: you can add 1 Level 4 or lower “New Wave”\nDiva from your Deck to your hand.\nKids in America... | a =e ee\nwe were born to run.” ATK 1700 DEF 1400\nDWO1=032'<#\" DIVA’ WARS= GENERATION 1) y PD RE Ms ARE DIVAL\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-033",
+      "name": "Alanis Morissette",
+      "title": "The Wrathful Soul",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 6,
+      "elements": [
+        "fire",
+        "spirit"
+      ],
+      "atk": 2500,
+      "defense": 1900,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_fantasy_trading_card_illustration_orna.png",
+      "rawArtworkTranscription": "DIVA / EFFECT] xy Fy\nOnce per turn, you can activate one of these effects:\n@ When a Diva you control is targeted by an opponent’s card effect: negate —)\nthat effect, then inflict 500 damage to your opponent.\n@ Target 1 Diva in your GY (Graveyard): Special Summon it, but its effects are negated\nuntil the end of this turn.\n@ If this Diva is destroyed: you can add 1 “Song” Card from your Deck to your hand.\n“All the anger, all the tears... a i 5\nit all makes me stronger.” ATK 2 500 DEF 1900\nDWO1=033/<¥ DIVA WARS — GENERATION | Pail 15g) S898 Diva.\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-034",
+      "name": "Shania Twain",
+      "title": "The Wild Queen",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 7,
+      "elements": [
+        "earth",
+        "fire"
+      ],
+      "atk": 2800,
+      "defense": 2400,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_glossy_fantasy_trading_card_illustrati.png",
+      "rawArtworkTranscription": "DIVA / EFFECT] med Fy\nOnce per turn, you can activate one of these effects:\n@ All Diva you control gain 500 ATK until the end of this turn. —_\n@ If you control another Country or Earth Diva, this card can attack all\nopponent’s Divas once each this turn.\n@ When this card destroys a Diva by battle: add 1 “Song” Card from your Deck\ntolyour, hand. “i a ee\n“Let’s go, girls... f\nthe wild hearts alt in.”\nN ATK 2800 DEF 2400),\nDWO1=034)<\" DIVA WARS = GENERATION TP awiliet h 2 o 6 °8 DIVA\\:\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-035",
+      "name": "Gwen Stefani",
+      "title": "The Riot Princess",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 5,
+      "elements": [
+        "chaos",
+        "lightning"
+      ],
+      "atk": 2200,
+      "defense": 1700,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Negate and banish opposing Trap",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Randomly negate opposing effect or prevent damage from it",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "When allied Chaos or Lightning card destroys Diva in battle, search Song",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_glossy_trading_card_style_illustration.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT]\n| Once per turn, you can activate one of these effects:\n) © Target 1 Trap Card your opponent controls: negate its effect, and if you do, banish\"it:\n@ When your opponent activates a card effect (Quick Effect): you can make the effect\nresolve randomly as one of these: negate it, or you take no damage from it.\n@ If a card you control with a Chaos or Lightning Element destroys a Diva by battle: ;\nyou can add 1 “Song” Card from your Deck to your hand.\n“A little chaos, a little glamour... q\nthat’s how we start a riot.”\n( ATK 2200 DEF 1700)\nDW01-035' + “DIVA\\WARS — GENERATION I « ; . p DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-036",
+      "name": "Lauryn Hill",
+      "title": "The Soul Prophet",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 7,
+      "elements": [
+        "spirit",
+        "earth"
+      ],
+      "atk": 2600,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_illustration_a_dram.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT] marcy ip\nOnce per turn, you can activate one of these effects:\n@ Resurrection: Target 1 “Diva” in your GY; Special Summon it, but its ——\neffects are negated until the end of this turn.\n@ Soul Sacrifice: Send 1 “Diva” you control to the GY; add 1 “Song” Card from your\nDeck to your hand, and gain 500 Life Points.\n@ Graveyard Flow: If a “Diva” is sent from the field to your GY: you can place 1 “Song”\nCard from your GY on the top of your Deck.\n“A higher purpose, a deeper truth... —. J q\nthe soul always finds its way.” ATK 2600 DEF 2800\nDW01-036. 3% ‘DIVA WARS — GENERATION 4 2) 2° 4 og fon A yz DIVA\nc a +9 pe -s ox ae oe thats by =\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-037",
+      "name": "Toni Braxton",
+      "title": "The Broken Heart",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 6,
+      "elements": [
+        "water",
+        "shadow"
+      ],
+      "atk": 2200,
+      "defense": 2600,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_glossy_collectible_card_art_in.png",
+      "rawArtworkTranscription": "Dy RD PPA Oa 2 ve Se pi ane NN LW\n[DIVA / EFFECT] mney Fy.\nOnce per turn, you can activate one of these effects:\n\n@ Life peor RHOn Target 1 Hee monster your opponent controls; ——)\ngain Life Points equal to its ATK, then destroy it.\n@ Heartbreak Aura: All facesup) monsters your opponent controls lose\n_ 300 ATK and DEF until the End Phase. A\n@ If this Diva is destroyed: you can Special Summon 1 “Toni Braxton”\nfrom your Deck, except “Toni Braxton: The Broken Heart”. {\n“Unbreak my heart...”\nN ATK 2200 DEF 2600);\nDw01-037, D .DIVA WARS = GENERATION I Wd at \\ eal! ake al DIVA,\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-038",
+      "name": "Björk",
+      "title": "The Architect of Reality",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 6,
+      "elements": [
+        "chaos",
+        "time"
+      ],
+      "atk": 2100,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_neon_fantasy_trading_card_illus.png",
+      "rawArtworkTranscription": "NS a Se Se\n[DIVA / EFFECT] Eseiey Fy\nOnce per turn, you can activate one of these effects:\n\n@ Reality Shift: Target 1 face-up Diva on the field; it becomes a different —)\nElement of your choice until the End Phase, and its effect is negated.\n@ Time Distortion: Place 1 “Time Counter” on a card on the field (max 2).\nWhile it has a Time Counter, its effects are delayed until the next End Phase.\n@ Human Behaviour (Once per Duel): Transform 1 card in your hand or GY into j\na “Song” Card, and add it to your hand.\n“Human behaviour... —\n4, ”\nRei apeieiea ATK 2100 DEF 2800\nDW0i#038'<# <DIVA'WARS = GENERATION Ty) wk ® 2 gi 0/82. SAS DIVA.\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-039",
+      "name": "Dolores O’Riordan",
+      "title": "The Banshee",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 6,
+      "elements": [
+        "spirit",
+        "wind"
+      ],
+      "atk": 2400,
+      "defense": 2100,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_vibrant_collectible_card_artwor.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT] a, Vp\nOnce per turn, you can activate one of these effects: —\n@ Sonic Cry: Target 1 face-up Diva your opponent controls; negate its effects\nuntil the End Phase, and it loses 500 ATK.\n@ Zombie Awakening: You can Special Summon 1 Diva from your GY, but its\neffects are negated until the End Phase.\n@ Howl of the Wind: Return 1 Spell or Trap Card your opponent controls to the hand. |\n“Zombie awakening... jhe\nin your head.”\nN ATK 2400 DEF 2100\nDW0i#039)<¥ <DIVA'WARS = GENERATION Ty wolk® 3 2 gi) 88 SASDIva\\,\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-040",
+      "name": "Aaliyah",
+      "title": "The Silent Angel",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 5,
+      "elements": [
+        "shadow",
+        "wind"
+      ],
+      "atk": 2000,
+      "defense": 2300,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_high_contrast_hyper_real_fantasy_trad.png",
+      "rawArtworkTranscription": "f [DIVA / EFFECT]\n‘ | Once per turn, you can activate one of these effects: 1\n) @ Try fae If a “Diva” you control would be destroyed, you can banish this\ncard from your GY instead, and that “Diva” is not descrayed ]\n@ Silent Strike: During your opponent’s turn, you can Quick Effect; et 1\n. face-up card they enrol) reece it to the hand. nae\n® el’s Veil: Once per turn, target 1 “Diva” you control; it cannot be eted 1\neee Gopenenseatd effects “until the End. Phase. Mats\n“Try again...” Cate 2000 DEF 23008\n( ATK 2000 DEF 2300}\nDW017040 DIVA\\WARS = GENERATION I ’y a . p DIVA):\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-041",
+      "name": "Missy Elliott",
+      "title": "The Rhythm Alchemist",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 6,
+      "elements": [
+        "lightning",
+        "chaos"
+      ],
+      "atk": 2500,
+      "defense": 2200,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-042",
+      "name": "Sarah McLachlan",
+      "title": "The Celestial Guardian",
+      "type": "diva",
+      "collection": "1990s",
+      "level": 5,
+      "elements": [
+        "light",
+        "spirit"
+      ],
+      "atk": 1700,
+      "defense": 2600,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-043",
+      "name": "Christina Aguilera",
+      "title": "The Voice of Rebellion",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 8,
+      "elements": [
+        "fire",
+        "spirit"
+      ],
+      "atk": 3200,
+      "defense": 2600,
+      "status": "recovered_draft",
+      "signatureAbility": "Fighter",
+      "effects": [
+        {
+          "text": "Fighter: allied Diva gains 1000 ATK until End Phase and battle destruction protection this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Break the Chains: negate opposing face-up card until End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Rebel’s Roar: when allied Diva destroyed outside Damage Step, Special Summon differently named Diva from GY, effects negated until End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_illustratio.png",
+      "rawArtworkTranscription": "VS SE a) LY a SAAS AONB. 2 a\n[DIVA / EFFECT]\n| Once per turn, you can activate one of these effects:\n%) @ Fighter: Target 1 “Diva” you control; it gains 1000 ATK until the End Phase,\nand it cannot be destroyed by battle this turn.\n@ Break the Chains: Target 1 face-up card your opponent controls; negate its effects\nuntil the End Phase.\n4) @ Rebel’s Roar: If a “Diva” you control is destroyed (except during the Damage Step),\nyou can Special Summon 1 “Diva” from your GY with a different name, but its effects\nare negated until the End Phase.\n‘T’m a fighter... _\na and I’m not going down.” << ATK 3200 DEF 2600)\n»DW01-043'+¥ DIVA WARS = GENERATION I y “5 . Ae ~ DIVA.\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-044",
+      "name": "P!nk",
+      "title": "The Unbreakable",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 7,
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "atk": 2900,
+      "defense": 2400,
+      "status": "recovered_draft",
+      "signatureAbility": "So What",
+      "effects": [
+        {
+          "text": "So What: at 2000 or less LP gain 1000 ATK until End Phase and battle protection",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Unbreakable Spirit: pay 1000 LP instead of destruction",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Raise the Ceiling: attack twice during Battle Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_vibrant_illustrated_trading_card_in_the_same_div.png",
+      "rawArtworkTranscription": "( {DIVA / EFFECT] |\n#' Once per turn, you can activate one of these effects: |\n} © So What: If you have 2000 or less Life Points, this card gains 1000 ATK until the j\nEnd Phase, and it cannot be destroyed by battle this turn.\n@ Unbreakable put When this card would be destroyed by battle or a card effect,\n. you can pay 1000 Life Points instead.\n@ Raise the Ceiling: During your Battle Phase, this card can attack up to 2 times. |\n“So Cerf - A\nI’m still standing.” ZATK 2900 DEF 2400%\na ATK 2900 DEF 2400}\nb: DW01=044) <6 <DIVA'WARS = GENERATION I a § NO DIVAS\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-045",
+      "name": "Rihanna",
+      "title": "The Storm Empress",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 8,
+      "elements": [
+        "water",
+        "lightning"
+      ],
+      "atk": 3100,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": "Umbrella",
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": "Protection and storm attacks; Thunder & Rain should require another allied Water or Lightning Diva.",
+      "sourceArtwork": "a_vibrant_high_detail_trading_card_style_illustra.png",
+      "rawArtworkTranscription": "(([DIVA / EFFECT] = aC ED\nOnce per turn, you can activate one of these effects: : A\n@ Umbrella: When a “Diva” you control would be destroyed by battle or a card 7\neffect, you can negate that destruction and gain 500 Life Points.\n@ Storm Surge: Target up to 2 cards on the field; return them to the hand.\n@ Thunder & Rain: If you control a WATER or LIGHTNING “Diva,” this card gains 4\n500 ATK, and your opponent cannot activate card effects in response to this card’s\nattacks this turn. Pe |\n“Under my umbrella... eee\nen ATK 3100 DEF 2800)\nDWO 12045) ¥\" “DIVA'WARS = GENERATION T 9 a= 99). 0 NR RB ESDIVAY\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-046",
+      "name": "Avril Lavigne",
+      "title": "The Fallen Rebel",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 5,
+      "elements": [
+        "shadow",
+        "chaos"
+      ],
+      "atk": 2200,
+      "defense": 1800,
+      "status": "recovered_draft",
+      "signatureAbility": "Complicated",
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": "Trap disruption and negation; Rebel Strike should negate activation before destruction.",
+      "sourceArtwork": "a_highly_detailed_trading_card_style_fantasy_rock.png",
+      "rawArtworkTranscription": "i [DIVA / EFFECT] :\n#| Once per turn, you can activate one of these effects: ]\n) @ Complicated: Target 1 face-up card your opponent controls; negate its effects\n: until the End Phase. 4 4 ag a j\n@ Rebel Strike: If a Trap Card is activated, you can destroy that card, then inflict\n. 500 damage to your opponent.\n@ Skater’s Advantage: If you control no other “Diva,” this card gains 700 ATK ;\nuntil the End Phase.\n“It’s not that complicated...” .\n4 ATK 2200 DEF 1800}\nb-DWO1=046).¥° <DIVA'WARS = GENERATION T 9 wih f° 95! 9 SSO DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-047",
+      "name": "Amy Lee",
+      "title": "The Fallen Seraph",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 7,
+      "elements": [
+        "shadow",
+        "spirit"
+      ],
+      "atk": 2700,
+      "defense": 3000,
+      "status": "recovered_draft",
+      "signatureAbility": "Bring Me to Life",
+      "effects": [],
+      "designNotes": "Resurrection and graveyard manipulation; Haunted Echo terminology and triggered Fallen Seraph need review.",
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-048",
+      "name": "Alicia Keys",
+      "title": "The Keeper of Harmony",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 7,
+      "elements": [
+        "earth",
+        "spirit"
+      ],
+      "atk": 2600,
+      "defense": 2900,
+      "status": "recovered_draft",
+      "signatureAbility": "No One",
+      "effects": [
+        {
+          "text": "No One: target allied Diva, heal 1000 LP and protect from battle destruction this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Harmony: all allied Divas gain 500 ATK/DEF until End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Keeper’s Blessing: with two or more different element Divas, Special Summon Level 5 or lower Diva from GY",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_illustration_full_c.png",
+      "rawArtworkTranscription": "( {DIVA / EFFECT] |\n#' Once per turn, you can activate one of these effects: q\n) @ No One: Target 1 “Diva” you control; restore 1000 Life Points, and it cannot\n‘ be destroyed by battle this turn. j\n@ Harmony: All “Diva” you control gain 500 ATK/DEF until the End Phase.\ni © Keeper’s Blessing: If you control 2 or more different Element “Diva,” you can\nSpecial Summon 1 Level 5 or lower “Diva” from your GY. i\nUa one er ne 6 =\nwhat we build together.” J\ni ATK 2600 DEF 2900)\nB DW01=048)<¥° <DIVA\"WARS'=GENERATIONT 2 wi. * 53 0S UNS SOSA DIVA'S\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-049",
+      "name": "Kelly Clarkson",
+      "title": "The Breakaway Valkyrie",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 6,
+      "elements": [
+        "wind",
+        "fire"
+      ],
+      "atk": 2500,
+      "defense": 2100,
+      "status": "recovered_draft",
+      "signatureAbility": "Stronger",
+      "effects": [
+        {
+          "text": "Stronger: if targeted by attack or effect this turn, gain 1000 ATK until End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Breakaway: remove restriction or negate effect preventing allied Diva attacking this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Valkyrie’s Return: if destroyed, Special Summon self next Standby Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_illustrated_trading_card_style_design.png",
+      "rawArtworkTranscription": "We ee ee a IER a) ES\n[DIVA / EFFECT] |\n@| Once per turn, you can activate one of these effects:\n) © Stronger: If this card would be destroyed Deg aie or a card effect, it is not\nq destroyed, and it gains 1000 ATK until the End Phase. I\n@ Breakaway: Target 1 “Diva” you control; return it to the hand, then you can\n; Special Summon 1 “Diva” from your hand with a different name.\n@ Valkyrie Ascent: If you have 2000 or less Life Points, this card gains 800 ATK, ;\ncan attack twice this turn, and is unaffected by your opponent’s card effects. ;\ntf ie be stronger... E\nthis time.”\n\\ <ATK 2500 DEF 2100\"\nDW 1-049 <¥° <DIVA'WARS = GENERATIONT 2 4 2). 8 ROLADIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-050",
+      "name": "Nelly Furtado",
+      "title": "The Shapeshifter",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 5,
+      "elements": [
+        "wind",
+        "chaos"
+      ],
+      "atk": 2100,
+      "defense": 2000,
+      "status": "recovered_draft",
+      "signatureAbility": "I’m Like a Bird",
+      "effects": [],
+      "designNotes": "Element switching and evasion; clarify one or both elements and include all ten.",
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-051",
+      "name": "Amy Winehouse",
+      "title": "The Midnight Soul",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 6,
+      "elements": [
+        "shadow",
+        "time"
+      ],
+      "atk": 2400,
+      "defense": 2500,
+      "status": "recovered_draft",
+      "signatureAbility": "Back to Black",
+      "effects": [
+        {
+          "text": "Back to Black: place Midnight Counter on opposing Diva; destroy at opponent next End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Soul Revival: sacrifice Diva to revive destroyed allied Diva",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Time After Time: once per duel recover Diva from GY to hand and gain 500 ATK/DEF",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_trading_card_style_fantasy_illustration.png",
+      "rawArtworkTranscription": "eS a a Se} \\ ae, 4\n\n¢ (DIVA / EFFECT] |\n\n@| Once per turn, you can activate one of these effects: i\n) @ Back to Black: Target 1 “Diva” your opponent controls; place a Midnight Counter\n\n‘ on it. During your opponent's next End Phase, destroy that card. j\n@ Soul Revival: If a “Diva” you control is destroyed, you can sacrifice 1 “Diva”;\n\n‘ Special Summon the destroyed “Diva” from your GY. j\n\n@ Time After Time: Once per Duel, you can return 1 “Diva” from your GY to your }\n\nhand, then this card gains 500 ATK/DEF. i\n“Back to black... : ~ -\n\na there’s no turning back. Y 4 ATK 2400 DEF 2500\"\nE-DWO1=051'.¥° <DIVA'WARS = GENERATIONS i), * F982 § SOEEDIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-052",
+      "name": "Fergie",
+      "title": "The Duchess of Gold",
+      "type": "diva",
+      "collection": "2000s",
+      "level": 5,
+      "elements": [
+        "light",
+        "lightning"
+      ],
+      "atk": 2300,
+      "defense": 1700,
+      "status": "recovered_draft",
+      "signatureAbility": "Glamorous",
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": "Resource generation and Song combos; Gold Rush activation limit.",
+      "sourceArtwork": "a_highly_detailed_colorful_fantasy_trading_card_i.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT] |\n| Once per turn, you can activate one of these effects: q\n) @ Glamorous: Add 1 Bone” Card from your Deck to your hand, then you can\nSpecial Summon 1 Level 4 or lower “Diva” from your hand. ]\n@ Duchess Command: If you control 2 or more “Diva” Cards, this card gains\nj 500 ATK, and your “Song” Cards cannot be negated this turn. j\n@ Gold Rush: When a “Song” Card is activated: You can draw 1 card, then ;\nyou can add 1 “Diva” from your GY to your hand.\n“Glamorous... P\nq we bring the heat. y 4 ATK 2300 DEF 1700\nE-DWO1=052°<¥\" <DIVA\"WARS'=GENERATIONI 2 4 * #25) US RE@DIVA\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-053",
+      "name": "Adele",
+      "title": "The Sovereign of Sorrow",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 8,
+      "elements": [
+        "water",
+        "spirit"
+      ],
+      "atk": 3000,
+      "defense": 3200,
+      "status": "recovered_draft",
+      "signatureAbility": "Rolling in the Deep",
+      "effects": [
+        {
+          "text": "Rolling in the Deep: opposing Diva loses 1000 ATK/DEF until End Phase; banish instead if destroyed this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Sovereign’s Embrace: prevent allied Diva destruction and heal 1000 LP",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Soul Revival: once per duel revive Diva, effects negated until end of next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-054",
+      "name": "Taylor Swift",
+      "title": "The Mistress of Eras",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 8,
+      "elements": [
+        "time",
+        "chaos"
+      ],
+      "atk": 3200,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": "Reputation",
+      "effects": [
+        {
+          "text": "Reputation: negate opposing Diva until End Phase and gain 800 ATK",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Eras Shift: once per duel change to any two elements until end of turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Time Rewind: return self to hand instead of destruction then Special Summon Diva from hand; printed ignores restrictions, flagged",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_game_card.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT] |\n| Once per turn, you can activate one of these effects: ]\ni ) @ Reputation: Target 1 “Diva” your opponent controls; negate its effects until\nthe End Phase, and this card gains 800 ATK.\n@ Eras Shift: Once per Duel, you can change this card’s Element to any 2 q\nElements of your choice until the end of your turn.\n@4 @ Time Rewind: If this card would be destroyed by battle or a card effect, you\ncan return it to the hand instead, then you can Special Summon 1 “Diva” from ]\nyour hand, ignoring its Summoning restrictions. :\nf, “Reputation... # -\nb- DWO01=054><¥\" <DIVA‘WARS = GENERATION I #14 * 54 EIR SS DIVA S\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-055",
+      "name": "Katy Perry",
+      "title": "The Prism Pharaoh",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 7,
+      "elements": [
+        "light",
+        "fire"
+      ],
+      "atk": 2800,
+      "defense": 2500,
+      "status": "recovered_draft",
+      "signatureAbility": "Dark Horse",
+      "effects": [
+        {
+          "text": "Dark Horse: banish opposing Diva until End Phase",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Prism Power: gain 500 ATK per distinct controlled element, max 1500, until end of turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Pharaoh’s Light: destroy Spell or Trap then search Prism or Diva",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_poster_in_t.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT] |\n! Once per turn, you can activate one of these effects: q\n) @ Dark Horse: Target 1 “Diva” your opponent controls; banish it until the End Phase.\n@ Prism Power: This card gains 500 ATK for each different Element you control i\n(maximum +1500) until the end of your turn.\n%) @ Pharaoh’s Light: You can destroy 1 Spell or Trap Card on the field; if you do, you can q\nadd 1 “Prism” or “Diva” card from your Deck to your hand. i\n{ “Dark Note = ,\nte ide.”\n|S CBE aE AIK 2800 DEF 25005\nEDW017055 sy DIVA\\WARS'= GENERATION I its 3 SRS divas\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-056",
+      "name": "Ariana Grande",
+      "title": "The Lunar Enchantress",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 7,
+      "elements": [
+        "shadow",
+        "light"
+      ],
+      "atk": 2700,
+      "defense": 2600,
+      "status": "recovered_draft",
+      "signatureAbility": "Dangerous Woman",
+      "effects": [
+        {
+          "text": null,
+          "implementationStatus": "transcribe_and_review_raw_artwork",
+          "operations": null
+        }
+      ],
+      "designNotes": "Illusion and negation; Moonlight Encore must respect summoning restrictions; specify ATK duration.",
+      "sourceArtwork": "a_highly_detailed_ornate_trading_card_style_illus.png",
+      "rawArtworkTranscription": "[DIVA / EFFECT]\n! Once per turn, you can activate one of these effects: q\n%) @ Dangerous Woman: Target 1 “Diva” you control; it cannot be destroyed by\n4 card effects until the End Phase, and it gains 500 ATK. j\n@ Lunar Illusion: Negate the activation of a Spell or Age Card, or the effect of a\n| face-up card on the field, and banish it until the End Phase.\ne poo Encore: Once per Duel, if a “Diva” you control would be removed from }\nthe field, you can Special Summon it instead, ignoring its Summoning restrictions. j\nip, Dangerous Woman... - -\n3 you know you want it. ¢ ( ATK 2700 DEF 2600)\nF DW01\"056\"<)\" <DIVA\"WARS = GENERATION I #.04 * 53 Mae divas\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-057",
+      "name": "Nicki Minaj",
+      "title": "The Queen of Chaos",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 7,
+      "elements": [
+        "chaos",
+        "lightning"
+      ],
+      "atk": 2900,
+      "defense": 2300,
+      "status": "recovered_draft",
+      "signatureAbility": "Super Bass",
+      "effects": [
+        {
+          "text": "Super Bass: attack twice, gain 300 ATK per attack",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Alternate Persona: summon Roman, Barbie or Onika token, Level 4, 1500/1000; one each, unique effects undefined",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Chaos Remix: once per duel shuffle GY card into deck then random +800 ATK, negate opponent effect, or draw two",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_flashy_trading_card_style_ill.png",
+      "rawArtworkTranscription": "i ANE AE SERB PRR ARS ACY APMED NMS LEZ,\n[DIVA / EFFECT] |\n1 Once per turn, you can activate one of these effects:\nB)e Bye oO Ga! ED GE AGS Ee, aw EMBED AUK iss\nattack. i\n@ Alternate Persona: apa Summon 1 “Nicki Minaj Token” (Diva / Level 4 / q\nATK 1500 / DEF 1000) with a different Name (“Roman”, “Barbie”, or “Onika”). J\n, Each Token has a unique effect (you can only control 1 of each Name). I\n@ Chaos Remix: Once per Duel, you can shuffle 1 card from your GY into your Deck, }\nthen randomly apply 1 of the following until the End Phase: gain 800 ‘atk. negate i\nan opponent's card effect, or draw 2 cards. ‘\n“Super Bass... p = =\\i\nis make ’em feel the chaos. << ATK 2900 DEF 2300 y\n DWO01\"057>-<¥\" <DIVA\"WARS'= GENERATION 12 04 * 4 Sg ivay\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-058",
+      "name": "Miley Cyrus",
+      "title": "The Reckoning",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 6,
+      "elements": [
+        "fire",
+        "earth"
+      ],
+      "atk": 2700,
+      "defense": 2000,
+      "status": "recovered_draft",
+      "signatureAbility": "Wrecking Ball",
+      "effects": [],
+      "designNotes": "Destroy barriers; Break the Walls wording and monster terminology.",
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-059",
+      "name": "Lana Del Rey",
+      "title": "The Eternal Dream",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 6,
+      "elements": [
+        "time",
+        "shadow"
+      ],
+      "atk": 2300,
+      "defense": 2700,
+      "status": "recovered_draft",
+      "signatureAbility": "Summertime Sadness",
+      "effects": [
+        {
+          "text": "Summertime Sadness: revive Diva with halved ATK until end of next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Dream State: negate face-up card until end of opponent next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Eternal Replay: once per duel return GY or banished Diva to bottom of deck then draw one",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_trading_card_style_illustration.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT] |\n! Once per turn, you can activate one of these effects: q\n%) © Summertime Sadness: Target 1 “Diva” in your GY; Special Summon it, but\nits ATK is halved until the end of your next turn. j\n@ Dream State: Choose 1 face-up Gane on the field; its effects are negated until\nthe end of your opponents next turn. r\n44 © Eternal Replay: Once per Duel, you can take 1 “Diva” from your GY or\nbanished fis and place it on the bottom of your Deck, then draw 1 card. 7\ny, “Sumnertime sadness... = = - |.\nis it never really ends. << ATK 2300 DEF 2700\nB- DWO01=059><¥\" <DIVA\"WARS'= GENERATION 2: #44 * 4 ge PADIVAS\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-060",
+      "name": "Sia",
+      "title": "The Faceless Oracle",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 6,
+      "elements": [
+        "spirit",
+        "light"
+      ],
+      "atk": 2400,
+      "defense": 2800,
+      "status": "recovered_draft",
+      "signatureAbility": "Titanium",
+      "effects": [
+        {
+          "text": "Titanium: protect allied Diva from effect destruction until end of opponent next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Hidden Identity: negate Spell or Trap activation and banish",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Echoes: once per duel banish self from GY instead of allied Diva destruction",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_vibrant_trading_card_illustrati.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT]\n! Once per turn, you can activate one of these effects:\n) @ Titanium: Target 1 “Diva” you control; it cannot be destroyed by card\n! effects until the end of your opponent's next turn. j\n@ Hidden Identity: Negate the activation of a Spell or Trap Card, and banish it. J\n4 @ Echoes: Once per Duel, if a “Diva” you control would be destroyed, you can -\nbanish this card from your GY instead, and that “Diva” is not destroyed. i\nMW, “You shoot me down... = = = Rel\n| aa won't fall” ATK 2400 DEF 2800%\n DW01=060-<)\" <DIVA°WARSS GENERATION I a, 14 * 3 RIN ADIVAS\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-061",
+      "name": "Demi Lovato",
+      "title": "The Heart of Steel",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 6,
+      "elements": [
+        "earth",
+        "lightning"
+      ],
+      "atk": 2600,
+      "defense": 2400,
+      "status": "recovered_draft",
+      "signatureAbility": "Heart Attack",
+      "effects": [
+        {
+          "text": "Heart Attack: protect targeted Diva from battle and effect destruction until end of next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Counter Strike: negate opposing effect targeting allied Diva and deal 800 damage",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Stronger Now: after surviving battle gain 500 ATK until end of turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_style_image.png",
+      "rawArtworkTranscription": "{DIVA / EFFECT] |\n! Once per turn, you can activate one of these effects:\n) @ Heart Attack: ie 1 “Diva” on the field; it cannot be destroyed by battle or f\ny card effects until the end of your next turn. j\n© Counter Strike: When a “Diva” you control is targeted by an opponent's card\neffect, you can negate that effect, then inflict 800 damage to your opponent. r\ni © Stronger Now: If this card survives a battle, it gains 500 ATK until the end of\nyour turn. |\n, “You make me feel like I’m living ——— = : Rel\niS a heart etecks” <<ATK 2600 DEF 24005\nE.DW01061-2¥ DIVAWARS==GENERATION I a4 * 3 Seg ADIVAS\nA : fas OF Ne a 2 Ye ewe a Poland\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-062",
+      "name": "Lorde",
+      "title": "The Crownless Queen",
+      "type": "diva",
+      "collection": "2010s",
+      "level": 5,
+      "elements": [
+        "shadow",
+        "earth"
+      ],
+      "atk": 2100,
+      "defense": 2400,
+      "status": "recovered_draft",
+      "signatureAbility": "Royals",
+      "effects": [
+        {
+          "text": "Royals: opposing face-up Diva loses 600 ATK and cannot gain ATK until end of next turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Outsider: opponent cannot target controlled Divas with effects this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Crownless: if no higher-level allied Diva, gain 600 ATK/DEF until end of turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_highly_detailed_fantasy_trading_card_style_illus.png",
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-063",
+      "name": "Billie Eilish",
+      "title": "The Nightmare Weaver",
+      "type": "diva",
+      "collection": "2020s",
+      "level": 8,
+      "elements": [
+        "shadow",
+        "spirit"
+      ],
+      "atk": 2800,
+      "defense": 3100,
+      "status": "proposed",
+      "signatureAbility": "Bad Guy",
+      "effects": [],
+      "designNotes": "Nightmare sorceress with spectral creatures in inverted dream world; proposed only.",
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-064",
+      "name": "Olivia Rodrigo",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-065",
+      "name": "Dua Lipa",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-066",
+      "name": "Sabrina Carpenter",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-067",
+      "name": "Chappell Roan",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-068",
+      "name": "Doja Cat",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-069",
+      "name": "SZA",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-070",
+      "name": "Tate McRae",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-071",
+      "name": "Tyla",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-072",
+      "name": "Gracie Abrams",
+      "title": null,
+      "type": "diva",
+      "collection": "2020s",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "proposed",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-073",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-074",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-075",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-076",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-077",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-078",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-079",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-080",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-081",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-082",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-083",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-084",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-085",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-086",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-087",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-088",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-089",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-090",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-091",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-092",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-093",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-094",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-095",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-096",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-097",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-098",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-099",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-100",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-101",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-102",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-103",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-104",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-105",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-106",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-107",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-108",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-109",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-110",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-111",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-112",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-113",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-114",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-115",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-116",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-117",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-118",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-119",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-120",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-121",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-122",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-123",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-124",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-125",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-126",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-127",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-128",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-129",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-130",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-131",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-132",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-133",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-134",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-135",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-136",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-137",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-138",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-139",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-140",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-141",
+      "name": null,
+      "type": "unallocated_support",
+      "collection": "support",
+      "status": "unassigned",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "effects": [],
+      "playable": false
+    },
+    {
+      "id": "DW01-142",
+      "name": "Whitney Houston",
+      "title": "Goddess of the Voice",
+      "type": "diva",
+      "collection": "divine",
+      "level": 12,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 5000,
+      "defense": 4500,
+      "status": "approved_stats_abilities_pending",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": "1796396101470.png",
+      "rawArtworkTranscription": "[DIVINE DIVA / EFFECT] |\ni] This card can only be Summoned by Tributing 3 Spirit Diva cards.\n|| The Eternal Note — Once per turn, you can activate one of these effects:\ne Destroy all Trap cards your opponent controls. | |\n| e Special Summon 1 Diva card from your GY. 14\nij) e All Diva cards you control gain 500 ATK until the end of this turn. |\n_ “A voice that lives forever.” : |\n| ———————— sins\n-_ ATK 5000 _ DEF 4500s\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "summoningRequirement": "Tribute 3 Spirit Divas",
+      "assetPath": null,
+      "historicalEffects": [
+        {
+          "text": "Eternal Note: destroy all opposing Traps OR revive Diva OR all allied Divas gain 500 ATK this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "summonRequirement": "three Vocal Titans",
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01-143",
+      "name": "Madonna",
+      "title": "Goddess of Reinvention",
+      "type": "diva",
+      "collection": "divine",
+      "level": 12,
+      "elements": [
+        "light",
+        "chaos"
+      ],
+      "atk": 4800,
+      "defense": 4000,
+      "status": "approved_stats_abilities_pending",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_collectible_card_illustration_a_richly.png",
+      "rawArtworkTranscription": "J an ——§_—> —— = oN\nai\\( [DIVINE DIVA / EFFECT]\nBi| This card can only be Summoned by Tributing 3 Light or Lightning Diva cards. fc\n@a| The Reinvention — Once per turn, you can activate one of these effects: | 9\nA © Transform: Change this card’s ATK or DEF to 5000 until the end of this turn.\n@a|  @ Mirror Stage: Special Summon 1 Diva card from your Hall of Fame. K\nm@4| © Style Shift: This card is unaffected by your opponent’s Trap cards this turn. 14\n7 “A new look. Anew sound.Anewera... 13\n| The Queen of Reinvention.” A\nby ____________¢ ATK 4800 DEF 4000),\n3 y JY a —— — = — —/% |\n (DWO1-143° = DIVA WARS — GENERATION | Sea LE ATE\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "summoningRequirement": "Tribute 3 Light or Lightning Divas",
+      "assetPath": null,
+      "historicalEffects": [
+        {
+          "text": "Transform: set ATK or DEF to 5000 this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Mirror Stage: Special Summon Diva from Hall of Fame",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Style Shift: unaffected by opponent Traps this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "summonRequirement": "three differently named Divas from different eras",
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01-144",
+      "name": "Aretha Franklin",
+      "title": null,
+      "type": "diva",
+      "collection": "divine",
+      "level": 12,
+      "elements": [
+        "spirit",
+        "earth"
+      ],
+      "atk": 4500,
+      "defense": 5000,
+      "status": "approved_stats_abilities_pending",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false,
+      "historicalEffects": [],
+      "summonRequirement": "three Soul Legends from different eras",
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01-145",
+      "name": "Head of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": 3,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 1000,
+      "defense": 1000,
+      "status": "approved_identity_stats_pending_art_audit",
+      "effects": [],
+      "sourceArtwork": "1796396309788.png",
+      "playable": false,
+      "assetPath": null,
+      "historicalId": "DW01-146",
+      "maxCopies": 1,
+      "rarity": "Ultra Rare",
+      "historicalEffects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ]
+    },
+    {
+      "id": "DW01-146",
+      "name": "Right Arm of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": 1,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 500,
+      "defense": 200,
+      "status": "approved_identity_stats_pending_art_audit",
+      "effects": [],
+      "sourceArtwork": "1796396605663.png",
+      "playable": false,
+      "assetPath": null,
+      "historicalId": "DW01-145",
+      "maxCopies": 1,
+      "rarity": "Ultra Rare",
+      "historicalEffects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ]
+    },
+    {
+      "id": "DW01-147",
+      "name": "Left Arm of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": 1,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 200,
+      "defense": 500,
+      "status": "approved_identity_stats_pending_art_audit",
+      "effects": [],
+      "sourceArtwork": "1796396444181.png",
+      "playable": false,
+      "assetPath": null,
+      "historicalId": "DW01-148",
+      "maxCopies": 1,
+      "rarity": "Ultra Rare",
+      "historicalEffects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ]
+    },
+    {
+      "id": "DW01-148",
+      "name": "Right Leg of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": 1,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 400,
+      "defense": 300,
+      "status": "approved_identity_stats_pending_art_audit",
+      "effects": [],
+      "sourceArtwork": "1796396744163.png",
+      "playable": false,
+      "assetPath": null,
+      "historicalId": "DW01-147",
+      "maxCopies": 1,
+      "rarity": "Ultra Rare",
+      "historicalEffects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ]
+    },
+    {
+      "id": "DW01-149",
+      "name": "Left Leg of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": 1,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 300,
+      "defense": 400,
+      "status": "approved_identity_stats_pending_art_audit",
+      "effects": [],
+      "sourceArtwork": "1796396855435.png",
+      "playable": false,
+      "assetPath": null,
+      "historicalId": "DW01-149",
+      "maxCopies": 1,
+      "rarity": "Ultra Rare",
+      "historicalEffects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ]
+    },
+    {
+      "id": "DW01-150",
+      "name": "Primadonna",
+      "title": "The Unchained",
+      "type": "victory_manifestation",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "approved_non_deck",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": "Latest purple-gold art shows infinity stats. Earlier standalone 3800/3200 version and 4000/3500 variant are not resolved; five-piece assembly is intended.",
+      "sourceArtwork": "1796396130348.png",
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false,
+      "infiniteStats": true,
+      "assetPath": null,
+      "historicalEffects": [],
+      "symbolicStats": "infinite",
+      "deckEligible": false,
+      "rarity": "Divine Rare"
+    },
+    {
+      "id": "DW01E-001",
+      "name": "The Perfect Duet",
+      "type": "fusion",
+      "candidateMaterials": "Whitney Houston + Mariah Carey",
+      "elements": [
+        "spirit",
+        "light"
+      ],
+      "level": 10,
+      "atk": 4200,
+      "defense": 3800,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-002",
+      "name": "Pop Sovereign",
+      "type": "fusion",
+      "candidateMaterials": "Madonna + Lady Gaga",
+      "elements": [
+        "light",
+        "chaos"
+      ],
+      "level": 10,
+      "atk": 4000,
+      "defense": 3500,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-003",
+      "name": "Electric Inferno",
+      "type": "fusion",
+      "candidateMaterials": "Tina Turner + P!nk",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "level": 10,
+      "atk": 4500,
+      "defense": 3000,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-004",
+      "name": "Empire of Diamonds",
+      "type": "fusion",
+      "candidateMaterials": "Beyoncé + Rihanna",
+      "elements": [
+        "fire",
+        "shadow"
+      ],
+      "level": 10,
+      "atk": 4100,
+      "defense": 3600,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-005",
+      "name": "Toxic Rebellion",
+      "type": "fusion",
+      "candidateMaterials": "Britney Spears + Christina Aguilera",
+      "elements": [
+        "shadow",
+        "fire"
+      ],
+      "level": 9,
+      "atk": 3700,
+      "defense": 2900,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-006",
+      "name": "Eternal Ballad",
+      "type": "fusion",
+      "candidateMaterials": "Adele + Amy Winehouse",
+      "elements": [
+        "spirit",
+        "time"
+      ],
+      "level": 9,
+      "atk": 3400,
+      "defense": 4000,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-007",
+      "name": "Once Upon a Midnight",
+      "type": "fusion",
+      "candidateMaterials": "Taylor Swift + Lana Del Rey",
+      "elements": [
+        "time",
+        "shadow"
+      ],
+      "level": 9,
+      "atk": 3500,
+      "defense": 3700,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-008",
+      "name": "Beautiful Nightmare",
+      "type": "fusion",
+      "candidateMaterials": "Billie Eilish + Lorde",
+      "elements": [
+        "shadow",
+        "spirit"
+      ],
+      "level": 9,
+      "atk": 3600,
+      "defense": 3800,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-009",
+      "name": "Disco Supernova",
+      "type": "fusion",
+      "candidateMaterials": "Dua Lipa + Kylie Minogue",
+      "elements": [
+        "lightning",
+        "light"
+      ],
+      "level": 9,
+      "atk": 3800,
+      "defense": 3000,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-010",
+      "name": "Queen of a Thousand Faces",
+      "type": "fusion",
+      "candidateMaterials": "Nicki Minaj + Doja Cat",
+      "elements": [
+        "chaos",
+        "shadow"
+      ],
+      "level": 9,
+      "atk": 3900,
+      "defense": 3100,
+      "status": "candidate_not_final",
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-011",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-012",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-013",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-014",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-015",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-016",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-017",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-018",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-019",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    },
+    {
+      "id": "DW01E-020",
+      "name": null,
+      "type": "ascended",
+      "status": "reserved_candidate_mapping_unverified",
+      "level": null,
+      "atk": null,
+      "defense": null,
+      "elements": [],
+      "effects": [],
+      "playable": false,
+      "maxCopies": 1
+    }
+  ],
+  "variants": [
+    {
+      "id": "DW01-010L8",
+      "name": "Tina Turner",
+      "title": "The Powerhouse",
+      "level": 8,
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "atk": 4000,
+      "defense": 3200,
+      "sourceArtwork": "a_new_detailed_trading_card_a_diva_wars_style_c.png",
+      "rawArtworkTranscription": "Lise LAH Ol 2 A Bi 4\n[DIVA / EFFECT]\nOnce per turn, you can activate one of these effects:\n| @ This card gains 2000 ATK until the end of the turn.\n@ If you control a “Song” card, destroy up to 2 cards your opponent controls.\n@ When this card declares an attack, your opponent cannot activate\ncard effects until the end of the Battle Phase.\n@ Once per Duel: You can Special Summon 1 Level 6 or lower Diva\nfrom your GY.\n“Simply the best!”\nSe ATK 4000 DEF 32005\nDW01-010L8. © DIVA WARS — GENERATION I LEGENDARY DIVA |\n",
+      "status": "user confirmed created; ID conflicts with Britney slot and Tina roster slot 004"
+    },
+    {
+      "id": "DW01-010",
+      "name": "Tina Turner",
+      "title": "The Powerhouse",
+      "atk": 3200,
+      "defense": 2600,
+      "sourceArtwork": "a_highly_detailed_glossy_trading_card_style_illus.png",
+      "status": "older conflicting print"
+    },
+    {
+      "id": "DW01-020",
+      "name": "Whitney Houston",
+      "title": "The Voice of a Generation",
+      "atk": 2300,
+      "defense": 2100,
+      "sourceArtwork": "a_highly_detailed_trading_card_style_artwork._over.png",
+      "status": "conflicts with Patsy Cline"
+    },
+    {
+      "id": "DW01-150",
+      "name": "Primadonna",
+      "atk": 3800,
+      "defense": 3200,
+      "sourceArtwork": "a_detailed_high_contrast_glossy_trading_card_lay.png",
+      "rawArtworkTranscription": "Summoning Requirement: Tribute 1 Shadow or 1 Spirit Diva card. ‘ |\n|| Unchained Diva — Once per turn, you can activate one of these effects: |\n4\\| © Add 1 “Diva Wars” Song Card from your Deck to your hand. % }\n| e Negate a Trap Card and destroy it. \\N / }\nF | e° Increase this card’s ATK by 500 until the end of the turn. ——— j\n“The stage is my kingdom, and I answer to no one.” | |\nSX ATK 3800 DEF 3200 09\nL-DWO01-150 42 MDIVA WARS GENERATION: page. o. @SEEGe, o> el\nAPRESS © 2 arp me) PaaS Ng AN ANNO! NIN es\n",
+      "status": "earlier standalone version"
+    }
+  ],
+  "ruleset": {
+    "status": "approved_baseline",
+    "startingFame": 8000,
+    "mainDeckMin": 40,
+    "mainDeckMax": 60,
+    "extraDeckMax": 15,
+    "sideDeckMax": 15,
+    "openingHand": 5,
+    "handLimit": 7,
+    "normalSummonsPerTurn": 1,
+    "divaZones": 5,
+    "supportZones": 5,
+    "stageZones": 1,
+    "maxCopies": 3,
+    "legendaryTotal": 3,
+    "goddessTotal": 1,
+    "forbiddenVictory": "five_original_pieces_in_hand",
+    "ascensionPerTurn": 1,
+    "divinePerTurn": 1
+  },
+  "warnings": [
+    "150 slots, not 150 completed cards",
+    "Null means unknown, not zero; all effects disabled pending validation",
+    "Raw OCR is noisy and not authoritative; source artwork filenames are references only, not shipped assets",
+    "Earlier Forbidden IDs conflict with composite roster; provisional mapping uses individual numbered art",
+    "Roster and artwork counts differ; do not treat 71 as verified unique cards",
+    "Historical text and variants may contradict approved rules; do not execute.",
+    "All records disabled pending review; no artwork bundled.",
+    "Encore candidate numbering is provisional; Ascension roster not fully recovered."
+  ],
+  "historicalRuleset": {
+    "status": "prototype_proposal",
+    "startingFame": 8000,
+    "mainDeckMin": 40,
+    "mainDeckMax": 60,
+    "extraDeckMax": 15,
+    "openingHand": 5,
+    "normalSummonsPerTurn": 1,
+    "divaZones": 5,
+    "supportZones": 5,
+    "maxCopies": 3
+  },
+  "supportAllocation": {
+    "song": 20,
+    "trap": 15,
+    "album": 10,
+    "stage": 10,
+    "equipment": 8,
+    "ritual_support": 2,
+    "fusion_support": 2,
+    "ascension_support": 2
+  },
+  "ascensionRecoveredConcepts": [
+    "Whitney Houston — The Eternal Voice",
+    "Lady Gaga — The Mother of Monsters",
+    "Billie Eilish — The Eternal Nightmare"
+  ],
+  "historicalForbiddenAndDivineRecords": [
+    {
+      "id": "DW01-142",
+      "name": "Whitney Houston",
+      "title": "Goddess of the Voice",
+      "type": "divine_diva",
+      "collection": "divine",
+      "level": null,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 5000,
+      "defense": 4500,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Eternal Note: destroy all opposing Traps OR revive Diva OR all allied Divas gain 500 ATK this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "1796396101470.png",
+      "rawArtworkTranscription": "[DIVINE DIVA / EFFECT] |\ni] This card can only be Summoned by Tributing 3 Spirit Diva cards.\n|| The Eternal Note — Once per turn, you can activate one of these effects:\ne Destroy all Trap cards your opponent controls. | |\n| e Special Summon 1 Diva card from your GY. 14\nij) e All Diva cards you control gain 500 ATK until the end of this turn. |\n_ “A voice that lives forever.” : |\n| ———————— sins\n-_ ATK 5000 _ DEF 4500s\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "summoningRequirement": "Tribute 3 Spirit Divas",
+      "assetPath": null
+    },
+    {
+      "id": "DW01-143",
+      "name": "Madonna",
+      "title": "Goddess of Reinvention",
+      "type": "divine_diva",
+      "collection": "divine",
+      "level": null,
+      "elements": [
+        "light",
+        "lightning"
+      ],
+      "atk": 4800,
+      "defense": 4000,
+      "status": "recovered_draft",
+      "signatureAbility": null,
+      "effects": [
+        {
+          "text": "Transform: set ATK or DEF to 5000 this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Mirror Stage: Special Summon Diva from Hall of Fame",
+          "implementationStatus": "needs_review",
+          "operations": null
+        },
+        {
+          "text": "Style Shift: unaffected by opponent Traps this turn",
+          "implementationStatus": "needs_review",
+          "operations": null
+        }
+      ],
+      "designNotes": null,
+      "sourceArtwork": "a_detailed_collectible_card_illustration_a_richly.png",
+      "rawArtworkTranscription": "J an ——§_—> —— = oN\nai\\( [DIVINE DIVA / EFFECT]\nBi| This card can only be Summoned by Tributing 3 Light or Lightning Diva cards. fc\n@a| The Reinvention — Once per turn, you can activate one of these effects: | 9\nA © Transform: Change this card’s ATK or DEF to 5000 until the end of this turn.\n@a|  @ Mirror Stage: Special Summon 1 Diva card from your Hall of Fame. K\nm@4| © Style Shift: This card is unaffected by your opponent’s Trap cards this turn. 14\n7 “A new look. Anew sound.Anewera... 13\n| The Queen of Reinvention.” A\nby ____________¢ ATK 4800 DEF 4000),\n3 y JY a —— — = — —/% |\n (DWO1-143° = DIVA WARS — GENERATION | Sea LE ATE\n",
+      "transcriptionStatus": "unverified_ocr",
+      "playable": false,
+      "summoningRequirement": "Tribute 3 Light or Lightning Divas",
+      "assetPath": null
+    },
+    {
+      "id": "DW01-144",
+      "name": null,
+      "title": null,
+      "type": "divine_diva",
+      "collection": "divine",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "unresolved",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": null,
+      "sourceArtwork": null,
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false
+    },
+    {
+      "id": "DW01-145",
+      "name": "Right Arm of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": 500,
+      "defense": 200,
+      "status": "recovered_draft",
+      "effects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ],
+      "sourceArtwork": "1796396605663.png",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-146",
+      "name": "Head of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": 1000,
+      "defense": 1000,
+      "status": "recovered_draft",
+      "effects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ],
+      "sourceArtwork": "1796396309788.png",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-147",
+      "name": "Right Leg of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": 400,
+      "defense": 300,
+      "status": "recovered_draft",
+      "effects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ],
+      "sourceArtwork": "1796396744163.png",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-148",
+      "name": "Left Arm of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": 200,
+      "defense": 500,
+      "status": "recovered_draft",
+      "effects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ],
+      "sourceArtwork": "1796396444181.png",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-149",
+      "name": "Left Leg of the Forbidden One",
+      "type": "forbidden_piece",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": 300,
+      "defense": 400,
+      "status": "recovered_draft",
+      "effects": [
+        {
+          "text": "Earlier numbered artwork: control all five pieces to summon Primadonna from hand or deck. Latest art has no rules text. Exact win trigger unresolved.",
+          "operations": null
+        }
+      ],
+      "sourceArtwork": "1796396855435.png",
+      "playable": false,
+      "assetPath": null
+    },
+    {
+      "id": "DW01-150",
+      "name": "Primadonna",
+      "title": "The Unchained",
+      "type": "forbidden_entity",
+      "collection": "forbidden",
+      "level": null,
+      "elements": [],
+      "atk": null,
+      "defense": null,
+      "status": "conflict_review",
+      "signatureAbility": null,
+      "effects": [],
+      "designNotes": "Latest purple-gold art shows infinity stats. Earlier standalone 3800/3200 version and 4000/3500 variant are not resolved; five-piece assembly is intended.",
+      "sourceArtwork": "1796396130348.png",
+      "rawArtworkTranscription": null,
+      "transcriptionStatus": null,
+      "playable": false,
+      "infiniteStats": true,
+      "assetPath": null
+    }
+  ]
+}

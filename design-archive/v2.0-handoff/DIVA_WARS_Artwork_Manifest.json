@@ -1,0 +1,1399 @@
+{
+  "status": "filename audit only; no visual verification",
+  "reportedArtworkProgress": 71,
+  "cards": [
+    {
+      "cardId": "DW01-001",
+      "sourceFilename": "a_highly_detailed_trading_card_front_in_the_same_o.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-002",
+      "sourceFilename": "a_highly_detailed_trading_card_styled_like_dot_div.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-003",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-004",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-005",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-006",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-007",
+      "sourceFilename": "a_highly_detailed_collectible_trading_card_style_p.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-008",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_style_artwo.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-009",
+      "sourceFilename": "a_highly_detailed_collectible_trading_card_style_i.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-010",
+      "sourceFilename": "a_vibrant_detailed_trading_card_style_illustratio.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-011",
+      "sourceFilename": "a_detailed_trading_card_style_illustration_a_glos.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-012",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-013",
+      "sourceFilename": "a_detailed_collectible_trading_card_style_image_a.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-014",
+      "sourceFilename": "a_highly_detailed_glossy_collectible_card_in_the.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-015",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-016",
+      "sourceFilename": "a_detailed_diva_wars_trading_card_style_illustrati.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-017",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-018",
+      "sourceFilename": "a_highly_detailed_glossy_fantasy_trading_card_sty.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-019",
+      "sourceFilename": "a_highly_detailed_diva_wars_trading_card_in_the_sa.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-020",
+      "sourceFilename": "a_highly_detailed_trading_card_illustration_a_gla.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-021",
+      "sourceFilename": "a_highly_detailed_trading_card_illustration_ornat.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-022",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-023",
+      "sourceFilename": "a_highly_detailed_colorful_trading_card_style_ill.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-024",
+      "sourceFilename": "a_highly_detailed_collectible_card_design_in_the.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-025",
+      "sourceFilename": "a_detailed_trading_card_style_illustration_a_vivi.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-026",
+      "sourceFilename": "a_highly_detailed_trading_card_game_card_design.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-027",
+      "sourceFilename": "a_detailed_trading_card_style_image_a_vibrant_hi.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-028",
+      "sourceFilename": "a_detailed_illustrated_trading_card_style_image_a.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-029",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-030",
+      "sourceFilename": "a_highly_detailed_card_illustration_in_the_diva_wa.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-031",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-032",
+      "sourceFilename": "a_detailed_trading_card_style_illustration_a_vibr.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-033",
+      "sourceFilename": "a_detailed_fantasy_trading_card_illustration_orna.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-034",
+      "sourceFilename": "a_detailed_glossy_fantasy_trading_card_illustrati.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-035",
+      "sourceFilename": "a_detailed_glossy_trading_card_style_illustration.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-036",
+      "sourceFilename": "a_detailed_trading_card_style_illustration_a_dram.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-037",
+      "sourceFilename": "a_highly_detailed_glossy_collectible_card_art_in.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-038",
+      "sourceFilename": "a_highly_detailed_neon_fantasy_trading_card_illus.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-039",
+      "sourceFilename": "a_highly_detailed_vibrant_collectible_card_artwor.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-040",
+      "sourceFilename": "a_detailed_high_contrast_hyper_real_fantasy_trad.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-041",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-042",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-043",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_illustratio.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-044",
+      "sourceFilename": "a_vibrant_illustrated_trading_card_in_the_same_div.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-045",
+      "sourceFilename": "a_vibrant_high_detail_trading_card_style_illustra.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-046",
+      "sourceFilename": "a_highly_detailed_trading_card_style_fantasy_rock.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-047",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-048",
+      "sourceFilename": "a_detailed_trading_card_style_illustration_full_c.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-049",
+      "sourceFilename": "a_detailed_illustrated_trading_card_style_design.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-050",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-051",
+      "sourceFilename": "a_detailed_trading_card_style_fantasy_illustration.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-052",
+      "sourceFilename": "a_highly_detailed_colorful_fantasy_trading_card_i.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-053",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-054",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_game_card.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-055",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_poster_in_t.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-056",
+      "sourceFilename": "a_highly_detailed_ornate_trading_card_style_illus.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-057",
+      "sourceFilename": "a_highly_detailed_flashy_trading_card_style_ill.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-058",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-059",
+      "sourceFilename": "a_highly_detailed_trading_card_style_illustration.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-060",
+      "sourceFilename": "a_highly_detailed_vibrant_trading_card_illustrati.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-061",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_style_image.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-062",
+      "sourceFilename": "a_highly_detailed_fantasy_trading_card_style_illus.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-063",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-064",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-065",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-066",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-067",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-068",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-069",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-070",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-071",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-072",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-073",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-074",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-075",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-076",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-077",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-078",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-079",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-080",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-081",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-082",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-083",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-084",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-085",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-086",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-087",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-088",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-089",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-090",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-091",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-092",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-093",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-094",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-095",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-096",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-097",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-098",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-099",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-100",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-101",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-102",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-103",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-104",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-105",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-106",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-107",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-108",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-109",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-110",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-111",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-112",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-113",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-114",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-115",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-116",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-117",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-118",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-119",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-120",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-121",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-122",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-123",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-124",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-125",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-126",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-127",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-128",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-129",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-130",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-131",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-132",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-133",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-134",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-135",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-136",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-137",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-138",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-139",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-140",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-141",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-142",
+      "sourceFilename": "1796396101470.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-143",
+      "sourceFilename": "a_detailed_collectible_card_illustration_a_richly.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-144",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-145",
+      "sourceFilename": "1796396309788.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": "DW01-146",
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-146",
+      "sourceFilename": "1796396605663.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": "DW01-145",
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-147",
+      "sourceFilename": "1796396444181.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": "DW01-148",
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-148",
+      "sourceFilename": "1796396744163.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": "DW01-147",
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-149",
+      "sourceFilename": "1796396855435.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": "DW01-149",
+      "bundled": false
+    },
+    {
+      "cardId": "DW01-150",
+      "sourceFilename": "1796396130348.png",
+      "existsInWorkingDirectory": true,
+      "status": "unverified_mapping",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-001",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-002",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-003",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-004",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-005",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-006",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-007",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-008",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-009",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-010",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-011",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-012",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-013",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-014",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-015",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-016",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-017",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-018",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-019",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    },
+    {
+      "cardId": "DW01E-020",
+      "sourceFilename": null,
+      "existsInWorkingDirectory": false,
+      "status": "missing_or_unassigned",
+      "historicalId": null,
+      "bundled": false
+    }
+  ],
+  "unmappedLocalImages": [
+    "a_vertically_oriented_highly_saturated_fantasy_tr.png",
+    "a_dramatic_detailed_fantasy_trading_card_style_i.png",
+    "1000011779.jpg",
+    "a_highly_detailed_glossy_trading_card_style_illus.png",
+    "a_highly_detailed_trading_card_in_the_same_style_a.png",
+    "1796395817989.png",
+    "a_detailed_collectible_trading_card_in_the_style_o.png",
+    "a_detailed_high_contrast_glossy_trading_card_lay.png",
+    "a_detailed_high_contrast_trading_card_illustratio.png",
+    "1000011783.jpg",
+    "a_high_detail_trading_card_in_the_blue_marble_fram.png",
+    "a_highly_detailed_vibrant_trading_card_style_illu.png",
+    "a_detailed_composite_collage_of_six_trading_card_s.png",
+    "a_high_detail_graphic_poster_for_diva_wars_stan.png",
+    "1796395831037.png",
+    "a_highly_detailed_trading_card_in_the_blue_gold_s.png",
+    "1796395839525.png",
+    "a_detailed_trading_card_style_illustration_a_cine.png",
+    "a_new_detailed_trading_card_a_diva_wars_style_c.png",
+    "a_highly_detailed_trading_card_graphic_in_the_diva.png",
+    "1796395824571.png",
+    "a_highly_detailed_fantasy_close_up_card_style_imag.png",
+    "92c2ded9f7d49a81db9807e8e69d27f48e072a2e6c3d06acc9fc6ac750ff6301.png",
+    "1796395811556.png",
+    "a_detailed_trading_card_close_up_in_the_diva_wars.png",
+    "a_highly_detailed_trading_card_style_artwork._over.png",
+    "a_highly_detailed_trading_card_in_the_diva_wars_s.png",
+    "a_detailed_trading_card_style_illustration_in_the.png",
+    "a_detailed_fantasy_trading_card_style_portrait_ma.png",
+    "a_highly_detailed_collectible_trading_card_in_the.png",
+    "1796399552836.png"
+  ]
+}

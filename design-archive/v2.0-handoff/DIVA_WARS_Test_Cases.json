@@ -1,0 +1,362 @@
+{
+  "status": "reconstructed acceptance scenarios; original 18 Chapter 14 cases require source recovery; not executed",
+  "cases": [
+    {
+      "id": "T001",
+      "suite": "deck",
+      "scenario": "39 or 61 Main cards",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T002",
+      "suite": "deck",
+      "scenario": "4 copies same identity",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T003",
+      "suite": "deck",
+      "scenario": "4 distinct Legendary",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T004",
+      "suite": "deck",
+      "scenario": "2 Goddesses",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T005",
+      "suite": "deck",
+      "scenario": "Primadonna in deck",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T006",
+      "suite": "deck",
+      "scenario": "Fusion in Main",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T007",
+      "suite": "turn",
+      "scenario": "first player opening draw or battle",
+      "expected": "skip/reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T008",
+      "suite": "turn",
+      "scenario": "second Normal Summon in Main II",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T009",
+      "suite": "turn",
+      "scenario": "8 cards at End",
+      "expected": "discard to 7",
+      "status": "not_run"
+    },
+    {
+      "id": "T010",
+      "suite": "turn",
+      "scenario": "Main II without Battle",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T011",
+      "suite": "summon",
+      "scenario": "Level 8 standard with one Tribute",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T012",
+      "suite": "summon",
+      "scenario": "Whitney with one Water Tribute",
+      "expected": "allow if verified card",
+      "status": "not_run"
+    },
+    {
+      "id": "T013",
+      "suite": "summon",
+      "scenario": "dual material fills two slots",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T014",
+      "suite": "summon",
+      "scenario": "second Ascension same turn",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T015",
+      "suite": "summon",
+      "scenario": "second Divine same turn",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T016",
+      "suite": "summon",
+      "scenario": "improper Fusion resurrection",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T017",
+      "suite": "summon",
+      "scenario": "proper Fusion returns Extra",
+      "expected": "reset proper flag",
+      "status": "not_run"
+    },
+    {
+      "id": "T018",
+      "suite": "combat",
+      "scenario": "3500 ATK vs 2400 ATK",
+      "expected": "destroy defender; 1100 FP damage",
+      "status": "not_run"
+    },
+    {
+      "id": "T019",
+      "suite": "combat",
+      "scenario": "0 ATK vs 0 ATK",
+      "expected": "both survive",
+      "status": "not_run"
+    },
+    {
+      "id": "T020",
+      "suite": "combat",
+      "scenario": "2000 ATK vs 2500 DEF",
+      "expected": "both survive; attacker loses 500 FP",
+      "status": "not_run"
+    },
+    {
+      "id": "T021",
+      "suite": "combat",
+      "scenario": "3500 ATK vs 2400 DEF",
+      "expected": "destroy defender; no FP damage",
+      "status": "not_run"
+    },
+    {
+      "id": "T022",
+      "suite": "combat",
+      "scenario": "3500 piercing vs 2400 DEF",
+      "expected": "1100 FP damage",
+      "status": "not_run"
+    },
+    {
+      "id": "T023",
+      "suite": "combat",
+      "scenario": "protected defender 2400 ATK vs 3500",
+      "expected": "survives; 1100 FP damage",
+      "status": "not_run"
+    },
+    {
+      "id": "T024",
+      "suite": "combat",
+      "scenario": "cancel replay",
+      "expected": "attack consumed",
+      "status": "not_run"
+    },
+    {
+      "id": "T025",
+      "suite": "support",
+      "scenario": "Trap set this turn",
+      "expected": "reject activation unless exempt",
+      "status": "not_run"
+    },
+    {
+      "id": "T026",
+      "suite": "support",
+      "scenario": "Stage replaced",
+      "expected": "old HOF not destroyed",
+      "status": "not_run"
+    },
+    {
+      "id": "T027",
+      "suite": "support",
+      "scenario": "Equipment host leaves",
+      "expected": "rule destruction",
+      "status": "not_run"
+    },
+    {
+      "id": "T028",
+      "suite": "support",
+      "scenario": "Album leaves",
+      "expected": "reset track",
+      "status": "not_run"
+    },
+    {
+      "id": "T029",
+      "suite": "chain",
+      "scenario": "links 1 2 3",
+      "expected": "resolve 3 2 1",
+      "status": "not_run"
+    },
+    {
+      "id": "T030",
+      "suite": "chain",
+      "scenario": "activation during resolution",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T031",
+      "suite": "chain",
+      "scenario": "negated paid cost",
+      "expected": "no refund; usage consumed",
+      "status": "not_run"
+    },
+    {
+      "id": "T032",
+      "suite": "chain",
+      "scenario": "one of two independent targets invalid",
+      "expected": "resolve legal target",
+      "status": "not_run"
+    },
+    {
+      "id": "T033",
+      "suite": "chain",
+      "scenario": "trigger during resolution",
+      "expected": "queue next legal window",
+      "status": "not_run"
+    },
+    {
+      "id": "T034",
+      "suite": "chain",
+      "scenario": "mandatory no-progress loop",
+      "expected": "draw",
+      "status": "not_run"
+    },
+    {
+      "id": "T035",
+      "suite": "chain",
+      "scenario": "optional loop",
+      "expected": "finite repetitions or stop",
+      "status": "not_run"
+    },
+    {
+      "id": "T036",
+      "suite": "chain",
+      "scenario": "source removed standard effect",
+      "expected": "resolve if otherwise legal",
+      "status": "not_run"
+    },
+    {
+      "id": "T037",
+      "suite": "stats",
+      "scenario": "3500 +500 +300",
+      "expected": "4300",
+      "status": "not_run"
+    },
+    {
+      "id": "T038",
+      "suite": "stats",
+      "scenario": "negative final ATK",
+      "expected": "0",
+      "status": "not_run"
+    },
+    {
+      "id": "T039",
+      "suite": "stats",
+      "scenario": "fractional final ATK",
+      "expected": "floor",
+      "status": "not_run"
+    },
+    {
+      "id": "T040",
+      "suite": "usage",
+      "scenario": "leave and return",
+      "expected": "reset instance only",
+      "status": "not_run"
+    },
+    {
+      "id": "T041",
+      "suite": "victory",
+      "scenario": "FP zero",
+      "expected": "loss",
+      "status": "not_run"
+    },
+    {
+      "id": "T042",
+      "suite": "victory",
+      "scenario": "required draw empty",
+      "expected": "loss",
+      "status": "not_run"
+    },
+    {
+      "id": "T043",
+      "suite": "victory",
+      "scenario": "five originals in hand during link",
+      "expected": "win before next link",
+      "status": "not_run"
+    },
+    {
+      "id": "T044",
+      "suite": "victory",
+      "scenario": "four originals and token copy",
+      "expected": "no win",
+      "status": "not_run"
+    },
+    {
+      "id": "T045",
+      "suite": "victory",
+      "scenario": "simultaneous losses",
+      "expected": "draw",
+      "status": "not_run"
+    },
+    {
+      "id": "T046",
+      "suite": "multiplayer",
+      "scenario": "unauthorized hidden card request",
+      "expected": "reject",
+      "status": "not_run"
+    },
+    {
+      "id": "T047",
+      "suite": "multiplayer",
+      "scenario": "replay same state actions RNG",
+      "expected": "identical outcome",
+      "status": "not_run"
+    },
+    {
+      "id": "T048",
+      "suite": "multiplayer",
+      "scenario": "reconnect within allowance",
+      "expected": "restore state",
+      "status": "not_run"
+    },
+    {
+      "id": "T049",
+      "suite": "multiplayer",
+      "scenario": "second consecutive turn timeout",
+      "expected": "loss",
+      "status": "not_run"
+    },
+    {
+      "id": "T050",
+      "suite": "multiplayer",
+      "scenario": "server failure unrecoverable",
+      "expected": "invalidate no rank penalty",
+      "status": "not_run"
+    },
+    {
+      "id": "T051",
+      "suite": "multiplayer",
+      "scenario": "card version changes midmatch",
+      "expected": "retain pinned version",
+      "status": "not_run"
+    }
+  ]
+}

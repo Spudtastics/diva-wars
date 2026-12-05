@@ -41,7 +41,7 @@ The server deals, shuffles and checks every move; each browser only receives wha
 
 ## What's in Alpha 0.1
 
-Main menu · player vs computer · interactive battlefield · draw and hand management (hand limit) · normal and tribute summoning · set / attack / defense positions and flip summon · combat resolution · Fame tracking · turn and phase management · duel log · victory / defeat / draw screens · card inspection and card gallery · graveyard viewer. Responsive from phones to desktops; keyboard focusable; honors `prefers-reduced-motion`.
+Main menu · player vs computer · interactive battlefield · draw and hand management (hand limit) · normal and tribute summoning · set / attack / defense positions and flip summon · combat resolution · Fame tracking · turn and phase management · duel log · victory / defeat / draw screens · card inspection and card gallery · Hall of Fame viewer. Responsive from phones to desktops; keyboard focusable; honors `prefers-reduced-motion`.
 
 **Switched off on purpose** (designed but not approved): Songs, Traps, Stages, card abilities, Fusion, Ascension, Divine Goddesses, the Forbidden victory, Hall of Fame.
 

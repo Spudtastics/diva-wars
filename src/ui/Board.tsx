@@ -164,10 +164,10 @@ export function Board({ view, seat, onAction, error, banner, onRematch, rematchL
         <span className="pile-count">{view.players[p].deck.length}</span>
         <span className="pile-label">Deck</span>
       </div>
-      <button className="pile" onClick={() => setGyOf(p)} aria-label={`Graveyard: ${view.players[p].gy.length} cards`}>
+      <button className="pile" onClick={() => setGyOf(p)} aria-label={`Hall of Fame: ${view.players[p].gy.length} cards`}>
         {view.players[p].gy.length ? <CardFace def={defOf(view.players[p].gy.at(-1)!)!} size="sm" /> : <div className="card card-sm pile-empty"><div className="card-body" /></div>}
         <span className="pile-count">{view.players[p].gy.length}</span>
-        <span className="pile-label">GY</span>
+        <span className="pile-label">HOF</span>
       </button>
     </div>
   );
@@ -256,8 +256,8 @@ export function Board({ view, seat, onAction, error, banner, onRematch, rematchL
       )}
 
       {gyOf !== null && (
-        <Modal onClose={() => setGyOf(null)} label={`${view.players[gyOf].name} graveyard`}>
-          <h2>{view.players[gyOf].name} — Graveyard</h2>
+        <Modal onClose={() => setGyOf(null)} label={`${view.players[gyOf].name} Hall of Fame`}>
+          <h2>{view.players[gyOf].name} — Hall of Fame</h2>
           {view.players[gyOf].gy.length === 0 && <p>Empty.</p>}
           <div className="gallery">
             {view.players[gyOf].gy.map((iid) => (

@@ -57,7 +57,8 @@ describe('setup and turn transitions', () => {
   it('enforces the hand limit with a discard before the turn passes', () => {
     let s = newGame();
     place(s, 0, 'SBX-001', 'hand');
-    place(s, 0, 'SBX-002', 'hand'); // 7 cards
+    place(s, 0, 'SBX-002', 'hand');
+    place(s, 0, 'SBX-003', 'hand'); // 8 cards; Rulebook v1.0 limit is 7
     s = act(s, 0, { type: 'endTurn' });
     expect(s.pending).toEqual({ type: 'discard', player: 0 });
     expect(s.activePlayer).toBe(0);
@@ -66,7 +67,7 @@ describe('setup and turn transitions', () => {
     s = act(s, 0, { type: 'discard', card: s.players[0].hand[0] });
     expect(s.pending).toBeNull();
     expect(s.activePlayer).toBe(1);
-    expect(s.players[0].hand).toHaveLength(6);
+    expect(s.players[0].hand).toHaveLength(7);
   });
 
   it('rejects stale and malformed actions', () => {
