@@ -36,7 +36,8 @@ The server deals, shuffles and checks every move; each browser only receives wha
 **Where to run the server**
 
 - **Same home network:** on one computer run `npm run build`, then `npm start`. It prints an address like `http://192.168.x.x:8787`. Both players open that address. (Allow Node through the firewall if asked.)
-- **Different houses:** deploy to a small Node host. Example settings on Render, Railway or Fly: build command `npm ci && npm run build`, start command `npm start`, Node 22. The host sets `PORT`. Keep the address private (see [Rights](#rights)).
+- **Different houses:** deploy to Render (free). Push this repo to a **private** GitHub repository, then in Render choose **New → Blueprint**, pick the repo and **Apply**; [render.yaml](render.yaml) holds the settings. Other Node hosts work too: build `npm ci && npm run build`, start `npm start`, Node 22; the host sets `PORT`. Keep the address private (see [Rights](#rights)).
+  - Render's free plan sleeps after ~15 idle minutes; the first visit afterwards takes about a minute to wake, and any unfinished duel is lost.
 
 ## What's in Alpha 0.1
 
