@@ -1,11 +1,17 @@
 import { DEFAULT_RULES, RULESET_VERSION, tributesRequired, type RulesConfig } from './rules.ts';
 import { nextRandom, shuffle } from './rng.ts';
 import { validateDeck } from './cards.ts';
+import {
+  checkVictory, damage, defOf, destroy, draw, hasElement, heal, log, nameOf, other, stageIs, stats, toHall,
+} from './ops.ts';
+import {
+  activate, advanceAlbum, advanceableAlbums, applyChoice, resolveLink, setSupport, supportActions,
+} from './support.ts';
 import type {
-  Action, ActionEnvelope, ActionResult, CardDef, CardInstance, GameState, PlayerId,
+  Action, ActionEnvelope, ActionResult, CardDef, CardInstance, GameEvent, GameState, PlayerId,
 } from './types.ts';
 
-export const other = (p: PlayerId): PlayerId => (p === 0 ? 1 : 0);
+export { other };
 
 export interface CreateGameOptions {
   seed: number;
@@ -32,6 +38,11 @@ export function createGame(o: CreateGameOptions): GameState {
     activePlayer: 0,
     phase: 'draw',
     pending: null,
+    chain: [],
+    resolving: false,
+    window: null,
+    battle: null,
+    declarations: 0,
     players: [] as unknown as GameState['players'],
     cards: {},
     defs: {},
@@ -57,6 +68,7 @@ export function createGame(o: CreateGameOptions): GameState {
     s.players.push({
       name: o.names[p], fame: config.startingFame, deck, hand: [], gy: [],
       field: Array(config.divaZones).fill(null), normalSummonsUsed: 0,
+      support: Array(config.supportZones).fill(null), stage: null, used: [],
     });
   }
   let first = o.firstPlayer;
@@ -90,8 +102,22 @@ export function getLegalActions(s: GameState, p: PlayerId): Action[] {
   if (s.outcome) return [];
   const out: Action[] = [{ type: 'concede' }];
   const me = s.players[p];
-  if (s.pending) {
-    if (s.pending.player === p) for (const card of me.hand) out.push({ type: 'discard', card });
+  const pend = s.pending;
+  if (pend) {
+    if (pend.player !== p) return out;
+    if (pend.type === 'discard') for (const card of me.hand) out.push({ type: 'discard', card });
+    if (pend.type === 'standby') {
+      for (const card of advanceableAlbums(s, p)) out.push({ type: 'advanceAlbum', card });
+      out.push({ type: 'endStandby' });
+    }
+    if (pend.type === 'choose') {
+      for (const card of pend.options) out.push({ type: 'choose', card });
+      out.push({ type: 'choose', card: null });
+    }
+    return out;
+  }
+  if (s.window) {
+    if (s.window.priority === p && !s.resolving) out.push({ type: 'pass' }, ...supportActions(s, p, 'respond'));
     return out;
   }
   if (p !== s.activePlayer) return out;
@@ -101,12 +127,13 @@ export function getLegalActions(s: GameState, p: PlayerId): Action[] {
   if (isMain) {
     if (me.normalSummonsUsed < s.config.normalSummonsPerTurn) {
       const empty = me.field.length - myField.length;
+      const tributable = myField.filter((x) => s.cards[x].noTributeTurn !== s.turn);
       for (const card of me.hand) {
-        const def = s.defs[s.cards[card].defId];
-        if (!def?.enabled) continue;
+        const def = defOf(s, card);
+        if (!def?.enabled || def.type !== 'diva') continue;
         const need = tributesRequired(def.level, s.config);
-        if (need > myField.length || empty + need === 0) continue;
-        for (const combo of combinations(myField, need)) {
+        if (need > tributable.length || empty + need === 0) continue;
+        for (const combo of combinations(tributable, need)) {
           const tributes = [...combo].sort();
           out.push({ type: 'normalSummon', card, tributes, position: 'attack' });
           out.push({ type: 'normalSummon', card, tributes, position: 'set' });
@@ -119,6 +146,7 @@ export function getLegalActions(s: GameState, p: PlayerId): Action[] {
       if (!c.faceUp) out.push({ type: 'flipSummon', card });
       else if (c.attacksThisTurn === 0) out.push({ type: 'changePosition', card });
     }
+    out.push(...supportActions(s, p, 'main'));
   }
 
   if (s.phase === 'battle') {
@@ -165,16 +193,14 @@ export function applyAction(state: GameState, env: ActionEnvelope): ActionResult
 
 function perform(s: GameState, actor: PlayerId, a: Action): void {
   const me = s.players[actor];
-  const name = (iid: string) => s.defs[s.cards[iid].defId].name;
   switch (a.type) {
     case 'concede':
       log(s, `${me.name} concedes.`);
       s.outcome = { winner: other(actor), reason: 'concede' };
       return;
     case 'discard':
-      me.hand.splice(me.hand.indexOf(a.card), 1);
-      toGraveyard(s, a.card);
-      log(s, `${me.name} discards ${name(a.card)} to the hand limit (to the Hall of Fame).`);
+      log(s, `${me.name} discards ${nameOf(s, a.card)} to the hand limit (to the Hall of Fame).`);
+      toHall(s, a.card);
       if (me.hand.length <= s.config.handLimit) {
         s.pending = null;
         passTurn(s);
@@ -182,48 +208,130 @@ function perform(s: GameState, actor: PlayerId, a: Action): void {
       return;
     case 'normalSummon': {
       for (const t of a.tributes) {
-        log(s, `${me.name} tributes ${name(t)}.`);
-        toGraveyard(s, t);
+        log(s, `${me.name} tributes ${nameOf(s, t)}.`);
+        toHall(s, t); // a Tribute is not destruction
       }
       me.hand.splice(me.hand.indexOf(a.card), 1);
-      const slot = me.field.indexOf(null);
-      me.field[slot] = a.card;
+      me.field[me.field.indexOf(null)] = a.card;
       const c = s.cards[a.card];
       Object.assign<CardInstance, Partial<CardInstance>>(c, {
         zone: 'field', faceUp: a.position === 'attack', position: a.position === 'attack' ? 'attack' : 'defense',
         summonedTurn: s.turn, positionChangedTurn: null, attacksThisTurn: 0,
       });
       me.normalSummonsUsed++;
-      const def = s.defs[c.defId];
-      if (a.position === 'attack')
+      const def = defOf(s, a.card);
+      if (a.position === 'attack') {
         log(s, `${me.name} ${a.tributes.length ? 'tribute ' : ''}summons ${def.name} (Lv${def.level}, ${def.atk} ATK).`);
-      else log(s, `${me.name} sets a Diva face-down.`, actor, `${me.name} sets ${def.name} face-down.`);
+        openWindow(s, { kind: 'summon', player: actor, card: a.card });
+      } else log(s, `${me.name} sets a Diva face-down.`, actor, `${me.name} sets ${def.name} face-down.`);
       return;
     }
     case 'changePosition': {
       const c = s.cards[a.card];
       c.position = c.position === 'attack' ? 'defense' : 'attack';
       c.positionChangedTurn = s.turn;
-      log(s, `${name(a.card)} moves to ${c.position} position.`);
+      log(s, `${nameOf(s, a.card)} moves to ${c.position} position.`);
       return;
     }
     case 'flipSummon': {
       const c = s.cards[a.card];
       Object.assign(c, { faceUp: true, position: 'attack', positionChangedTurn: s.turn });
-      log(s, `${me.name} flip summons ${name(a.card)}.`);
+      log(s, `${me.name} flip summons ${nameOf(s, a.card)}.`);
       return;
     }
     case 'declareAttack':
-      resolveAttack(s, a.attacker, a.target);
+      declareAttack(s, a.attacker, a.target);
       return;
     case 'nextPhase':
-      s.phase = s.phase === 'main1' ? 'battle' : 'main2';
-      log(s, s.phase === 'battle' ? 'Battle Phase.' : 'Main Phase 2.');
+      if (s.phase === 'main1') {
+        s.phase = 'battle';
+        s.declarations = 0;
+        log(s, 'Battle Phase.');
+      } else {
+        s.phase = 'main2';
+        log(s, 'Main Phase 2.');
+      }
       return;
     case 'endTurn':
       endPhase(s);
       return;
+    case 'setSupport':
+      setSupport(s, actor, a.card);
+      return;
+    case 'activate':
+      activate(s, actor, a);
+      if (s.window) s.window = { ...s.window, priority: other(actor), passes: 0 };
+      else s.window = { priority: other(actor), passes: 0, event: null };
+      settle(s);
+      return;
+    case 'pass':
+      s.window!.passes++;
+      s.window!.priority = other(actor);
+      settle(s);
+      return;
+    case 'choose':
+      applyChoice(s, a.card);
+      settle(s);
+      return;
+    case 'advanceAlbum':
+      advanceAlbum(s, actor, a.card);
+      if (!checkVictory(s) && advanceableAlbums(s, actor).length === 0) endStandby(s);
+      return;
+    case 'endStandby':
+      endStandby(s);
+      return;
   }
+}
+
+// ---------- response windows and the chain ----------
+
+/** Opens a response window after an event; the turn player gets priority first. */
+function openWindow(s: GameState, event: GameEvent): void {
+  s.window = { priority: s.activePlayer, passes: 0, event };
+  settle(s);
+}
+
+const canRespond = (s: GameState, p: PlayerId) => supportActions(s, p, 'respond').length > 0;
+
+/**
+ * Drives the response flow until someone must decide something. Players with no legal response
+ * pass automatically ("Smart" response mode, Rulebook §14). Two passes in a row resolve the chain
+ * last-in first-out; then the window closes and play continues from the event that opened it.
+ */
+function settle(s: GameState): void {
+  while (!s.outcome && !s.pending && s.window) {
+    if (s.resolving || s.window.passes >= 2) {
+      if (s.chain.length) {
+        s.resolving = true;
+        const link = s.chain.pop()!;
+        resolveLink(s, link, s.chain[s.chain.length - 1]);
+        checkVictory(s); // Rulebook §1: after each completed link
+        continue;
+      }
+      s.resolving = false;
+      const event = s.window.event;
+      s.window = null;
+      afterWindow(s, event);
+      continue;
+    }
+    if (canRespond(s, s.window.priority)) return; // wait for this player
+    s.window.passes++;
+    s.window.priority = other(s.window.priority);
+  }
+}
+
+function afterWindow(s: GameState, event: GameEvent | null): void {
+  if (event?.kind !== 'attack' || !s.battle) return;
+  const b = s.battle;
+  s.battle = null;
+  if (b.negated) {
+    if (b.endPhase) {
+      s.phase = 'main2';
+      log(s, 'Main Phase 2.');
+    }
+    return;
+  }
+  damageStep(s, b.attacker, b.target);
 }
 
 // ---------- turn flow ----------
@@ -231,14 +339,22 @@ function perform(s: GameState, actor: PlayerId, a: Action): void {
 function beginTurn(s: GameState): void {
   const p = s.activePlayer;
   s.phase = 'draw';
+  for (const pl of s.players) pl.used = [];
   log(s, `— Turn ${s.turn}: ${s.players[p].name} —`);
   if (!(s.turn === 1 && s.config.firstPlayerSkipsDraw) && !draw(s, p)) return;
-  s.phase = 'standby'; // no scheduled effects exist in Alpha 0.1
+  s.phase = 'standby';
+  if (advanceableAlbums(s, p).length) s.pending = { type: 'standby', player: p };
+  else s.phase = 'main1';
+}
+
+function endStandby(s: GameState): void {
+  s.pending = null;
   s.phase = 'main1';
 }
 
 function endPhase(s: GameState): void {
   s.phase = 'end';
+  for (const c of Object.values(s.cards)) if (c.mods?.length) c.mods = c.mods.filter((m) => m.until > s.turn);
   const me = s.players[s.activePlayer];
   if (me.hand.length > s.config.handLimit) {
     s.pending = { type: 'discard', player: s.activePlayer };
@@ -254,90 +370,100 @@ function passTurn(s: GameState): void {
   beginTurn(s);
 }
 
-/** Returns false (and ends the duel) on a mandatory draw from an empty deck. */
-function draw(s: GameState, p: PlayerId, opening = false): boolean {
-  const pl = s.players[p];
-  const iid = pl.deck.shift();
-  if (!iid) {
-    log(s, `${pl.name} cannot draw — the deck is empty!`);
-    s.outcome = { winner: other(p), reason: 'deck-out' };
-    return false;
-  }
-  pl.hand.push(iid);
-  s.cards[iid].zone = 'hand';
-  if (!opening) log(s, `${pl.name} draws a card.`, p, `${pl.name} draws ${s.defs[s.cards[iid].defId].name}.`);
-  return true;
-}
-
 // ---------- combat ----------
 
-function resolveAttack(s: GameState, attackerId: string, targetId: string | null): void {
+function declareAttack(s: GameState, attackerId: string, targetId: string | null): void {
   const a = s.cards[attackerId];
-  const ad = s.defs[a.defId];
+  a.attacksThisTurn++; // declaring consumes the attack, even if it is negated
+  s.declarations++;
+  log(s, targetId === null ? `${nameOf(s, attackerId)} attacks directly!` : `${nameOf(s, attackerId)} attacks ${s.cards[targetId].faceUp ? nameOf(s, targetId) : 'a face-down Diva'}.`);
+  s.battle = { attacker: attackerId, target: targetId, negated: false };
+  openWindow(s, { kind: 'attack', player: a.owner, attacker: attackerId, target: targetId, nth: s.declarations });
+}
+
+function damageStep(s: GameState, attackerId: string, targetId: string | null): void {
+  const a = s.cards[attackerId];
+  if (a.zone !== 'field' || !a.faceUp || a.position !== 'attack') {
+    log(s, 'The attack ends: the attacker can no longer attack.');
+    return;
+  }
   const me = a.owner;
   const opp = other(me);
-  a.attacksThisTurn++;
   if (targetId === null) {
-    log(s, `${ad.name} attacks directly!`);
-    damage(s, opp, ad.atk);
-  } else {
-    const t = s.cards[targetId];
-    const td = s.defs[t.defId];
-    if (!t.faceUp) {
-      t.faceUp = true;
-      log(s, `The face-down Diva is revealed: ${td.name} (${td.def} DEF).`);
-    }
-    log(s, `${ad.name} (${ad.atk} ATK) attacks ${td.name} (${t.position === 'attack' ? `${td.atk} ATK` : `${td.def} DEF`}).`);
-    if (t.position === 'attack') {
-      if (ad.atk > td.atk) {
-        destroy(s, targetId);
-        damage(s, opp, ad.atk - td.atk);
-      } else if (ad.atk < td.atk) {
-        destroy(s, attackerId);
-        damage(s, me, td.atk - ad.atk);
-      } else if (ad.atk > 0) {
-        destroy(s, attackerId);
-        destroy(s, targetId);
-      } else log(s, 'Neither Diva falls.'); // Rulebook §6: zero vs zero both survive
-    } else if (ad.atk > td.def) destroy(s, targetId);
-    else if (ad.atk < td.def) damage(s, me, td.def - ad.atk);
-    else log(s, 'Neither Diva falls.');
+    damage(s, opp, stats(s, attackerId).atk, 'direct attack');
+    checkVictory(s);
+    return;
   }
-  checkVictory(s);
-}
+  const t = s.cards[targetId];
+  if (t.zone !== 'field') {
+    log(s, 'The attack ends: its target is gone.'); // no starter kit card can cause a replay
+    return;
+  }
+  if (!t.faceUp) {
+    t.faceUp = true;
+    log(s, `The face-down Diva is revealed: ${nameOf(s, targetId)}.`);
+  }
+  const atk = stats(s, attackerId).atk;
+  const tStats = stats(s, targetId);
+  const defending = t.position === 'defense';
+  log(s, `${nameOf(s, attackerId)} (${atk} ATK) battles ${nameOf(s, targetId)} (${defending ? `${tStats.def} DEF` : `${tStats.atk} ATK`}).`);
 
-function damage(s: GameState, p: PlayerId, amount: number): void {
-  if (amount <= 0) return;
-  const pl = s.players[p];
-  pl.fame = Math.max(0, pl.fame - amount);
-  log(s, `${pl.name} loses ${amount} Fame (${pl.fame} left).`);
-}
+  const doomed: string[] = [];
+  let dmg: { p: PlayerId; n: number } | null = null;
+  if (!defending) {
+    if (atk > tStats.atk) [doomed[0], dmg] = [targetId, { p: opp, n: atk - tStats.atk }];
+    else if (atk < tStats.atk) [doomed[0], dmg] = [attackerId, { p: me, n: tStats.atk - atk }];
+    else if (atk > 0) doomed.push(attackerId, targetId);
+  } else if (atk > tStats.def) doomed.push(targetId);
+  else if (atk < tStats.def) dmg = { p: me, n: tStats.def - atk };
 
-function destroy(s: GameState, iid: string): void {
-  log(s, `${s.defs[s.cards[iid].defId].name} is destroyed.`);
-  toGraveyard(s, iid);
-}
-
-function toGraveyard(s: GameState, iid: string): void {
-  const c = s.cards[iid];
-  const pl = s.players[c.owner];
-  const slot = pl.field.indexOf(iid);
-  if (slot >= 0) pl.field[slot] = null;
-  Object.assign(c, { zone: 'gy', faceUp: true, position: 'attack', summonedTurn: null, positionChangedTurn: null });
-  pl.gy.push(iid);
-}
-
-function checkVictory(s: GameState): void {
-  const [a, b] = s.players.map((p) => p.fame <= 0);
-  if (a && b) s.outcome = { winner: null, reason: 'fame' };
-  else if (a) s.outcome = { winner: 1, reason: 'fame' };
-  else if (b) s.outcome = { winner: 0, reason: 'fame' };
-  if (s.outcome) log(s, s.outcome.winner === null ? 'Both Divas fall silent — a draw!' : `${s.players[s.outcome.winner].name} claims the Crown!`);
-}
-
-function log(s: GameState, text: string, privateFor?: PlayerId, privateText?: string): void {
-  s.log.push({
-    id: s.log.length, turn: s.turn, text,
-    ...(privateFor !== undefined && privateText ? { private: { player: privateFor, text: privateText } } : {}),
+  // Battle protection (Stronger on Kelly Clarkson) prevents the first destruction, not damage.
+  const destroyed = doomed.filter((x) => {
+    const c = s.cards[x];
+    if (c.shieldTurn === s.turn) {
+      c.shieldTurn = undefined;
+      log(s, `${nameOf(s, x)} is protected from destruction.`);
+      return false;
+    }
+    return true;
   });
+  // Burns trigger for a Diva that destroys an opposing Diva by battle (mutual destruction qualifies).
+  const winners = [attackerId, targetId].filter((x) => destroyed.some((y) => y !== x));
+  const burns: { p: PlayerId; n: number; why: string }[] = [];
+  for (const w of winners) {
+    for (const b of s.cards[w].burns ?? []) {
+      if (b.used || b.turn !== s.turn || b.by !== s.cards[w].owner) continue;
+      b.used = true;
+      burns.push({ p: other(b.by), n: b.amount, why: b.source });
+    }
+  }
+  // Inferno Arena "Burning Triumph": allied Fire Diva destroys an opposing Diva by battle and survives.
+  for (const w of winners) {
+    const owner = s.cards[w].owner;
+    const key = 'Inferno Arena:triumph';
+    if (!destroyed.includes(w) && stageIs(s, owner, 'inferno-arena') && hasElement(s, w, 'fire') && !s.players[owner].used.includes(key)) {
+      s.players[owner].used.push(key);
+      burns.push({ p: other(owner), n: 500, why: 'Inferno Arena' });
+    }
+  }
+  // The Sunken Palace: an allied face-up DEF Water defender survives an opposing attack.
+  const palaceHeal =
+    defending && !destroyed.includes(targetId) && stageIs(s, opp, 'the-sunken-palace') && hasElement(s, targetId, 'water') &&
+    !s.players[opp].used.includes('The Sunken Palace:heal');
+
+  for (const x of destroyed) destroy(s, x);
+  if (doomed.length === 0 && !dmg) log(s, 'Neither Diva falls.');
+  if (dmg) damage(s, dmg.p, dmg.n, 'battle');
+  if (checkVictory(s)) return; // kit check 9: the duel ends before any later healing
+  for (const b of burns) {
+    damage(s, b.p, b.n, b.why);
+    if (checkVictory(s)) return;
+  }
+  if (palaceHeal) {
+    s.players[opp].used.push('The Sunken Palace:heal');
+    heal(s, opp, 500, 'The Sunken Palace');
+  }
+  const losers = [...new Set(destroyed.map((x) => s.cards[x].owner))];
+  if (losers.length) openWindow(s, { kind: 'destroyed', players: losers });
 }
+

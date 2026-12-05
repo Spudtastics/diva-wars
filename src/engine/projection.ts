@@ -5,7 +5,7 @@ export const HIDDEN = 'hidden';
 /**
  * The state as `viewer` is allowed to see it. The UI and the AI only ever read projections;
  * in multiplayer the server sends each player their own projection.
- * Hidden: both decks' contents and order, the opponent's hand, the opponent's face-down Divas,
+ * Hidden: both decks' contents and order, the opponent's hand, the opponent's face-down Divas and Set support cards,
  * definitions of unseen cards, owner-only log text and the RNG state.
  */
 export function projectState(s: GameState, viewer: PlayerId): GameState {
@@ -17,8 +17,8 @@ export function projectState(s: GameState, viewer: PlayerId): GameState {
       delete v.cards[c.iid];
       continue;
     }
-    const visible =
-      c.zone === 'gy' || c.owner === viewer || (c.zone === 'field' && c.faceUp);
+    // Face-up cards (field, support, Stage, Hall of Fame) are public; hand and face-down cards are the owner's.
+    const visible = c.owner === viewer || (c.zone !== 'hand' && c.faceUp);
     if (visible) defs[c.defId] = v.defs[c.defId];
     else c.defId = HIDDEN;
   }

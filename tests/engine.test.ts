@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  expandDeck,
   applyAction, chooseAction, createGame, HIDDEN, loadCatalog, projectState, validateDeck,
   DEFAULT_RULES, type GameState, type PlayerId,
 } from '../src/engine';
@@ -93,10 +94,35 @@ describe('card catalog and decks', () => {
     expect(() => loadCatalog(bad)).toThrow(/effects/);
   });
 
-  it('every sandbox card is clearly fictional and labeled', () => {
+  it('every card is either a labeled sandbox card or an unchanged starter kit card', () => {
+    const kit = JSON.parse(readFileSync(new URL('../design-archive/starter-kit-alpha-0.1/Deck_Manifest.json', import.meta.url), 'utf8'));
     for (const c of Object.values(catalog.cards)) {
-      expect(c.id).toMatch(/^SBX-\d{3}$/);
-      expect(c.sandbox).toBe(true);
+      if (c.sandbox) {
+        expect(c.id).toMatch(/^SBX-\d{3}$/);
+        continue;
+      }
+      const [name, , elements, statLine, text] = kit.cards[String(Number(c.id.slice(5)))];
+      expect(c.name).toBe(name);
+      expect(c.text).toBe(text);
+      expect(c.elements.map((e) => e[0].toUpperCase() + e.slice(1)).join(' / ')).toBe(elements);
+      if (c.type === 'diva') expect(`Level ${c.level} | ATK ${c.atk} | DEF ${c.def}`).toBe(statLine);
+      expect(c.effects).toEqual([]); // Diva abilities disabled in the kit
     }
+  });
+
+  it('starter kit decks match the kit manifest and are legal', () => {
+    const kit = JSON.parse(readFileSync(new URL('../design-archive/starter-kit-alpha-0.1/Deck_Manifest.json', import.meta.url), 'utf8'));
+    for (const [id, key] of [['KIT-A', 'A'], ['KIT-B', 'B']] as const) {
+      const deck = catalog.decks.find((d) => d.id === id)!;
+      const fromKit = Object.fromEntries(Object.entries(kit.decks[key] as Record<string, number>).map(([k, n]) => [`DW01-${k.padStart(3, '0')}`, n]));
+      expect(deck.cards).toEqual(fromKit);
+      expect(validateDeck(expandDeck(deck), catalog.cards, DEFAULT_RULES)).toEqual([]);
+    }
+  });
+
+  it('refuses support cards without a registered effect handler', () => {
+    const song = Object.values(catalog.cards).find((c) => c.type === 'song')!;
+    expect(() => loadCatalog({ kind: 'alpha', cards: [{ ...song, effect: 'eval-the-card-text' }] })).toThrow(/handler/);
+    expect(() => loadCatalog({ kind: 'alpha', cards: [{ ...song, effect: undefined }] })).toThrow(/handler/);
   });
 });

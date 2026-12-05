@@ -1,25 +1,785 @@
 {
   "schemaVersion": "0.1.0",
-  "kind": "sandbox",
+  "kind": "alpha",
   "set": "SBX — Alpha Sandbox",
-  "notice": "FICTIONAL SANDBOX TEST CARDS. These are not DIVA WARS Generation I cards, are not designer-approved, and exist only to exercise the Alpha 0.1 rules engine. They have no abilities. The official design archive lives unchanged in design-archive/ and is never loaded by the game.",
+  "notice": "Playable catalog. SBX-* cards are fictional sandbox test cards with no abilities. DW01-* cards come unchanged from the designer's two-player starter kit (alpha-0.1, design-archive/starter-kit-alpha-0.1/): Diva abilities are disabled there on purpose; support cards run only through registered effect handlers. Real artist names: private playtest only (see README > Rights). The design archive itself is never loaded by the game.",
   "cards": [
-    { "id": "SBX-001", "name": "Lyra Emberveil", "title": "Spark of the Overture", "type": "diva", "level": 2, "elements": ["fire"], "atk": 900, "def": 600, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-002", "name": "Coralie Tidewhisper", "title": "Shoreline Chorister", "type": "diva", "level": 2, "elements": ["water", "spirit"], "atk": 600, "def": 1100, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-003", "name": "Vesper Galewing", "title": "Wind-Step Dancer", "type": "diva", "level": 3, "elements": ["wind"], "atk": 1200, "def": 800, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-004", "name": "Noctra Hush", "title": "Velvet Shade", "type": "diva", "level": 3, "elements": ["shadow"], "atk": 1000, "def": 1300, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-005", "name": "Solenne Brightchord", "title": "Gilded Herald", "type": "diva", "level": 4, "elements": ["light"], "atk": 1600, "def": 1200, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-006", "name": "Ravena Thunderlace", "title": "Storm Soprano", "type": "diva", "level": 4, "elements": ["lightning", "fire"], "atk": 1800, "def": 900, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-007", "name": "Terra Basswood", "title": "Granite Contralto", "type": "diva", "level": 4, "elements": ["earth"], "atk": 1300, "def": 1900, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-008", "name": "Mirelle Echoveil", "title": "Spirit Choir Medium", "type": "diva", "level": 4, "elements": ["spirit", "water"], "atk": 1500, "def": 1500, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-009", "name": "Chronia Lullwind", "title": "Keeper of Tempo", "type": "diva", "level": 5, "elements": ["time", "wind"], "atk": 2000, "def": 1700, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-010", "name": "Zazu Kaleido", "title": "Chaos Cantor", "type": "diva", "level": 5, "elements": ["chaos", "lightning"], "atk": 2200, "def": 1200, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-011", "name": "Aurelia Vantor", "title": "Crowned Mezzo", "type": "diva", "level": 6, "elements": ["light", "earth"], "atk": 2400, "def": 2000, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-012", "name": "Morwen Duskaria", "title": "Requiem Sorceress", "type": "diva", "level": 6, "elements": ["shadow", "time"], "atk": 2300, "def": 2100, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-013", "name": "Ignis Valenhart", "title": "Inferno Diva", "type": "diva", "level": 7, "elements": ["fire", "light"], "atk": 2700, "def": 2000, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-014", "name": "Seraphine Abyssa", "title": "Tidal Sovereign", "type": "diva", "level": 7, "elements": ["water", "shadow"], "atk": 2500, "def": 2600, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-015", "name": "Celestine Orovelle", "title": "Grand Aria Empress", "type": "diva", "level": 8, "elements": ["light", "lightning"], "atk": 3000, "def": 2500, "effects": [], "sandbox": true, "enabled": true },
-    { "id": "SBX-016", "name": "Umbra Nocturna", "title": "Eclipse Matriarch", "type": "diva", "level": 8, "elements": ["shadow", "chaos"], "atk": 2900, "def": 2700, "effects": [], "sandbox": true, "enabled": true }
+    {
+      "id": "SBX-001",
+      "name": "Lyra Emberveil",
+      "title": "Spark of the Overture",
+      "type": "diva",
+      "level": 2,
+      "elements": [
+        "fire"
+      ],
+      "atk": 900,
+      "def": 600,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-002",
+      "name": "Coralie Tidewhisper",
+      "title": "Shoreline Chorister",
+      "type": "diva",
+      "level": 2,
+      "elements": [
+        "water",
+        "spirit"
+      ],
+      "atk": 600,
+      "def": 1100,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-003",
+      "name": "Vesper Galewing",
+      "title": "Wind-Step Dancer",
+      "type": "diva",
+      "level": 3,
+      "elements": [
+        "wind"
+      ],
+      "atk": 1200,
+      "def": 800,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-004",
+      "name": "Noctra Hush",
+      "title": "Velvet Shade",
+      "type": "diva",
+      "level": 3,
+      "elements": [
+        "shadow"
+      ],
+      "atk": 1000,
+      "def": 1300,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-005",
+      "name": "Solenne Brightchord",
+      "title": "Gilded Herald",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "light"
+      ],
+      "atk": 1600,
+      "def": 1200,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-006",
+      "name": "Ravena Thunderlace",
+      "title": "Storm Soprano",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "lightning",
+        "fire"
+      ],
+      "atk": 1800,
+      "def": 900,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-007",
+      "name": "Terra Basswood",
+      "title": "Granite Contralto",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "earth"
+      ],
+      "atk": 1300,
+      "def": 1900,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-008",
+      "name": "Mirelle Echoveil",
+      "title": "Spirit Choir Medium",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 1500,
+      "def": 1500,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-009",
+      "name": "Chronia Lullwind",
+      "title": "Keeper of Tempo",
+      "type": "diva",
+      "level": 5,
+      "elements": [
+        "time",
+        "wind"
+      ],
+      "atk": 2000,
+      "def": 1700,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-010",
+      "name": "Zazu Kaleido",
+      "title": "Chaos Cantor",
+      "type": "diva",
+      "level": 5,
+      "elements": [
+        "chaos",
+        "lightning"
+      ],
+      "atk": 2200,
+      "def": 1200,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-011",
+      "name": "Aurelia Vantor",
+      "title": "Crowned Mezzo",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "light",
+        "earth"
+      ],
+      "atk": 2400,
+      "def": 2000,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-012",
+      "name": "Morwen Duskaria",
+      "title": "Requiem Sorceress",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "shadow",
+        "time"
+      ],
+      "atk": 2300,
+      "def": 2100,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-013",
+      "name": "Ignis Valenhart",
+      "title": "Inferno Diva",
+      "type": "diva",
+      "level": 7,
+      "elements": [
+        "fire",
+        "light"
+      ],
+      "atk": 2700,
+      "def": 2000,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-014",
+      "name": "Seraphine Abyssa",
+      "title": "Tidal Sovereign",
+      "type": "diva",
+      "level": 7,
+      "elements": [
+        "water",
+        "shadow"
+      ],
+      "atk": 2500,
+      "def": 2600,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-015",
+      "name": "Celestine Orovelle",
+      "title": "Grand Aria Empress",
+      "type": "diva",
+      "level": 8,
+      "elements": [
+        "light",
+        "lightning"
+      ],
+      "atk": 3000,
+      "def": 2500,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "SBX-016",
+      "name": "Umbra Nocturna",
+      "title": "Eclipse Matriarch",
+      "type": "diva",
+      "level": 8,
+      "elements": [
+        "shadow",
+        "chaos"
+      ],
+      "atk": 2900,
+      "def": 2700,
+      "effects": [],
+      "sandbox": true,
+      "enabled": true
+    },
+    {
+      "id": "DW01-019",
+      "name": "Janis Joplin",
+      "title": "The Wild Soul",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "fire",
+        "wind"
+      ],
+      "atk": 1900,
+      "def": 1000,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-020",
+      "name": "Patsy Cline",
+      "title": "The Heartbroken Angel",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "earth",
+        "water"
+      ],
+      "atk": 1400,
+      "def": 2000,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-022",
+      "name": "Gloria Gaynor",
+      "title": "The Survivor",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "earth",
+        "light"
+      ],
+      "atk": 1600,
+      "def": 1900,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-032",
+      "name": "Kim Wilde",
+      "title": "The Neon Rebel",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "lightning",
+        "fire"
+      ],
+      "atk": 1700,
+      "def": 1400,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-034",
+      "name": "Shania Twain",
+      "title": "The Wild Queen",
+      "type": "diva",
+      "level": 7,
+      "elements": [
+        "earth",
+        "fire"
+      ],
+      "atk": 2800,
+      "def": 2400,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-037",
+      "name": "Toni Braxton",
+      "title": "The Broken Heart",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "water",
+        "shadow"
+      ],
+      "atk": 2200,
+      "def": 2600,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-042",
+      "name": "Sarah McLachlan",
+      "title": "The Celestial Guardian",
+      "type": "diva",
+      "level": 5,
+      "elements": [
+        "light",
+        "spirit"
+      ],
+      "atk": 1700,
+      "def": 2600,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-049",
+      "name": "Kelly Clarkson",
+      "title": "The Breakaway Valkyrie",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "wind",
+        "fire"
+      ],
+      "atk": 2500,
+      "def": 2100,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-060",
+      "name": "Sia",
+      "title": "The Faceless Oracle",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "spirit",
+        "light"
+      ],
+      "atk": 2400,
+      "def": 2800,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-064",
+      "name": "Olivia Rodrigo",
+      "title": "",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "fire",
+        "shadow"
+      ],
+      "atk": 2500,
+      "def": 1900,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-066",
+      "name": "Sabrina Carpenter",
+      "title": "",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "light",
+        "chaos"
+      ],
+      "atk": 1800,
+      "def": 1600,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-067",
+      "name": "Chappell Roan",
+      "title": "",
+      "type": "diva",
+      "level": 6,
+      "elements": [
+        "fire",
+        "chaos"
+      ],
+      "atk": 2400,
+      "def": 2200,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-069",
+      "name": "SZA",
+      "title": "",
+      "type": "diva",
+      "level": 7,
+      "elements": [
+        "water",
+        "spirit"
+      ],
+      "atk": 2400,
+      "def": 2900,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-071",
+      "name": "Tyla",
+      "title": "",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "water",
+        "earth"
+      ],
+      "atk": 1700,
+      "def": 1900,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-072",
+      "name": "Gracie Abrams",
+      "title": "",
+      "type": "diva",
+      "level": 4,
+      "elements": [
+        "spirit",
+        "time"
+      ],
+      "atk": 1400,
+      "def": 2000,
+      "effects": [],
+      "text": "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-073",
+      "name": "Stronger",
+      "title": "Standard Song",
+      "type": "song",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "fire",
+        "earth"
+      ],
+      "atk": 0,
+      "effect": "stronger",
+      "def": 0,
+      "effects": [],
+      "text": "Target 1 face-up allied Diva: +1000 ATK this turn. If original Kelly Clarkson is the target, also +500 DEF and prevent its first battle destruction this turn.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-077",
+      "name": "Respect",
+      "title": "Quick Song",
+      "type": "song",
+      "subtype": "quick",
+      "level": 0,
+      "elements": [
+        "spirit",
+        "earth"
+      ],
+      "atk": 0,
+      "effect": "respect",
+      "def": 0,
+      "effects": [],
+      "text": "Directly chain to an opposing card/ability targeting exactly 1 face-up allied Diva and no other cards: negate its effect. If target is original Aretha and remains face-up allied, it cannot be targeted by opposing effects this turn; gain 500 FP.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-078",
+      "name": "Firework",
+      "title": "Standard Song",
+      "type": "song",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "fire",
+        "light"
+      ],
+      "atk": 0,
+      "effect": "firework",
+      "def": 0,
+      "effects": [],
+      "text": "Target 1 face-up allied Fire or Light Diva: +700 ATK this turn. First time it destroys an opposing Diva by battle this turn, inflict 500 FP. If original Katy Perry is target, use +1000 ATK and 1000 FP instead.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-079",
+      "name": "Unbreak My Heart",
+      "title": "Standard Song",
+      "type": "song",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "water",
+        "spirit"
+      ],
+      "atk": 0,
+      "effect": "unbreak-my-heart",
+      "def": 0,
+      "effects": [],
+      "text": "Gain 1500 FP (2500 instead if your FP is 2000 or less at resolution). If original Toni Braxton is face-up allied at resolution, gain another 1000 FP, then may return 1 original Level 4 or lower Water/Spirit Diva from your HOF to hand.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-080",
+      "name": "Rolling in the Deep",
+      "title": "Standard Song",
+      "type": "song",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "water",
+        "shadow"
+      ],
+      "atk": 0,
+      "effect": "rolling-in-the-deep",
+      "def": 0,
+      "effects": [],
+      "text": "Target 1 face-up opposing Support; destroy it. Alternatively, if original Adele is controlled face-up at activation and resolution, target up to 2; destroy remaining legal targets. If both destroyed, inflict 500 FP.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-094",
+      "name": "Wrecking Ball",
+      "title": "Standard Trap",
+      "type": "trap",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "fire",
+        "earth"
+      ],
+      "atk": 0,
+      "effect": "wrecking-ball",
+      "def": 0,
+      "effects": [],
+      "text": "After opponent Normal Summons face-up Diva: target and destroy 1 face-up opposing Support. Alternative if original Miley Cyrus face-up allied at activation and resolution: after Normal or Special Summon, target up to 2 instead. Destroy remaining legal targets; if both destroyed, inflict 500 FP.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-096",
+      "name": "Fighter",
+      "title": "Standard Trap",
+      "type": "trap",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "fire",
+        "spirit"
+      ],
+      "atk": 0,
+      "effect": "fighter",
+      "def": 0,
+      "effects": [],
+      "text": "After allied Diva(s) destroyed by battle or opposing effect: target surviving face-up allied Diva; +1000 ATK until end of your next turn. If original Christina Aguilera is target, +1500 instead and first qualifying opposing Diva battle destruction by it before expiry inflicts 1000 FP.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-097",
+      "name": "Since U Been Gone",
+      "title": "Standard Trap",
+      "type": "trap",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "wind",
+        "light"
+      ],
+      "atk": 0,
+      "effect": "since-u-been-gone",
+      "def": 0,
+      "effects": [],
+      "text": "After allied Diva(s) destroyed by battle or opposing effect: draw 1, then may Special Summon Level 4 or lower Diva from hand in DEF. If original Kelly face-up allied at resolution, draw 2 instead and may summon Level 5 or lower in either position. Summoned abilities negated this turn; no Tribute/material this turn.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-098",
+      "name": "No More Tears",
+      "title": "Standard Trap",
+      "type": "trap",
+      "subtype": "standard",
+      "level": 0,
+      "elements": [
+        "water",
+        "light"
+      ],
+      "atk": 0,
+      "effect": "no-more-tears",
+      "def": 0,
+      "effects": [],
+      "text": "On opposing attack declaration after another declaration in same Battle Phase: negate current attack, end Battle Phase, gain 500 FP. If original Barbra or Donna face-up allied at resolution gain 1500 instead; if both, 2500 instead and may draw 1. Requires pending negatable attack.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-110",
+      "name": "The Bodyguard",
+      "title": "Album",
+      "type": "album",
+      "level": 0,
+      "elements": [
+        "spirit",
+        "water"
+      ],
+      "atk": 0,
+      "effect": "the-bodyguard",
+      "def": 0,
+      "effects": [],
+      "text": "I I Have Nothing: face-up allied Spirit/Water Divas +500 DEF. II Run to You: Quick, once/global turn, pay 500 FP on opposing attack against face-up ally; negate pending attack. III I Will Always Love You: on unlock gain 1500 FP. Whitney signature not in this kit.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-114",
+      "name": "Lemonade",
+      "title": "Album",
+      "type": "album",
+      "level": 0,
+      "elements": [
+        "fire",
+        "light"
+      ],
+      "atk": 0,
+      "effect": "lemonade",
+      "def": 0,
+      "effects": [],
+      "text": "I Hold Up: allied face-up Fire/Light Divas +400 ATK/DEF while 2+ face-up allies. II Freedom: Quick, once/global turn, pay 500 FP; target ally and remove eligible lingering opposing stat reductions, ability negation and attack restrictions. III Formation: on unlock, if 2+ face-up allies, all current face-up allies +500 ATK/DEF until end of opponent next turn. Beyonce signature not in this kit.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-118",
+      "name": "Inferno Arena",
+      "title": "Stage",
+      "type": "stage",
+      "level": 0,
+      "elements": [
+        "fire"
+      ],
+      "atk": 0,
+      "effect": "inferno-arena",
+      "def": 0,
+      "effects": [],
+      "text": "All face-up allied Fire Divas +500 ATK. Once/global turn: when allied Fire Diva destroys opposing Diva by battle and survives face-up allied, inflict 500 FP. Own Main once/turn: pay 500 FP; target face-up allied Fire Diva +500 ATK this turn; first opposing Diva it destroys by battle this turn inflicts 500 FP (mutual destruction qualifies).",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1"
+    },
+    {
+      "id": "DW01-119",
+      "name": "The Sunken Palace",
+      "title": "Stage (Provisional)",
+      "type": "stage",
+      "level": 0,
+      "elements": [
+        "water"
+      ],
+      "atk": 0,
+      "effect": "the-sunken-palace",
+      "def": 0,
+      "effects": [],
+      "text": "All face-up allied Water Divas +500 DEF. Once/global turn: after completed battle, face-up allied DEF Water defender survives opposing attack: gain 500 FP. Own Main once/turn: pay 500 FP; control face-up Water Diva; target face-up opposing ATK Diva, change to DEF, then -500 DEF this turn if changed.",
+      "sandbox": false,
+      "enabled": true,
+      "kit": "starter-alpha-0.1",
+      "provisional": true
+    }
   ],
   "decks": [
     {
@@ -27,8 +787,20 @@
       "name": "Crimson Overture",
       "label": "Sandbox test deck — not a legal Generation I deck",
       "cards": {
-        "SBX-001": 3, "SBX-002": 3, "SBX-003": 3, "SBX-004": 3, "SBX-005": 3, "SBX-006": 3, "SBX-007": 3, "SBX-008": 3,
-        "SBX-009": 3, "SBX-010": 3, "SBX-011": 3, "SBX-012": 2, "SBX-013": 3, "SBX-015": 2
+        "SBX-001": 3,
+        "SBX-002": 3,
+        "SBX-003": 3,
+        "SBX-004": 3,
+        "SBX-005": 3,
+        "SBX-006": 3,
+        "SBX-007": 3,
+        "SBX-008": 3,
+        "SBX-009": 3,
+        "SBX-010": 3,
+        "SBX-011": 3,
+        "SBX-012": 2,
+        "SBX-013": 3,
+        "SBX-015": 2
       }
     },
     {
@@ -36,8 +808,64 @@
       "name": "Midnight Requiem",
       "label": "Sandbox test deck — not a legal Generation I deck",
       "cards": {
-        "SBX-001": 3, "SBX-002": 3, "SBX-003": 3, "SBX-004": 3, "SBX-005": 3, "SBX-006": 3, "SBX-007": 3, "SBX-008": 3,
-        "SBX-009": 3, "SBX-010": 3, "SBX-011": 2, "SBX-012": 3, "SBX-014": 3, "SBX-016": 2
+        "SBX-001": 3,
+        "SBX-002": 3,
+        "SBX-003": 3,
+        "SBX-004": 3,
+        "SBX-005": 3,
+        "SBX-006": 3,
+        "SBX-007": 3,
+        "SBX-008": 3,
+        "SBX-009": 3,
+        "SBX-010": 3,
+        "SBX-011": 2,
+        "SBX-012": 3,
+        "SBX-014": 3,
+        "SBX-016": 2
+      }
+    },
+    {
+      "id": "KIT-A",
+      "name": "Inferno Dominion",
+      "label": "Starter kit A (alpha-0.1) — Diva abilities disabled",
+      "cards": {
+        "DW01-019": 3,
+        "DW01-032": 3,
+        "DW01-066": 3,
+        "DW01-072": 3,
+        "DW01-064": 3,
+        "DW01-067": 3,
+        "DW01-049": 3,
+        "DW01-034": 3,
+        "DW01-073": 3,
+        "DW01-078": 3,
+        "DW01-080": 2,
+        "DW01-096": 2,
+        "DW01-094": 2,
+        "DW01-114": 2,
+        "DW01-118": 2
+      }
+    },
+    {
+      "id": "KIT-B",
+      "name": "Tidal Sovereignty",
+      "label": "Starter kit B (alpha-0.1) — Diva abilities disabled",
+      "cards": {
+        "DW01-020": 3,
+        "DW01-022": 3,
+        "DW01-071": 3,
+        "DW01-072": 3,
+        "DW01-037": 3,
+        "DW01-042": 3,
+        "DW01-060": 3,
+        "DW01-069": 3,
+        "DW01-079": 3,
+        "DW01-080": 3,
+        "DW01-077": 2,
+        "DW01-098": 2,
+        "DW01-097": 2,
+        "DW01-110": 2,
+        "DW01-119": 2
       }
     }
   ]

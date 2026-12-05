@@ -9,6 +9,7 @@ export interface RulesConfig {
   openingHand: number;
   handLimit: number;
   divaZones: number;
+  supportZones: number;
   deckMin: number;
   deckMax: number;
   maxCopies: number;
@@ -27,6 +28,7 @@ export const DEFAULT_RULES: RulesConfig = {
   openingHand: 5,
   handLimit: 7,
   divaZones: 5,
+  supportZones: 5,
   deckMin: 40,
   deckMax: 60,
   maxCopies: 3,
