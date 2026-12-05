@@ -317,11 +317,9 @@ describe('starter kit support cards', () => {
 });
 
 describe('starter kit: computer vs computer', () => {
-  /** Who must act next: a pending choice, then whoever holds priority in a window, then the turn player. */
-  const actor = (s: GameState): PlayerId => (s.pending ? s.pending.player : s.window ? s.window.priority : s.activePlayer);
 
   it('plays full Inferno vs Tidal duels using only legal actions, on projections, to a finish', async () => {
-    const { chooseAction, createGame, applyAction } = await import('../src/engine');
+    const { chooseAction, createGame, applyAction, actorOf: actor } = await import('../src/engine');
     const { catalog, kitA, kitB } = await import('./helpers');
     let finished = 0;
     const seen = new Set<string>();

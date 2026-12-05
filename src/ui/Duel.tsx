@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  applyAction, chooseAction, createGame, expandDeck, projectState,
+  actorOf, applyAction, chooseAction, createGame, expandDeck, projectState,
   type Action, type DeckList, type GameState, type PlayerId,
 } from '../engine';
 import { catalog } from '../data/catalog';
@@ -21,7 +21,7 @@ export function Duel({ you, cpu, onExit }: { you: DeckList; cpu: DeckList; onExi
   const [state, setState] = useState(() => newDuel(you, cpu));
   const [error, setError] = useState('');
   const view = useMemo(() => projectState(state, YOU), [state]);
-  const cpuToAct = !state.outcome && (state.pending ? state.pending.player === CPU : state.activePlayer === CPU);
+  const cpuToAct = !state.outcome && actorOf(state) === CPU;
 
   const act = (action: Action) => {
     const r = applyAction(state, { actor: YOU, action, expectedRevision: state.revision });

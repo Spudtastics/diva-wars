@@ -1,4 +1,4 @@
-# Game Design — Alpha 0.2 Sandbox Ruleset
+# Game Design — Alpha 0.3 Ruleset
 
 This document describes the rules **as implemented** in ruleset `alpha-0.2.1-rulebook-v1.0`. They follow the approved Official Rulebook v1.0 (`design-archive/v2.0-handoff/`) where it covers them, the older prototype baseline otherwise, and are configurable in `src/engine/rules.ts`. For what is established, proposed or open, see [DECISIONS.md](DECISIONS.md).
 
@@ -8,7 +8,17 @@ Two performers duel for the Crown. Each summons Divas onto their stage and battl
 
 ## Zones
 
-Per player: deck, hand, 5 Diva zones, Hall of Fame (HOF, the public discard pile). Support zones, the Stage zone, the Extra Deck and the Silent Void are not active in this build.
+Per player: deck, hand, 5 Diva zones, Hall of Fame (HOF, the public discard pile). 5 support zones and 1 Stage zone (starter kit decks). The Extra Deck and the Silent Void are not active in this build.
+
+## Support cards (starter kit)
+
+- **Song**: played from hand in your Main Phase, resolves, goes to the HOF. **Quick Song**: as a Song, and also as a response on your own turn from hand, or from a Set position from the turn after it was Set.
+- **Trap**: Set first; from the turn after, it can respond when its trigger happens (summon, attack, destruction).
+- **Album**: stays on the field; advances one track at each of its owner's Standby Phases (optional), unlocking the next effect. Track II effects may cost Fame.
+- **Stage**: one per player; a new one replaces the old. Some Stages have a once-per-turn ability.
+- **Response windows** open after a card is activated, a Diva is summoned, an attack is declared, or a Diva is destroyed in battle. The turn player gets priority first; two passes in a row resolve the chain last-in, first-out. Players with no legal response pass automatically.
+- **Costs** are paid in Fame and need more Fame than the cost.
+- Temporary ATK/DEF changes last until the End Phase named on the card. Rulings are listed as K1–K10 in DECISIONS.md.
 
 ## Setup
 

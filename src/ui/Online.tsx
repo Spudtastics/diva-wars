@@ -10,7 +10,7 @@ const NAME_KEY = 'divawars.name';
 export function Online({ onExit }: { onExit: () => void }) {
   const { status, session, view, room, error, send, leave } = useOnline();
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? '');
-  const [deckId, setDeckId] = useState(catalog.decks[0].id);
+  const [deckId, setDeckId] = useState((catalog.decks.find((d) => d.id.startsWith('KIT')) ?? catalog.decks[0]).id);
   const [code, setCode] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -50,7 +50,7 @@ export function Online({ onExit }: { onExit: () => void }) {
       <article className="doc lobby">
         <button className="ghost back" onClick={exit}>‹ Back</button>
         <h1>Online Duel</h1>
-        <p className="badge">Private room · Alpha 0.2</p>
+        <p className="badge">Private room · Alpha 0.3</p>
         <p className={`conn conn-${status}`} role="status">
           {status === 'open' ? '● Connected to the game server' : status === 'connecting' ? '○ Connecting to the game server…' : '○ Server unreachable — retrying…'}
         </p>
@@ -82,7 +82,7 @@ export function Online({ onExit }: { onExit: () => void }) {
                 {catalog.decks.map((d) => (
                   <label key={d.id} className={deckId === d.id ? 'chosen' : ''}>
                     <input type="radio" name="deck" value={d.id} checked={deckId === d.id} onChange={() => setDeckId(d.id)} />
-                    {d.name} <small>sandbox test deck</small>
+                    {d.name} <small>{d.id.startsWith('KIT') ? 'starter kit deck' : 'sandbox test deck'}</small>
                   </label>
                 ))}
               </fieldset>

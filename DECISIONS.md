@@ -47,6 +47,21 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 | P18 | Online: rematch needs both players; leaving a running duel concedes | — | Dev team |
 | P19 | Online: first player chosen by the server's secret seed | random | Same as P6 |
 
+## Starter kit rulings (alpha-0.1, flag for designer review)
+
+| # | Ruling | Why |
+|---|---|---|
+| K1 | Respect may target a face-up Diva on either side, but only when the last chain link is the opponent's and has exactly one target | Kit check 6; the card text does not say whose Diva |
+| K2 | Album track unlocks resolve immediately at Standby (no response window) | Kit text says "advance"; keeps Standby simple |
+| K3 | No attack replay: no kit card changes an attack's target | Nothing in the kit needs it |
+| K4 | Automatic passing tells a player whether the opponent could have responded | Acceptable for a private alpha; a "always ask" mode can be added |
+| K5 | Since U Been Gone cannot be activated with an empty deck | Drawing from an empty deck would lose the duel |
+| K6 | Clauses that name Divas not in the kit (Adele, Miley, Christina, Aretha, Barbra/Donna, Kelly on Since U Been Gone) are skipped | Do not invent; those cards are not playable yet |
+| K7 | Firework and Inferno Arena burns apply even when both Divas are destroyed; battle damage and victory are checked before burns and heals | Kit order of operations |
+| K8 | Costs need Fame strictly greater than the cost | Paying cannot drop a player to 0 |
+| K9 | A Stage counts only after its activation resolves; a new Stage sends the old one to the Hall of Fame on activation | One Stage per player |
+| K10 | The Sunken Palace is marked provisional in the kit and is played as printed | Kit notes |
+
 ## Engineering decisions (dev team)
 
 | # | Decision | Why |
@@ -84,7 +99,7 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 - Forbidden victory trigger: immediate win, summon Primadonna, or a further action? Hand or field assembly? (MGD §3, §7)
 - Hall of Fame zone; Fusion and Ascension recipes; extra deck contents; where Goddesses go.
 - Divine and Forbidden summon restrictions; Legendary class restrictions.
-- Songs, Traps, Stages, Equipment, Albums: timing, chains, response windows.
+- Equipment cards; support timing beyond the starter kit (K1–K10 are alpha rulings).
 - Audience control: keep or remove?
 - Element interactions (none established).
 - Tina / Britney / Whitney ID conflicts, IDs 029 / 031 / 144, third goddess, Forbidden numbering.

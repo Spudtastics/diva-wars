@@ -1,8 +1,8 @@
-# DIVA WARS: Battle for the Crown — Alpha 0.2
+# DIVA WARS: Battle for the Crown — Alpha 0.3
 
 A browser trading card game prototype. Two players summon Divas, battle on a five-zone stage and try to reduce the rival's **Fame** to zero.
 
-> **Status: private sandbox prototype.** Every playable card is a fictional test card (`SBX-…`) with placeholder art. All rules are *prototype proposals* awaiting the designer's approval (see [DECISIONS.md](DECISIONS.md)). Do not deploy publicly: see [Rights](#rights).
+> **Status: private test build.** Playable cards are the designer's Two-Player Starter Kit (alpha proxies, real artist names, placeholder art) and fictional sandbox cards (`SBX-…`). Rules are *prototype proposals* awaiting the designer's approval (see [DECISIONS.md](DECISIONS.md)). The site must stay behind a password: see [Site password](#site-password) and [Rights](#rights).
 
 ## Quick start
 
@@ -39,11 +39,17 @@ The server deals, shuffles and checks every move; each browser only receives wha
 - **Different houses:** deploy to Render (free). Push this repo to a **private** GitHub repository, then in Render choose **New → Blueprint**, pick the repo and **Apply**; [render.yaml](render.yaml) holds the settings. Other Node hosts work too: build `npm ci && npm run build`, start `npm start`, Node 22; the host sets `PORT`. Keep the address private (see [Rights](#rights)).
   - Render's free plan sleeps after ~15 idle minutes; the first visit afterwards takes about a minute to wake, and any unfinished duel is lost.
 
+## Site password
+
+Set the environment variable `SITE_PASSWORD` and everyone must enter it before seeing any page or joining a duel. A correct password sets a cookie for 30 days. Without it the site is open locally, but on Render it stays locked until the variable is set. To set it on Render: **Dashboard → diva-wars → Environment → Add Environment Variable**, key `SITE_PASSWORD`, then **Save and deploy**. Never put the password in the repository.
+
 ## What's in Alpha 0.1
 
 Main menu · player vs computer · interactive battlefield · draw and hand management (hand limit) · normal and tribute summoning · set / attack / defense positions and flip summon · combat resolution · Fame tracking · turn and phase management · duel log · victory / defeat / draw screens · card inspection and card gallery · Hall of Fame viewer. Responsive from phones to desktops; keyboard focusable; honors `prefers-reduced-motion`.
 
-**Switched off on purpose** (designed but not approved): Songs, Traps, Stages, card abilities, Fusion, Ascension, Divine Goddesses, the Forbidden victory, Hall of Fame.
+**Added in 0.3:** the Two-Player Starter Kit decks with Songs, Traps, Albums and Stages, response windows and chains, and the site password.
+
+**Switched off on purpose** (designed but not approved): Diva abilities, Fusion, Ascension, Divine Goddesses, the Forbidden victory.
 
 ## Project layout
 
@@ -99,4 +105,4 @@ Online, the same `src/engine` runs in `server/game-server.ts`: the server holds 
 
 ## Rights
 
-This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The design archive contains real artist names and is kept for reference only. No third-party game assets or interfaces are used. The menu theme (`public/theme.mp3`) was made by the project owner with Suno; check the Suno plan's terms before any commercial use.
+This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The starter kit decks show real artist names, so the deployed site is kept behind `SITE_PASSWORD` and the address stays private; do not remove the password before rights are resolved. No third-party game assets or interfaces are used. The menu theme (`public/theme.mp3`) was made by the project owner with Suno; check the Suno plan's terms before any commercial use.

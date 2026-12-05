@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DEFAULT_RULES, tributesRequired, type CardDef, type DeckList } from '../engine';
 import { catalog } from '../data/catalog';
-import { CardFace } from './Card';
+import { CardFace, typeLabel } from './Card';
 import { Duel } from './Duel';
 import { Modal } from './Modal';
 import { Online } from './Online';
@@ -54,21 +54,26 @@ function useMenuMusic(onMenu: boolean) {
 }
 
 function Menu({ go }: { go: (s: Screen) => void }) {
-  const [a, b] = catalog.decks;
+  const deck = (id: string) => catalog.decks.find((d) => d.id === id)!;
+  const pairs = [
+    [deck('KIT-A'), deck('KIT-B'), 'starter kit deck'],
+    [deck('KIT-B'), deck('KIT-A'), 'starter kit deck'],
+    [deck('SBX-DECK-A'), deck('SBX-DECK-B'), 'sandbox test deck · no support cards'],
+  ] as const;
   return (
     <div className="menu">
       <div className="logo">
         <span className="logo-crown">♛</span>
         <h1>DIVA WARS</h1>
         <p className="logo-sub">Battle for the Crown</p>
-        <p className="badge">Alpha 0.2 · Sandbox prototype</p>
+        <p className="badge">Alpha 0.3 · Starter kit test edition</p>
       </div>
       <nav className="menu-buttons" aria-label="Main menu">
         <h2>Duel vs Computer</h2>
-        {[[a, b], [b, a]].map(([you, cpu]) => (
+        {pairs.map(([you, cpu, note]) => (
           <button key={you.id} className="gold big" onClick={() => go({ name: 'duel', you, cpu })}>
             Play “{you.name}”
-            <small>vs “{cpu.name}” · sandbox test deck</small>
+            <small>vs “{cpu.name}” · {note}</small>
           </button>
         ))}
         <h2>Duel a friend</h2>
@@ -81,7 +86,7 @@ function Menu({ go }: { go: (s: Screen) => void }) {
           <button onClick={() => go({ name: 'about' })}>About</button>
         </div>
       </nav>
-      <p className="fineprint">All cards in this build are fictional sandbox test cards with placeholder art. Rules are prototype proposals, not final.</p>
+      <p className="fineprint">Private test build. Starter kit cards use placeholder art and are alpha proxies; Diva abilities are off. Rules are prototype proposals, not final.</p>
     </div>
   );
 }
@@ -112,7 +117,7 @@ function HowTo({ back }: { back: () => void }) {
         {r.tributeTable.map((row, i) => (
           <li key={i}>Level {i === 0 ? 1 : r.tributeTable[i - 1].maxLevel + 1}–{row.maxLevel}: {row.tributes === 0 ? 'no tribute' : `tribute ${row.tributes} of your Divas`}</li>
         ))}
-        <li>Level {r.tributeTable[r.tributeTable.length - 1].maxLevel + 1}+: special summoning only (not in this build).</li>
+        <li>Level {r.tributeTable[r.tributeTable.length - 1].maxLevel + 1}+: special summoning only.</li>
         <li><b>Summon</b> places a Diva face-up in attack position. <b>Set</b> places it face-down in defense position.</li>
         <li>From the next turn, change a Diva’s position once per turn (not after it attacked), or flip summon a set Diva.</li>
       </ul>
@@ -123,10 +128,19 @@ function HowTo({ back }: { back: () => void }) {
         <li><b>Direct attack</b> is only possible when your rival controls no Divas.</li>
         <li>Face-down Divas are revealed when attacked.</li>
       </ul>
+      <h2>Support cards (starter kit decks)</h2>
+      <ul>
+        <li><b>Songs</b> are played from your hand in your Main Phase and go to the Hall of Fame after resolving. <b>Quick Songs</b> can also answer your rival, from a Set position, from the turn after you Set them.</li>
+        <li><b>Traps</b> are Set face-down first and spring from your rival’s next turn when their trigger happens (a summon, an attack, a destruction).</li>
+        <li><b>Albums</b> stay on the field and advance one track at each of your Standby Phases, unlocking stronger effects.</li>
+        <li><b>Stages</b> sit in their own zone; one per player. Playing a new one replaces the old.</li>
+        <li>You have {r.supportZones} support zones. When a card is played, the other player may respond; responses resolve last-in, first-out. If you have no possible response, the game passes for you.</li>
+        <li>Costs are paid in Fame, and you can only pay when you have more Fame than the cost.</li>
+      </ul>
       <h2>Controls</h2>
       <p>Tap a card to select it; available actions appear in the gold bar in the middle. Tap Inspect to view any visible card. The 📜 Log button shows every event.</p>
       <h2>Not in this build</h2>
-      <p>Songs, Traps, Stages, card abilities, Fusion, Ascension, Divine Goddesses and the Forbidden victory are designed but not yet approved, so they are switched off.</p>
+      <p>Diva abilities, support-card clauses that name Divas outside the starter kit, Fusion, Ascension, Divine Goddesses and the Forbidden victory are switched off.</p>
     </article>
   );
 }
@@ -138,7 +152,7 @@ function Gallery({ back }: { back: () => void }) {
     <article className="doc wide">
       <Back back={back} />
       <h1>Card Gallery</h1>
-      <p className="badge">{cards.length} fictional sandbox cards · rendered from CARDS.json</p>
+      <p className="badge">{cards.length} cards · starter kit alpha-0.1 and sandbox · rendered from CARDS.json</p>
       <div className="gallery">
         {cards.map((c) => (
           <button key={c.id} className="plain" onClick={() => setInspect(c)} aria-label={`Inspect ${c.name}`}>
@@ -151,8 +165,10 @@ function Gallery({ back }: { back: () => void }) {
           <div className="inspect">
             <CardFace def={inspect} size="lg" />
             <dl>
-              <dt>Level</dt><dd>{inspect.level} — tributes required: {tributesRequired(inspect.level, DEFAULT_RULES)}</dd>
-              <dt>Elements</dt><dd>{inspect.elements.join(' / ')}</dd>
+              {inspect.type === 'diva'
+                ? <><dt>Level</dt><dd>{inspect.level} — tributes required: {tributesRequired(inspect.level, DEFAULT_RULES)}</dd></>
+                : <><dt>Type</dt><dd>{typeLabel(inspect)}</dd></>}
+              <dt>Elements</dt><dd>{inspect.elements.join(' / ') || '—'}</dd>
               <dt>In decks</dt><dd>{catalog.decks.map((d) => `${d.name}: ${d.cards[inspect.id] ?? 0}`).join(' · ')}</dd>
             </dl>
           </div>
@@ -167,9 +183,10 @@ function About({ back }: { back: () => void }) {
     <article className="doc">
       <Back back={back} />
       <h1>About this build</h1>
-      <p><b>DIVA WARS: Battle for the Crown</b> — Alpha 0.2 prototype: local duels vs the computer and private online duels by room code.</p>
+      <p><b>DIVA WARS: Battle for the Crown</b> — Alpha 0.3 test build: local duels vs the computer and private online duels by room code, with the Two-Player Starter Kit (alpha-0.1).</p>
       <ul>
-        <li>Every card here is a <b>fictional sandbox test card</b>. None are Generation I cards.</li>
+        <li>The starter kit decks use <b>alpha proxy cards</b> from the designer’s kit, with placeholder art. The SBX cards are fictional sandbox test cards.</li>
+        <li>Diva abilities are off; support cards use only the kit’s printed text.</li>
         <li>All rules are <b>prototype proposals</b> and can change after the designer’s review.</li>
         <li>Artwork is placeholder until approved assets are supplied.</li>
         <li>The Generation I design archive is kept unchanged in the repository and is not loaded by the game.</li>

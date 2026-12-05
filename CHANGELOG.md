@@ -2,6 +2,17 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow the alpha milestones.
 
+## [0.3.0] — 2026-12-05
+
+### Added
+- **Two-Player Starter Kit (alpha-0.1)** from the designer, archived byte-for-byte in `design-archive/starter-kit-alpha-0.1/` and playable: decks "Inferno Dominion" (KIT-A) and "Tidal Sovereignty" (KIT-B), 40 cards each, in local and online duels. Kit cards are alpha proxies with placeholder art; Diva abilities stay off.
+- **Support card engine**: Songs, Quick Songs, Traps, Albums (tracks advance at Standby), Stages (one per player). Five support zones plus a Stage zone. Response windows after summons, attacks and destructions; chains resolve last-in, first-out. A player with no possible response passes automatically.
+- Each support card runs a registered handler (`EFFECT_IDS` in `src/engine/support.ts`) that implements only the kit's printed text. An unknown handler id stops the catalog from loading. Clauses that name Divas outside the kit are not active.
+- The computer opponent plays support cards and responds in windows.
+- **Site password gate** (`SITE_PASSWORD`): every page, asset and the online server need the password. On Render the site stays locked (503) until the password is set. Login attempts are limited to 10 per minute per address.
+- The board shows support rows, the Stage, the chain, response, Standby and choice prompts, and live ATK/DEF changes (green up, red down).
+- Tests: 77 (all 9 starter kit checks, per-card tests, 30 computer-vs-computer kit duels, password gate).
+
 ## [0.2.1] — 2026-12-05
 
 ### Added

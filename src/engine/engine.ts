@@ -93,6 +93,11 @@ function combinations<T>(items: T[], k: number): T[][] {
   return items.flatMap((x, i) => combinations(items.slice(i + 1), k - 1).map((rest) => [x, ...rest]));
 }
 
+/** Who must act next: a pending choice, then whoever holds priority in a response window, then the turn player. */
+export function actorOf(s: GameState): PlayerId {
+  return s.pending ? s.pending.player : s.window ? s.window.priority : s.activePlayer;
+}
+
 export function canEnterBattle(s: GameState): boolean {
   return !(s.turn === 1 && s.config.firstPlayerSkipsBattle);
 }
