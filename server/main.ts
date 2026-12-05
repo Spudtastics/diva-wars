@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { networkInterfaces } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createGate } from './auth.ts';
 import { attachGameServer } from './game-server.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -14,7 +15,14 @@ const TYPES: Record<string, string> = {
   '.mp3': 'audio/mpeg',
 };
 
+// On Render (RENDER is set by the host) the site fails closed until SITE_PASSWORD is configured.
+const gate = createGate(process.env.SITE_PASSWORD ?? '', Boolean(process.env.RENDER));
+
 const server = createServer(async (req, res) => {
+  if (!gate.allowed(req)) {
+    gate.handle(req, res);
+    return;
+  }
   let file: string;
   try {
     const rel = normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)).replace(/^[/\\]+/, '');
@@ -53,7 +61,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-attachGameServer(server);
+attachGameServer(server, { authorize: (req) => gate.allowed(req) });
 server.on('upgrade', (req, socket) => {
   if (!req.url?.startsWith('/ws')) socket.destroy(); // only the game socket is served here
 });

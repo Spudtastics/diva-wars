@@ -1,6 +1,6 @@
 // Authoritative room server. Holds the real GameState; clients only send intents and only
 // ever receive their own projectState view. Runs on plain Node (type stripping) and inside Vite dev.
-import type { Server } from 'node:http';
+import type { IncomingMessage, Server } from 'node:http';
 import { randomInt, randomUUID } from 'node:crypto';
 import { WebSocketServer, type WebSocket } from 'ws';
 import cardsJson from '../CARDS.json' with { type: 'json' };
@@ -35,6 +35,8 @@ export interface GameServerOptions {
   /** How long a disconnected player may take to come back before forfeiting (proposal: 60 s). */
   graceMs?: number;
   path?: string;
+  /** Optional check on the upgrade request (e.g. the site password cookie). Refused sockets get 401. */
+  authorize?: (req: IncomingMessage) => boolean;
 }
 
 export function attachGameServer(http: Server, opts: GameServerOptions = {}) {
@@ -46,6 +48,10 @@ export function attachGameServer(http: Server, opts: GameServerOptions = {}) {
   http.on('upgrade', (req, socket, head) => {
     // Other upgrade requests (e.g. Vite's HMR socket) are left to their own handlers.
     if (new URL(req.url ?? '/', 'http://x').pathname !== path) return;
+    if (opts.authorize && !opts.authorize(req)) {
+      socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+      return;
+    }
     wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
   });
 
