@@ -47,6 +47,7 @@ export const stageIs = (s: GameState, p: PlayerId, effect: string): boolean => {
 export function stats(s: GameState, iid: string): { atk: number; def: number } {
   const c = s.cards[iid];
   const d = s.defs[c.defId];
+  if (!d) return { atk: 0, def: 0 }; // hidden in this projection
   let atk = d.atk;
   let def = d.def;
   if (c.zone !== 'field' || !c.faceUp) return { atk, def };

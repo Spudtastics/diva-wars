@@ -315,3 +315,31 @@ describe('starter kit support cards', () => {
     expect(projectState(s, 0).cards[set].defId).toBe(FIGHTER);
   });
 });
+
+describe('starter kit: computer vs computer', () => {
+  /** Who must act next: a pending choice, then whoever holds priority in a window, then the turn player. */
+  const actor = (s: GameState): PlayerId => (s.pending ? s.pending.player : s.window ? s.window.priority : s.activePlayer);
+
+  it('plays full Inferno vs Tidal duels using only legal actions, on projections, to a finish', async () => {
+    const { chooseAction, createGame, applyAction } = await import('../src/engine');
+    const { catalog, kitA, kitB } = await import('./helpers');
+    let finished = 0;
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 30; seed++) {
+      let s = createGame({ seed, decks: [kitA, kitB], names: ['A', 'B'], catalog: catalog.cards });
+      for (let i = 0; i < 4000 && !s.outcome; i++) {
+        const p = actor(s);
+        const a = chooseAction(projectState(s, p), p);
+        expect(a, `seed ${seed} step ${i}: no action for player ${p}`).not.toBeNull();
+        if (a!.type === 'activate') seen.add(s.defs[s.cards[a!.card].defId].effect + ':' + a!.part);
+        const r = applyAction(s, { actor: p, action: a! });
+        expect(r.ok, `seed ${seed} step ${i}: ${!r.ok && r.error}`).toBe(true);
+        s = r.state;
+      }
+      if (s.outcome) finished++;
+    }
+    expect(finished).toBe(30);
+    // Most support effects actually get used across these games.
+    expect(seen.size).toBeGreaterThanOrEqual(12);
+  });
+});
