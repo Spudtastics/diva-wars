@@ -1,0 +1,241 @@
+{
+  "version": "alpha-0.1",
+  "diva_abilities_disabled": true,
+  "provisional": [
+    119
+  ],
+  "decks": {
+    "A": {
+      "19": 3,
+      "32": 3,
+      "66": 3,
+      "72": 3,
+      "64": 3,
+      "67": 3,
+      "49": 3,
+      "34": 3,
+      "73": 3,
+      "78": 3,
+      "80": 2,
+      "96": 2,
+      "94": 2,
+      "114": 2,
+      "118": 2
+    },
+    "B": {
+      "20": 3,
+      "22": 3,
+      "71": 3,
+      "72": 3,
+      "37": 3,
+      "42": 3,
+      "60": 3,
+      "69": 3,
+      "79": 3,
+      "80": 3,
+      "77": 2,
+      "98": 2,
+      "97": 2,
+      "110": 2,
+      "119": 2
+    }
+  },
+  "cards": {
+    "64": [
+      "Olivia Rodrigo",
+      "DIVA",
+      "Fire / Shadow",
+      "Level 6 | ATK 2500 | DEF 1900",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "66": [
+      "Sabrina Carpenter",
+      "DIVA",
+      "Light / Chaos",
+      "Level 4 | ATK 1800 | DEF 1600",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "67": [
+      "Chappell Roan",
+      "DIVA",
+      "Fire / Chaos",
+      "Level 6 | ATK 2400 | DEF 2200",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "69": [
+      "SZA",
+      "DIVA",
+      "Water / Spirit",
+      "Level 7 | ATK 2400 | DEF 2900",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "71": [
+      "Tyla",
+      "DIVA",
+      "Water / Earth",
+      "Level 4 | ATK 1700 | DEF 1900",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "72": [
+      "Gracie Abrams",
+      "DIVA",
+      "Spirit / Time",
+      "Level 4 | ATK 1400 | DEF 2000",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "73": [
+      "Stronger",
+      "STANDARD SONG",
+      "Fire / Earth",
+      "",
+      "Target 1 face-up allied Diva: +1000 ATK this turn. If original Kelly Clarkson is the target, also +500 DEF and prevent its first battle destruction this turn."
+    ],
+    "77": [
+      "Respect",
+      "QUICK SONG",
+      "Spirit / Earth",
+      "",
+      "Directly chain to an opposing card/ability targeting exactly 1 face-up allied Diva and no other cards: negate its effect. If target is original Aretha and remains face-up allied, it cannot be targeted by opposing effects this turn; gain 500 FP."
+    ],
+    "78": [
+      "Firework",
+      "STANDARD SONG",
+      "Fire / Light",
+      "",
+      "Target 1 face-up allied Fire or Light Diva: +700 ATK this turn. First time it destroys an opposing Diva by battle this turn, inflict 500 FP. If original Katy Perry is target, use +1000 ATK and 1000 FP instead."
+    ],
+    "79": [
+      "Unbreak My Heart",
+      "STANDARD SONG",
+      "Water / Spirit",
+      "",
+      "Gain 1500 FP (2500 instead if your FP is 2000 or less at resolution). If original Toni Braxton is face-up allied at resolution, gain another 1000 FP, then may return 1 original Level 4 or lower Water/Spirit Diva from your HOF to hand."
+    ],
+    "80": [
+      "Rolling in the Deep",
+      "STANDARD SONG",
+      "Water / Shadow",
+      "",
+      "Target 1 face-up opposing Support; destroy it. Alternatively, if original Adele is controlled face-up at activation and resolution, target up to 2; destroy remaining legal targets. If both destroyed, inflict 500 FP."
+    ],
+    "19": [
+      "Janis Joplin",
+      "DIVA",
+      "Fire / Wind",
+      "Level 4 | ATK 1900 | DEF 1000",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "20": [
+      "Patsy Cline",
+      "DIVA",
+      "Earth / Water",
+      "Level 4 | ATK 1400 | DEF 2000",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "22": [
+      "Gloria Gaynor",
+      "DIVA",
+      "Earth / Light",
+      "Level 4 | ATK 1600 | DEF 1900",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "94": [
+      "Wrecking Ball",
+      "STANDARD TRAP",
+      "Fire / Earth",
+      "",
+      "After opponent Normal Summons face-up Diva: target and destroy 1 face-up opposing Support. Alternative if original Miley Cyrus face-up allied at activation and resolution: after Normal or Special Summon, target up to 2 instead. Destroy remaining legal targets; if both destroyed, inflict 500 FP."
+    ],
+    "32": [
+      "Kim Wilde",
+      "DIVA",
+      "Lightning / Fire",
+      "Level 4 | ATK 1700 | DEF 1400",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "96": [
+      "Fighter",
+      "STANDARD TRAP",
+      "Fire / Spirit",
+      "",
+      "After allied Diva(s) destroyed by battle or opposing effect: target surviving face-up allied Diva; +1000 ATK until end of your next turn. If original Christina Aguilera is target, +1500 instead and first qualifying opposing Diva battle destruction by it before expiry inflicts 1000 FP."
+    ],
+    "34": [
+      "Shania Twain",
+      "DIVA",
+      "Earth / Fire",
+      "Level 7 | ATK 2800 | DEF 2400",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "97": [
+      "Since U Been Gone",
+      "STANDARD TRAP",
+      "Wind / Light",
+      "",
+      "After allied Diva(s) destroyed by battle or opposing effect: draw 1, then may Special Summon Level 4 or lower Diva from hand in DEF. If original Kelly face-up allied at resolution, draw 2 instead and may summon Level 5 or lower in either position. Summoned abilities negated this turn; no Tribute/material this turn."
+    ],
+    "98": [
+      "No More Tears",
+      "STANDARD TRAP",
+      "Water / Light",
+      "",
+      "On opposing attack declaration after another declaration in same Battle Phase: negate current attack, end Battle Phase, gain 500 FP. If original Barbra or Donna face-up allied at resolution gain 1500 instead; if both, 2500 instead and may draw 1. Requires pending negatable attack."
+    ],
+    "37": [
+      "Toni Braxton",
+      "DIVA",
+      "Water / Shadow",
+      "Level 6 | ATK 2200 | DEF 2600",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "42": [
+      "Sarah McLachlan",
+      "DIVA",
+      "Light / Spirit",
+      "Level 5 | ATK 1700 | DEF 2600",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "110": [
+      "The Bodyguard",
+      "ALBUM",
+      "Spirit / Water",
+      "",
+      "I I Have Nothing: face-up allied Spirit/Water Divas +500 DEF. II Run to You: Quick, once/global turn, pay 500 FP on opposing attack against face-up ally; negate pending attack. III I Will Always Love You: on unlock gain 1500 FP. Whitney signature not in this kit."
+    ],
+    "49": [
+      "Kelly Clarkson",
+      "DIVA",
+      "Wind / Fire",
+      "Level 6 | ATK 2500 | DEF 2100",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ],
+    "114": [
+      "Lemonade",
+      "ALBUM",
+      "Fire / Light",
+      "",
+      "I Hold Up: allied face-up Fire/Light Divas +400 ATK/DEF while 2+ face-up allies. II Freedom: Quick, once/global turn, pay 500 FP; target ally and remove eligible lingering opposing stat reductions, ability negation and attack restrictions. III Formation: on unlock, if 2+ face-up allies, all current face-up allies +500 ATK/DEF until end of opponent next turn. Beyonce signature not in this kit."
+    ],
+    "118": [
+      "Inferno Arena",
+      "STAGE",
+      "Fire",
+      "",
+      "All face-up allied Fire Divas +500 ATK. Once/global turn: when allied Fire Diva destroys opposing Diva by battle and survives face-up allied, inflict 500 FP. Own Main once/turn: pay 500 FP; target face-up allied Fire Diva +500 ATK this turn; first opposing Diva it destroys by battle this turn inflicts 500 FP (mutual destruction qualifies)."
+    ],
+    "119": [
+      "The Sunken Palace",
+      "STAGE (PROVISIONAL)",
+      "Water",
+      "",
+      "All face-up allied Water Divas +500 DEF. Once/global turn: after completed battle, face-up allied DEF Water defender survives opposing attack: gain 500 FP. Own Main once/turn: pay 500 FP; control face-up Water Diva; target face-up opposing ATK Diva, change to DEF, then -500 DEF this turn if changed."
+    ],
+    "60": [
+      "Sia",
+      "DIVA",
+      "Spirit / Light",
+      "Level 6 | ATK 2400 | DEF 2800",
+      "ALPHA BASELINE: No Diva abilities in this test edition. Standard summon and combat rules apply."
+    ]
+  }
+}
