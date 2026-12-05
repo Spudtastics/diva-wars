@@ -15,8 +15,8 @@ const TYPES: Record<string, string> = {
   '.mp3': 'audio/mpeg',
 };
 
-// On Render (RENDER is set by the host) the site fails closed until SITE_PASSWORD is configured.
-const gate = createGate(process.env.SITE_PASSWORD ?? '', Boolean(process.env.RENDER));
+// Optional: the site is open unless SITE_PASSWORD is set.
+const gate = createGate(process.env.SITE_PASSWORD ?? '', false);
 
 const server = createServer(async (req, res) => {
   if (!gate.allowed(req)) {

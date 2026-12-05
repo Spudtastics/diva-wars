@@ -9,7 +9,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - **Support card engine**: Songs, Quick Songs, Traps, Albums (tracks advance at Standby), Stages (one per player). Five support zones plus a Stage zone. Response windows after summons, attacks and destructions; chains resolve last-in, first-out. A player with no possible response passes automatically.
 - Each support card runs a registered handler (`EFFECT_IDS` in `src/engine/support.ts`) that implements only the kit's printed text. An unknown handler id stops the catalog from loading. Clauses that name Divas outside the kit are not active.
 - The computer opponent plays support cards and responds in windows.
-- **Site password gate** (`SITE_PASSWORD`): every page, asset and the online server need the password. On Render the site stays locked (503) until the password is set. Login attempts are limited to 10 per minute per address.
+- **Optional site password** (`SITE_PASSWORD`, off by default): when set, every page, asset and the online server need the password. Login attempts are limited to 10 per minute per address. The deployed site runs without it, as before.
 - The board shows support rows, the Stage, the chain, response, Standby and choice prompts, and live ATK/DEF changes (green up, red down).
 - Tests: 77 (all 9 starter kit checks, per-card tests, 30 computer-vs-computer kit duels, password gate).
 

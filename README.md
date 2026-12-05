@@ -2,7 +2,7 @@
 
 A browser trading card game prototype. Two players summon Divas, battle on a five-zone stage and try to reduce the rival's **Fame** to zero.
 
-> **Status: private test build.** Playable cards are the designer's Two-Player Starter Kit (alpha proxies, real artist names, placeholder art) and fictional sandbox cards (`SBX-…`). Rules are *prototype proposals* awaiting the designer's approval (see [DECISIONS.md](DECISIONS.md)). The site must stay behind a password: see [Site password](#site-password) and [Rights](#rights).
+> **Status: private test build.** Playable cards are the designer's Two-Player Starter Kit (alpha proxies, real artist names, placeholder art) and fictional sandbox cards (`SBX-…`). Rules are *prototype proposals* awaiting the designer's approval (see [DECISIONS.md](DECISIONS.md)). See [Rights](#rights).
 
 ## Quick start
 
@@ -41,13 +41,13 @@ The server deals, shuffles and checks every move; each browser only receives wha
 
 ## Site password
 
-Set the environment variable `SITE_PASSWORD` and everyone must enter it before seeing any page or joining a duel. A correct password sets a cookie for 30 days. Without it the site is open locally, but on Render it stays locked until the variable is set. To set it on Render: **Dashboard → diva-wars → Environment → Add Environment Variable**, key `SITE_PASSWORD`, then **Save and deploy**. Never put the password in the repository.
+Optional and off by default: the site is open to anyone with the address. To require a password, set the environment variable `SITE_PASSWORD` (on Render: **Dashboard → diva-wars → Environment → Add Environment Variable**, then **Save and deploy**). A correct password sets a cookie for 30 days. Never put the password in the repository.
 
 ## What's in Alpha 0.1
 
 Main menu · player vs computer · interactive battlefield · draw and hand management (hand limit) · normal and tribute summoning · set / attack / defense positions and flip summon · combat resolution · Fame tracking · turn and phase management · duel log · victory / defeat / draw screens · card inspection and card gallery · Hall of Fame viewer. Responsive from phones to desktops; keyboard focusable; honors `prefers-reduced-motion`.
 
-**Added in 0.3:** the Two-Player Starter Kit decks with Songs, Traps, Albums and Stages, response windows and chains, and the site password.
+**Added in 0.3:** the Two-Player Starter Kit decks with Songs, Traps, Albums and Stages, response windows and chains, and an optional site password.
 
 **Switched off on purpose** (designed but not approved): Diva abilities, Fusion, Ascension, Divine Goddesses, the Forbidden victory.
 
@@ -105,4 +105,4 @@ Online, the same `src/engine` runs in `server/game-server.ts`: the server holds 
 
 ## Rights
 
-This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The starter kit decks show real artist names, so the deployed site is kept behind `SITE_PASSWORD` and the address stays private; do not remove the password before rights are resolved. No third-party game assets or interfaces are used. The menu theme (`public/theme.mp3`) was made by the project owner with Suno; check the Suno plan's terms before any commercial use.
+This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The starter kit decks show real artist names; the deployed site is open without a password (owner's decision, 2026-12-05). Set `SITE_PASSWORD` to restrict it. No third-party game assets or interfaces are used. The menu theme (`public/theme.mp3`) was made by the project owner with Suno; check the Suno plan's terms before any commercial use.
