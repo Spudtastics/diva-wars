@@ -43,6 +43,9 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 | P14 | Win by opposing Fame 0; lose on a mandatory draw from an empty deck; concede loses; both 0 at once is a draw | — | MGD §3 |
 | P15 | Victory checked after every combat and every draw | — | MGD §3 |
 | P16 | Fame cannot go below 0 | — | MGD §4 "no negative damage" |
+| P17 | Online: a disconnected player forfeits (concedes) after a grace period | 60 s (`graceMs`) | MGD §10 "proposed 60-second reconnect grace"; forfeit-on-timeout is our proposal (MGD says timeout policy pending) |
+| P18 | Online: rematch needs both players; leaving a running duel concedes | — | Dev team |
+| P19 | Online: first player chosen by the server's secret seed | random | Same as P6 |
 
 ## Engineering decisions (dev team)
 
@@ -57,6 +60,11 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 | D7 | Fictional sandbox cards `SBX-001…016` with no abilities; catalog loader rejects any card with effects | Demonstrates mechanics without inventing official abilities |
 | D8 | Summoned Divas go to the lowest-numbered free zone (no zone choice) | Zone position has no rules meaning yet |
 | D9 | Draw and Standby phases advance automatically | No draw or standby effects exist in Alpha 0.1 |
+| D11 | Online server: Node + `ws`, in-memory rooms, WebSocket at `/ws`; server is authoritative and sends only `projectState` views | MGD §10 architecture; fewest moving parts for two players |
+| D12 | Room codes: 6 characters from 32 unambiguous letters/digits (no 0/O/1/I) | Easy to read aloud; ~1 billion combinations |
+| D13 | Seat tokens in `sessionStorage` (per tab) | Refresh resumes; two tabs on one computer act as two players for testing |
+| D14 | Engine imports use `.ts` extensions; server runs on Node's built-in type stripping | No build step or extra runtime dependency for the server |
+| D15 | Dev server hosts the game server via a Vite plugin | One `npm run dev` for everything |
 | D10 | Placeholder art: element-colored gradient with a monogram; element icons are emoji placeholders | No approved assets yet; official element icons pending |
 
 ## Assumptions made to fill gaps (flag for review)
@@ -81,4 +89,5 @@ Values live in `DEFAULT_RULES` (`src/engine/rules.ts`) unless noted.
 - Element interactions (none established).
 - Tina / Britney / Whitney ID conflicts, IDs 029 / 031 / 144, third goddess, Forbidden numbering.
 - 2020s roster and stats; all missing card art and effects.
-- Turn timer, reconnect grace, mulligan, side deck.
+- Turn timer, mulligan, side deck.
+- Should online forfeit-after-disconnect (P17) be kept, lengthened, or replaced by pausing?

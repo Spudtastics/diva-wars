@@ -1,4 +1,4 @@
-import type { CardDef, GameState, PlayerId } from './types';
+import type { CardDef, GameState, PlayerId } from './types.ts';
 
 export const HIDDEN = 'hidden';
 

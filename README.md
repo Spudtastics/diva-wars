@@ -1,4 +1,4 @@
-# DIVA WARS: Battle for the Crown — Alpha 0.1
+# DIVA WARS: Battle for the Crown — Alpha 0.2
 
 A browser trading card game prototype. Two players summon Divas, battle on a five-zone stage and try to reduce the rival's **Fame** to zero.
 
@@ -6,7 +6,7 @@ A browser trading card game prototype. Two players summon Divas, battle on a fiv
 
 ## Quick start
 
-Requires Node.js 20+.
+Requires Node.js 22.18+ (the server runs TypeScript directly).
 
 ```bash
 npm install
@@ -16,13 +16,27 @@ npm install
 npm run dev
 ```
 
-Open the printed URL (default http://localhost:5173). Other scripts:
+Open the printed URL (default http://localhost:5173). The dev server also runs the online game server, so **Online Duel** works right away (open two browser tabs to try it alone).
 
 | Command | What it does |
 |---|---|
+| `npm start` | Production: serves the built game and the online server on one port (`PORT`, default 8787). Run `npm run build` first |
 | `npm test` | Runs the engine test suite (Vitest) |
 | `npm run typecheck` | TypeScript check |
 | `npm run build` | Typecheck and build static files into `dist/` |
+
+## Playing online (two computers)
+
+1. One person starts the server where both can reach it (see below).
+2. Player 1: **Online Duel → Create room**. A 6-letter code appears.
+3. Player 2: opens the same address, **Online Duel**, types the code, **Join**.
+
+The server deals, shuffles and checks every move; each browser only receives what that player may see. Refreshing the page or a dropped connection resumes the duel. A player who stays away for 60 seconds forfeits. After a duel both players can press **Rematch**.
+
+**Where to run the server**
+
+- **Same home network:** on one computer run `npm run build`, then `npm start`. It prints an address like `http://192.168.x.x:8787`. Both players open that address. (Allow Node through the firewall if asked.)
+- **Different houses:** deploy to a small Node host. Example settings on Render, Railway or Fly: build command `npm ci && npm run build`, start command `npm start`, Node 22. The host sets `PORT`. Keep the address private (see [Rights](#rights)).
 
 ## What's in Alpha 0.1
 
@@ -41,8 +55,10 @@ src/engine/       Deterministic rules engine. Pure TypeScript, no React, no rand
   ai.ts           Computer opponent (reads only its own projection; picks only legal actions)
   cards.ts        Catalog loader and deck validation (fails closed)
 src/data/         Loads CARDS.json
-src/ui/           React UI (App, Duel, Card, Modal, styles.css)
-tests/            Engine tests: summoning, combat, turns, victory, determinism, hidden info, catalog
+src/net/          Online client: wire protocol (shared with the server) and useOnline hook
+src/ui/           React UI: Board (shared battlefield), Duel (vs computer), Online (lobby + online duel), App, Card, Modal
+server/           game-server.ts (rooms, WebSocket, authoritative state), main.ts (production entry)
+tests/            Engine tests + server integration tests (two real WebSocket clients)
 CARDS.json        Fictional sandbox cards and the two test decks
 design-archive/   The designer's original documents, byte-for-byte unchanged. Never loaded by the game.
 ```
@@ -61,7 +77,7 @@ applyAction(state, { actor: 0, action: { type: 'declareAttack', attacker: 'c12',
 - `projectState(state, viewer)` removes everything that player may not see: deck contents and order, the opponent's hand, face-down cards, unseen card definitions, private log lines and the RNG seed. The UI and the AI render **only** projections, as an online client will.
 - `expectedRevision` rejects stale or duplicated actions.
 
-For Alpha 0.2 (private online duel with a room code) the same `src/engine` runs on a small Node WebSocket server: the server holds the real state, sets `actor` from the connection, calls `applyAction`, and sends each player their own `projectState`. See [ROADMAP.md](ROADMAP.md).
+Online, the same `src/engine` runs in `server/game-server.ts`: the server holds the real state and the secret seed, sets `actor` from the connection (never from the client), calls `applyAction`, and sends each player only their own `projectState`. Messages are size- and rate-limited. The wire protocol is in [src/net/protocol.ts](src/net/protocol.ts).
 
 ## Documentation
 

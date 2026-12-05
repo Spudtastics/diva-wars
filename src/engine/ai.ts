@@ -1,5 +1,5 @@
-import { getLegalActions, other } from './engine';
-import type { Action, GameState, PlayerId } from './types';
+import { getLegalActions, other } from './engine.ts';
+import type { Action, GameState, PlayerId } from './types.ts';
 
 /** Assumed DEF of an unseen face-down Diva. */
 const UNKNOWN_DEF = 1500;

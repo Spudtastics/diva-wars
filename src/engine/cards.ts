@@ -1,5 +1,5 @@
-import { ELEMENTS, type CardDef } from './types';
-import type { RulesConfig } from './rules';
+import { ELEMENTS, type CardDef } from './types.ts';
+import type { RulesConfig } from './rules.ts';
 
 export interface DeckList {
   id: string;

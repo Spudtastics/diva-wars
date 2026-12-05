@@ -2,6 +2,21 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow the alpha milestones.
 
+## [0.2.0] — 2026-12-04
+
+### Added
+- Private online duels: **Online Duel** menu, create a room for a 6-letter code, join with the code, choose name and deck.
+- Authoritative game server (`server/game-server.ts`, WebSocket at `/ws`): server-side seed, actor taken from the connection, each player receives only their own projection, 8 KB message limit, 30 messages/second limit, name sanitizing.
+- Reconnect: refreshing or a dropped connection resumes the duel with a per-tab seat token. A disconnected player forfeits after 60 s (configurable `graceMs`). Opponent connection banner.
+- Rematch when both players agree; leaving a running duel concedes.
+- `npm start` production server (static client + game server on one port, LAN addresses printed). The dev server runs the game server too.
+- 7 server integration tests (room flow, hidden information over the wire, illegal/stale/junk actions, full and unknown rooms, resume, forfeit, rematch, leave).
+
+### Changed
+- Battlefield extracted into a shared `Board` used by both the computer duel and online duel.
+- `createGame` takes an optional `matchId`; it is no longer derived from the seed (the old ID would have revealed the seed to online clients).
+- Engine imports use explicit `.ts` extensions so Node runs the engine without a build step.
+
 ## [0.1.0] — 2026-12-04
 
 ### Added

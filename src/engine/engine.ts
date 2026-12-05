@@ -1,9 +1,9 @@
-import { DEFAULT_RULES, RULESET_VERSION, tributesRequired, type RulesConfig } from './rules';
-import { nextRandom, shuffle } from './rng';
-import { validateDeck } from './cards';
+import { DEFAULT_RULES, RULESET_VERSION, tributesRequired, type RulesConfig } from './rules.ts';
+import { nextRandom, shuffle } from './rng.ts';
+import { validateDeck } from './cards.ts';
 import type {
   Action, ActionEnvelope, ActionResult, CardDef, CardInstance, GameState, PlayerId,
-} from './types';
+} from './types.ts';
 
 export const other = (p: PlayerId): PlayerId => (p === 0 ? 1 : 0);
 
@@ -15,13 +15,15 @@ export interface CreateGameOptions {
   config?: Partial<RulesConfig>;
   /** Omit to choose randomly from the seed. */
   firstPlayer?: PlayerId;
+  /** Public match label. Never derive it from the seed: the seed would let a client rebuild deck order. */
+  matchId?: string;
 }
 
 export function createGame(o: CreateGameOptions): GameState {
   const config: RulesConfig = { ...DEFAULT_RULES, ...o.config };
   let rng = o.seed >>> 0;
   const s: GameState = {
-    matchId: `match-${rng.toString(16)}`,
+    matchId: o.matchId ?? 'local',
     rulesetVersion: RULESET_VERSION,
     config,
     rng,

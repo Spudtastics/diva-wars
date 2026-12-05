@@ -4,13 +4,15 @@ import { catalog } from '../data/catalog';
 import { CardFace } from './Card';
 import { Duel } from './Duel';
 import { Modal } from './Modal';
+import { Online } from './Online';
 
-type Screen = { name: 'menu' } | { name: 'duel'; you: DeckList; cpu: DeckList } | { name: 'howto' } | { name: 'gallery' } | { name: 'about' };
+type Screen = { name: 'menu' } | { name: 'duel'; you: DeckList; cpu: DeckList } | { name: 'online' } | { name: 'howto' } | { name: 'gallery' } | { name: 'about' };
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>({ name: 'menu' });
+  const [screen, setScreen] = useState<Screen>(() => (sessionStorage.getItem('divawars.session') ? { name: 'online' } : { name: 'menu' }));
   const menu = () => setScreen({ name: 'menu' });
   if (screen.name === 'duel') return <Duel you={screen.you} cpu={screen.cpu} onExit={menu} />;
+  if (screen.name === 'online') return <Online onExit={menu} />;
   return (
     <div className="page">
       {screen.name === 'menu' && <Menu go={setScreen} />}
@@ -29,7 +31,7 @@ function Menu({ go }: { go: (s: Screen) => void }) {
         <span className="logo-crown">♛</span>
         <h1>DIVA WARS</h1>
         <p className="logo-sub">Battle for the Crown</p>
-        <p className="badge">Alpha 0.1 · Sandbox prototype</p>
+        <p className="badge">Alpha 0.2 · Sandbox prototype</p>
       </div>
       <nav className="menu-buttons" aria-label="Main menu">
         <h2>Duel vs Computer</h2>
@@ -39,8 +41,9 @@ function Menu({ go }: { go: (s: Screen) => void }) {
             <small>vs “{cpu.name}” · sandbox test deck</small>
           </button>
         ))}
-        <button className="big" disabled title="Planned for Alpha 0.2">
-          Online Duel <small>Room codes — coming in Alpha 0.2</small>
+        <h2>Duel a friend</h2>
+        <button className="blue big" onClick={() => go({ name: 'online' })}>
+          Online Duel <small>Private room with a code</small>
         </button>
         <div className="menu-row">
           <button onClick={() => go({ name: 'howto' })}>How to Play</button>
@@ -133,7 +136,7 @@ function About({ back }: { back: () => void }) {
     <article className="doc">
       <Back back={back} />
       <h1>About this build</h1>
-      <p><b>DIVA WARS: Battle for the Crown</b> — Alpha 0.1 local prototype.</p>
+      <p><b>DIVA WARS: Battle for the Crown</b> — Alpha 0.2 prototype: local duels vs the computer and private online duels by room code.</p>
       <ul>
         <li>Every card here is a <b>fictional sandbox test card</b>. None are Generation I cards.</li>
         <li>All rules are <b>prototype proposals</b> and can change after the designer’s review.</li>

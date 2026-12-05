@@ -1,4 +1,4 @@
-# Game Design — Alpha 0.1 Sandbox Ruleset
+# Game Design — Alpha 0.2 Sandbox Ruleset
 
 This document describes the rules **as implemented** in ruleset `alpha-0.1-sandbox`. They come from the prototype baseline in the designer's Master Game Design document (`design-archive/`, §4), are labeled there as proposals, and are configurable in `src/engine/rules.ts`. For what is established, proposed or open, see [DECISIONS.md](DECISIONS.md).
 
@@ -68,6 +68,13 @@ Checked after each combat and draw:
 - Rival's Fame 0: you win. Both at 0: draw.
 - A mandatory draw from an empty deck loses.
 - Conceding loses. After the duel ends, no actions are accepted.
+
+## Online duels
+
+- Rooms hold two players. The creator shares a 6-character code; the second player joins with it and the duel starts at once.
+- Each player picks a name (max 20 characters) and a sandbox deck. The server's secret seed picks who goes first.
+- Disconnects: the opponent sees a banner. Reconnecting within 60 seconds resumes the duel; otherwise the absent player concedes. (Proposal P17.)
+- After a duel, both players must press Rematch to start a new one. Leaving a running duel concedes it.
 
 ## Computer opponent
 

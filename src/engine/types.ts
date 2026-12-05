@@ -67,7 +67,7 @@ export interface Outcome {
 export interface GameState {
   matchId: string;
   rulesetVersion: string;
-  config: import('./rules').RulesConfig;
+  config: import('./rules.ts').RulesConfig;
   rng: number;
   revision: number;
   turn: number;
