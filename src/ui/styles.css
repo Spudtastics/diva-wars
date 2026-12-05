@@ -271,3 +271,5 @@ input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
 .room-code { font-family: var(--serif); font-size: clamp(2.5rem, 12vw, 4rem); letter-spacing: 0.25em; margin: 0.25rem 0 1rem; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(242, 199, 92, 0.4)); }
 .pulse-text { color: #bfe7ff; animation: breathe 2s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: 0.45; } }
+
+.music-toggle { position: fixed; top: 0.6rem; right: 0.6rem; z-index: 5; font-size: 0.85rem; }

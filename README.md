@@ -99,4 +99,4 @@ Online, the same `src/engine` runs in `server/game-server.ts`: the server holds 
 
 ## Rights
 
-This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The design archive contains real artist names and is kept for reference only. No third-party game assets or interfaces are used.
+This is a private fan prototype. Real singer names, likenesses, music, lyrics, trademarks and artwork may need permission. Resolve those rights and get legal advice before any public release or monetization. The design archive contains real artist names and is kept for reference only. No third-party game assets or interfaces are used. The menu theme (`public/theme.mp3`) was made by the project owner with Suno; check the Suno plan's terms before any commercial use.

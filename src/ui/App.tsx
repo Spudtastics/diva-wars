@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DEFAULT_RULES, tributesRequired, type CardDef, type DeckList } from '../engine';
 import { catalog } from '../data/catalog';
 import { CardFace } from './Card';
@@ -11,16 +11,46 @@ type Screen = { name: 'menu' } | { name: 'duel'; you: DeckList; cpu: DeckList } 
 export function App() {
   const [screen, setScreen] = useState<Screen>(() => (sessionStorage.getItem('divawars.session') ? { name: 'online' } : { name: 'menu' }));
   const menu = () => setScreen({ name: 'menu' });
+  const [muted, setMuted] = useMenuMusic(screen.name !== 'duel' && screen.name !== 'online');
   if (screen.name === 'duel') return <Duel you={screen.you} cpu={screen.cpu} onExit={menu} />;
   if (screen.name === 'online') return <Online onExit={menu} />;
   return (
     <div className="page">
+      <button className="ghost music-toggle" onClick={() => setMuted(!muted)} aria-pressed={!muted} aria-label={muted ? 'Play theme music' : 'Mute theme music'}>
+        {muted ? '🔇 Music off' : '🔊 Music on'}
+      </button>
       {screen.name === 'menu' && <Menu go={setScreen} />}
       {screen.name === 'howto' && <HowTo back={menu} />}
       {screen.name === 'gallery' && <Gallery back={menu} />}
       {screen.name === 'about' && <About back={menu} />}
     </div>
   );
+}
+
+// One shared player so the theme keeps its place while moving between menu screens.
+const theme = typeof Audio === 'undefined' ? null : Object.assign(new Audio('/theme.mp3'), { loop: true, volume: 0.5, preload: 'none' });
+const MUTE_KEY = 'divawars.musicMuted';
+
+/** Plays the theme on menu screens. Browsers block sound until the first click or key press, so it starts then. */
+function useMenuMusic(onMenu: boolean) {
+  const [muted, setMuted] = useState(() => localStorage.getItem(MUTE_KEY) === '1');
+  useEffect(() => {
+    if (!theme) return;
+    if (!onMenu || muted) {
+      theme.pause();
+      return;
+    }
+    const start = () => void theme.play().catch(() => {});
+    start();
+    window.addEventListener('pointerdown', start, { once: true });
+    window.addEventListener('keydown', start, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', start);
+      window.removeEventListener('keydown', start);
+    };
+  }, [onMenu, muted]);
+  useEffect(() => localStorage.setItem(MUTE_KEY, muted ? '1' : '0'), [muted]);
+  return [muted, setMuted] as const;
 }
 
 function Menu({ go }: { go: (s: Screen) => void }) {

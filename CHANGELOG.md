@@ -7,6 +7,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ### Added
 - Brandon's v2.0 developer handoff (Official Rulebook v1.0, GDD v2.0, card database v2.0, engine spec, test cases, artwork manifest, roadmap, decision register) archived byte-for-byte in `design-archive/v2.0-handoff/`. The game does not load it; every card in it is still marked "audit required", so play stays on the sandbox cards.
 - First public deployment on Render (`render.yaml`).
+- Main menu theme music (`public/theme.mp3`, "Diva Wars Theme", made by the project owner with Suno). Loops on the menu screens, pauses in duels, starts on the first click or key press (browser autoplay rules), and has a Music on/off button that is remembered.
+- The production server answers byte-range requests, which Safari needs to play audio.
 
 ### Changed
 - Ruleset `alpha-0.2.1-rulebook-v1.0` follows the approved Rulebook v1.0 where it differs from the old prototype values:
