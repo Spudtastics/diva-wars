@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "sandbox",
+  "set": "SBX — Alpha Sandbox",
+  "notice": "FICTIONAL SANDBOX TEST CARDS. These are not DIVA WARS Generation I cards, are not designer-approved, and exist only to exercise the Alpha 0.1 rules engine. They have no abilities. The official design archive lives unchanged in design-archive/ and is never loaded by the game.",
+  "cards": [
+    { "id": "SBX-001", "name": "Lyra Emberveil", "title": "Spark of the Overture", "type": "diva", "level": 2, "elements": ["fire"], "atk": 900, "def": 600, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-002", "name": "Coralie Tidewhisper", "title": "Shoreline Chorister", "type": "diva", "level": 2, "elements": ["water", "spirit"], "atk": 600, "def": 1100, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-003", "name": "Vesper Galewing", "title": "Wind-Step Dancer", "type": "diva", "level": 3, "elements": ["wind"], "atk": 1200, "def": 800, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-004", "name": "Noctra Hush", "title": "Velvet Shade", "type": "diva", "level": 3, "elements": ["shadow"], "atk": 1000, "def": 1300, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-005", "name": "Solenne Brightchord", "title": "Gilded Herald", "type": "diva", "level": 4, "elements": ["light"], "atk": 1600, "def": 1200, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-006", "name": "Ravena Thunderlace", "title": "Storm Soprano", "type": "diva", "level": 4, "elements": ["lightning", "fire"], "atk": 1800, "def": 900, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-007", "name": "Terra Basswood", "title": "Granite Contralto", "type": "diva", "level": 4, "elements": ["earth"], "atk": 1300, "def": 1900, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-008", "name": "Mirelle Echoveil", "title": "Spirit Choir Medium", "type": "diva", "level": 4, "elements": ["spirit", "water"], "atk": 1500, "def": 1500, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-009", "name": "Chronia Lullwind", "title": "Keeper of Tempo", "type": "diva", "level": 5, "elements": ["time", "wind"], "atk": 2000, "def": 1700, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-010", "name": "Zazu Kaleido", "title": "Chaos Cantor", "type": "diva", "level": 5, "elements": ["chaos", "lightning"], "atk": 2200, "def": 1200, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-011", "name": "Aurelia Vantor", "title": "Crowned Mezzo", "type": "diva", "level": 6, "elements": ["light", "earth"], "atk": 2400, "def": 2000, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-012", "name": "Morwen Duskaria", "title": "Requiem Sorceress", "type": "diva", "level": 6, "elements": ["shadow", "time"], "atk": 2300, "def": 2100, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-013", "name": "Ignis Valenhart", "title": "Inferno Diva", "type": "diva", "level": 7, "elements": ["fire", "light"], "atk": 2700, "def": 2000, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-014", "name": "Seraphine Abyssa", "title": "Tidal Sovereign", "type": "diva", "level": 7, "elements": ["water", "shadow"], "atk": 2500, "def": 2600, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-015", "name": "Celestine Orovelle", "title": "Grand Aria Empress", "type": "diva", "level": 8, "elements": ["light", "lightning"], "atk": 3000, "def": 2500, "effects": [], "sandbox": true, "enabled": true },
+    { "id": "SBX-016", "name": "Umbra Nocturna", "title": "Eclipse Matriarch", "type": "diva", "level": 8, "elements": ["shadow", "chaos"], "atk": 2900, "def": 2700, "effects": [], "sandbox": true, "enabled": true }
+  ],
+  "decks": [
+    {
+      "id": "SBX-DECK-A",
+      "name": "Crimson Overture",
+      "label": "Sandbox test deck — not a legal Generation I deck",
+      "cards": {
+        "SBX-001": 3, "SBX-002": 3, "SBX-003": 3, "SBX-004": 3, "SBX-005": 3, "SBX-006": 3, "SBX-007": 3, "SBX-008": 3,
+        "SBX-009": 3, "SBX-010": 3, "SBX-011": 3, "SBX-012": 2, "SBX-013": 3, "SBX-015": 2
+      }
+    },
+    {
+      "id": "SBX-DECK-B",
+      "name": "Midnight Requiem",
+      "label": "Sandbox test deck — not a legal Generation I deck",
+      "cards": {
+        "SBX-001": 3, "SBX-002": 3, "SBX-003": 3, "SBX-004": 3, "SBX-005": 3, "SBX-006": 3, "SBX-007": 3, "SBX-008": 3,
+        "SBX-009": 3, "SBX-010": 3, "SBX-011": 2, "SBX-012": 3, "SBX-014": 3, "SBX-016": 2
+      }
+    }
+  ]
+}

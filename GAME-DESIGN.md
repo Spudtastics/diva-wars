@@ -1,0 +1,106 @@
+# Game Design — Alpha 0.1 Sandbox Ruleset
+
+This document describes the rules **as implemented** in ruleset `alpha-0.1-sandbox`. They come from the prototype baseline in the designer's Master Game Design document (`design-archive/`, §4), are labeled there as proposals, and are configurable in `src/engine/rules.ts`. For what is established, proposed or open, see [DECISIONS.md](DECISIONS.md).
+
+## Concept
+
+Two performers duel for the Crown. Each summons Divas onto their stage and battles. Reduce your rival's Fame from 8000 to 0 to win.
+
+## Zones
+
+Per player: deck, hand, 5 Diva zones, graveyard (GY). Support zones, the Stage zone, the extra deck, banished cards and Hall of Fame are not active in this build.
+
+## Setup
+
+1. Each player's 40–60-card deck is validated (max 3 copies; only enabled catalog cards) and shuffled with the seeded RNG.
+2. The RNG picks the first player.
+3. Both draw 5. No mulligan.
+
+## Turn
+
+| Phase | What happens |
+|---|---|
+| Draw | Active player draws 1 (skipped by the first player on turn 1). Drawing from an empty deck loses. |
+| Standby | Passes automatically (no scheduled effects exist yet). |
+| Main 1 | Normal summon or set (once per turn), change positions, flip summon. |
+| Battle | Attack. Not available on turn 1. Optional. |
+| Main 2 | As Main 1, sharing the once-per-turn summon. Only reachable from Battle. |
+| End | If hand > 6, discard (player's choice) down to 6. Turn passes. |
+
+From Main 1 a player may go to Battle or end the turn. From Battle they may go to Main 2 or end the turn.
+
+## Summoning
+
+| Level | Tributes |
+|---|---|
+| 1–4 | 0 |
+| 5–6 | 1 |
+| 7+ | 2 |
+
+- **Summon**: face-up, attack position. **Set**: face-down, defense position. Both use the one normal summon per turn.
+- Tributes are your own Divas on the field and go to the GY. Tributed zones free up for the new Diva.
+- A summon needs a free zone after tributes.
+
+## Positions
+
+- Once per turn per Diva, from the turn after it was summoned: switch a face-up Diva between attack and defense (not if it attacked this turn), **or** flip summon a face-down Diva to face-up attack.
+
+## Combat
+
+Each face-up attack-position Diva may attack once per Battle Phase.
+
+| Attacker vs | Result |
+|---|---|
+| Attack, higher ATK | Target destroyed. Target's controller loses the difference. |
+| Attack, lower ATK | Attacker destroyed. Attacker's controller loses the difference. |
+| Attack, equal ATK | Both destroyed. No Fame lost. |
+| Defense, ATK > DEF | Target destroyed. No Fame lost (no piercing). |
+| Defense, ATK < DEF | Nothing destroyed. Attacker's controller loses the difference. |
+| Defense, ATK = DEF | Nothing happens. |
+| No Divas on rival's field | Direct attack: rival loses the attacker's ATK. |
+
+A face-down defender is revealed when attacked. Fame never drops below 0.
+
+## Ending the duel
+
+Checked after each combat and draw:
+
+- Rival's Fame 0: you win. Both at 0: draw.
+- A mandatory draw from an empty deck loses.
+- Conceding loses. After the duel ends, no actions are accepted.
+
+## Computer opponent
+
+Deterministic and greedy. It sees only what a human in its seat would see, and picks only from the legal action list. It summons its strongest worthwhile Diva (tributing the weakest), sets when outmatched, shields weak attackers, attacks only into fights it wins (assuming 1500 DEF for unknown face-down cards), and attacks directly when possible. In 200 AI-vs-AI test duels with the two sandbox decks: 110–90 split, all won by Fame, average 11.8 turns.
+
+## CARDS.json schema (sandbox catalog)
+
+```jsonc
+{
+  "schemaVersion": "0.1.0",
+  "kind": "sandbox",            // the loader refuses anything else
+  "cards": [{
+    "id": "SBX-001",            // unique
+    "name": "…", "title": "…",
+    "type": "diva",             // only type supported
+    "level": 2,                 // 1–12
+    "elements": ["fire"],       // 1+ of the ten official elements
+    "atk": 900, "def": 600,     // non-negative integers
+    "effects": [],              // must be empty in Alpha 0.1 (fail closed)
+    "sandbox": true,
+    "enabled": true             // disabled cards cannot enter decks
+  }],
+  "decks": [{ "id": "SBX-DECK-A", "name": "…", "label": "…", "cards": { "SBX-001": 3 } }]
+}
+```
+
+The design archive's richer schema (status, transcriptions, variants) stays in `design-archive/` until cards are approved. Then they will need a reviewed effect DSL or registered handlers (MGD §10), never evaluated card text.
+
+## Sandbox decks
+
+| Deck | Theme | Lv1–4 | Lv5–6 | Lv7+ |
+|---|---|---|---|---|
+| Crimson Overture | Fire / Light / Lightning | 24 | 11 | 5 |
+| Midnight Requiem | Shadow / Water / Chaos | 24 | 11 | 5 |
+
+These are **test decks**, not legal Generation I decks.
