@@ -27,12 +27,9 @@
   .slide { flex:0 0 100%; height:100%; scroll-snap-align:center; background:#000 center/cover no-repeat; position:relative; }
   .slide::after { content:""; position:absolute; inset:0;
     background:linear-gradient(to bottom, rgba(18,12,8,.75) 0%, rgba(18,12,8,0) 28%, rgba(18,12,8,0) 45%, rgba(18,12,8,.9) 100%); }
-  .arena-name { position:absolute; left:0; right:0; z-index:2; text-align:center; bottom:calc(var(--panel-h, 260px) + 22px); pointer-events:none; }
+  .arena-name { position:absolute; left:0; right:0; z-index:2; text-align:center; bottom:calc(var(--panel-h, 260px) + 26px); pointer-events:none; }
   .arena-name > * { pointer-events:auto; }
-  .arena-name .cap { display:inline-block; background:rgba(18,12,8,.72); border:2px solid var(--gold); border-radius:16px; padding:6px 22px 10px; }
-  .arena-name small { display:block; font-weight:800; letter-spacing:.25em; color:var(--gold); text-shadow:1px 1px 2px #000; }
-  .arena-name strong { display:block; font-size:clamp(26px,5vw,52px); font-weight:900; text-shadow:2px 2px 0 var(--shadow), 0 0 18px #000; }
-  .dots { display:flex; gap:8px; justify-content:center; margin-top:8px; pointer-events:auto; }
+  .dots { display:inline-flex; gap:8px; justify-content:center; pointer-events:auto; background:rgba(18,12,8,.65); padding:8px 12px; border-radius:20px; }
   .dots button { width:14px; height:14px; min-height:0; padding:0; border-radius:50%; background:#fff6; border:2px solid #fff; }
   .dots button[aria-current=true] { background:var(--gold); transform:scale(1.25); }
   .nav { position:absolute; top:42%; z-index:3; width:56px; height:56px; border-radius:50%; font-size:30px; line-height:1; padding:0;
@@ -51,6 +48,7 @@
   .names input { font:inherit; width:100%; padding:10px; border:2px solid var(--brown); border-radius:10px; margin-top:3px; }
   .names .vs { font-weight:900; font-size:22px; color:var(--mash); }
   .teampick { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-weight:800; }
+  .teampick[hidden] { display:none; }
   .teampick button { flex:1; min-height:44px; padding:8px 12px; background:#fff; border:3px solid var(--brown); }
   .teampick button[aria-pressed=true] { background:var(--gold); border-color:var(--shadow); }
   .cpu-name { padding:11px 10px; border:2px dashed var(--brown); border-radius:10px; margin-top:3px; font-weight:700; }
@@ -125,8 +123,7 @@
   <div class="slides" id="arenas" tabindex="0" aria-label="Battle arenas. Scroll or use the arrows to choose."></div>
   <button class="nav prev" id="prev" aria-label="Previous arena">‹</button>
   <button class="nav next" id="next" aria-label="Next arena">›</button>
-  <div class="arena-name"><div class="cap"><small id="arena-count"></small><strong id="arena-title" aria-live="polite"></strong>
-    <div class="dots" id="dots"></div></div></div>
+  <div class="arena-name"><div class="dots" id="dots"></div></div>
   <div class="launch" id="launch">
     <div class="modes" role="group" aria-label="Game mode">
       <button type="button" data-mode="pvp" aria-pressed="true"><span class="ic">🧑‍🤝‍🧑</span><span><b>Player vs Player</b><span>Two players, one screen</span></span></button>
@@ -185,8 +182,6 @@ $('dots').innerHTML = ARENAS.map((_, i) => `<button type="button" data-go="${i}"
 const goTo = i => slides.scrollTo({ left: ((i + ARENAS.length) % ARENAS.length) * slides.clientWidth });
 function showArena() {
   arena = Math.round(slides.scrollLeft / slides.clientWidth);
-  $('arena-count').textContent = `ARENA ${arena + 1} / ${ARENAS.length}`;
-  $('arena-title').textContent = arenaName(arena);
   document.querySelectorAll('[data-go]').forEach((d, i) => d.setAttribute('aria-current', i === arena));
   if (DATA) $('start').textContent = `⚔ Battle in ${arenaName(arena)}`;
 }
