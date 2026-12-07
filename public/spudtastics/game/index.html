@@ -31,6 +31,59 @@
   @media (orientation:portrait) { /* upright phone: zoom in on the tiles; the characters at the sides crop off */
     .art { width:min(190vw, calc(100svh * 1670 / 941)); }
   }
+  .adv { max-width:1100px; margin:0 auto; padding:12px 14px 40px; }
+  .advtop { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between; padding-right:130px; }
+  .advtitle { display:flex; align-items:center; gap:10px; color:#f0cf7a; }
+  .advtitle img { height:54px; } .advtitle b { display:block; font-size:24px; } .advtitle small { color:#f6e7c1; }
+  .advstats { display:flex; gap:12px; flex-wrap:wrap; font-weight:900; color:#fff; background:#0006; padding:8px 14px; border-radius:999px; }
+  .frags span { filter:grayscale(1) opacity(.35); } .frags span.got { filter:none; }
+  .advnav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
+  .advnav [aria-pressed=true] { background:var(--gold); }
+  .adv.champ .advstats { outline:3px solid var(--gold); }
+  .adv h2, .adv h3 { color:#f0cf7a; text-align:center; } .adv .panel h2, .adv .panel h3 { color:var(--shadow); }
+  .story { max-width:720px; margin:20px auto; text-align:center; font-size:18px; line-height:1.55; color:var(--shadow); }
+  .map { display:grid; gap:30px; max-width:860px; margin:0 auto; }
+  .chap { position:relative; display:flex; justify-content:space-between; align-items:center; gap:14px; text-align:left; color:#fff;
+    min-height:140px; padding:16px 20px; border:4px solid var(--gold); border-radius:20px; background-size:cover; background-position:center; box-shadow:0 8px 20px #0007; }
+  .chap + .chap::before { content:""; position:absolute; top:-34px; left:50%; height:30px; border-left:6px dotted var(--gold); }
+  .chap.locked { filter:grayscale(.9) brightness(.7); cursor:not-allowed; } .chap.mastered { border-color:#fff3a0; box-shadow:0 0 24px #ffe36a; }
+  .chaptxt { display:grid; gap:4px; max-width:65%; } .chaptxt b { font-size:24px; } .chaptxt small { font-weight:900; color:#ffe9a6; text-transform:uppercase; }
+  .chapstars { font-weight:900; }
+  .boss { display:grid; justify-items:center; gap:4px; font-weight:800; font-size:13px; text-align:center; }
+  .boss img { width:84px; height:84px; object-fit:cover; object-position:50% 30%; border-radius:50%; border:3px solid var(--gold); background:#fff; }
+  .chapintro, .prebattle, .result { max-width:860px; margin:0 auto 14px; color:var(--shadow); text-align:center; }
+  .chapintro small, .prebattle small { font-weight:900; color:var(--brown); }
+  .nodes { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; max-width:1000px; margin:0 auto 14px; }
+  .node { display:grid; gap:4px; text-align:center; padding:14px; background:var(--parch); border:3px solid var(--gold); border-radius:16px; color:var(--shadow); }
+  .node b { font-size:17px; } .node .stars { color:#c99a1a; font-size:22px; letter-spacing:2px; }
+  .node.bossnode { background:#ffe6a8; border-color:#c0392b; } .node:disabled { opacity:.55; }
+  .teamrow { display:grid; grid-template-columns:repeat(4, minmax(0, 140px)); gap:8px; justify-content:center; margin:6px auto 10px; }
+  .teamrow img { width:100%; border-radius:10px; display:block; }
+  .say { font-style:italic; font-size:18px; background:#fff8; border-radius:12px; padding:8px 12px; }
+  .goals { list-style:none; padding:0; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .goals li, .goals span { background:#0001; border-radius:999px; padding:4px 10px; } .goals .met { background:#ffd76a; font-weight:900; }
+  .tips { text-align:left; background:#fff8; border-radius:12px; padding:8px 14px; margin:8px 0; }
+  button.small { padding:4px 10px; min-height:0; font-size:14px; } button.big { font-size:22px; padding:14px 28px; }
+  #tstatus { text-align:center; min-height:1.4em; margin:8px 0; font-weight:800; color:#f0cf7a; }
+  #tpool button { padding:0; min-height:0; background:none; border-radius:12px; position:relative; }
+  #tpool button[aria-pressed=true] { outline:4px solid var(--gold); outline-offset:2px; }
+  .lockedspud { aspect-ratio:1064/1478; border-radius:12px; background:#0005; border:3px dashed #fff4; display:grid; place-content:center; text-align:center; color:#fff; gap:6px; padding:8px; }
+  .lockedspud span { font-size:34px; }
+  .rewardtop { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+  .rewardtop .panel { display:grid; text-align:center; color:var(--shadow); } .rewardtop b { font-size:30px; }
+  .achs { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; }
+  .ach { display:grid; grid-template-columns:40px 1fr; align-items:center; background:#0004; color:#fff; border-radius:12px; padding:8px 12px; opacity:.7; }
+  .ach span { grid-row:span 2; font-size:28px; } .ach.got { background:var(--parch); color:var(--shadow); opacity:1; border:2px solid var(--gold); }
+  .result h2 { font-size:44px; margin:6px 0; } .result.lose h2 { color:#a8402c; }
+  .bigstars { font-size:56px; color:#e3a90c; letter-spacing:6px; margin:0; animation:pop .6s ease-out; }
+  .prize { font-size:20px; font-weight:900; } .unlock .card, .unlock img { max-width:160px; margin:0 auto; display:block; border-radius:10px; }
+  .tip { background:#fff8; border-radius:12px; padding:8px 12px; }
+  .champnote { color:#f0cf7a; }
+  #advbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; font-weight:800; margin-bottom:6px; font-size:14px; }
+  #advbar .goals { display:flex; gap:6px; }
+  @keyframes pop { from { transform:scale(.3); opacity:0; } to { transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .bigstars { animation:none; } }
+  @media (max-width:600px) { .advtop { padding-right:0; } .advtitle, .advstats { width:100%; justify-content:center; } .advtitle img { height:40px; } .chap { flex-direction:column; align-items:flex-start; } .chaptxt { max-width:none; } .teamrow { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
   .collection h2, .screen > h2 { text-align:center; margin:40px 0 12px; color:#f0cf7a; font-size:30px; }
   .lead { text-align:center; max-width:640px; margin:0 auto 14px; }
   .tile { background:var(--parch); color:var(--shadow); border-radius:10px; padding:6px; text-align:center; font-weight:800; font-size:13px; }
@@ -185,7 +238,7 @@
   <div class="art">
     <img src="../artwork/brand/main-menu.webp" alt="Spudtastics Trading Card Game. Founding Collection, 24 characters.">
     <button type="button" class="hot" data-open="setup" aria-label="Spud Showdown: battle other players or the computer" style="left:24.7%;top:27.1%;width:16.8%;height:20.7%"></button>
-    <button type="button" class="hot" data-soon="Spud Adventure" aria-label="Spud Adventure: explore the world of Spudtastics" style="left:42.0%;top:27.1%;width:16.6%;height:20.7%"></button>
+    <button type="button" class="hot" data-open="adventure" aria-label="Spud Adventure: explore the world of Spudtastics" style="left:42.0%;top:27.1%;width:16.6%;height:20.7%"></button>
     <button type="button" class="hot" data-open="collection" aria-label="My Collection: discover your collectible Spuds" style="left:59.0%;top:27.1%;width:17.4%;height:20.7%"></button>
     <button type="button" class="hot" data-open="deck" aria-label="Deck Builder: build your four-Spud battle team" style="left:24.3%;top:49.4%;width:17.1%;height:18.1%"></button>
     <button type="button" class="hot" data-open="learn" aria-label="Learn to Play: training and tutorials" style="left:42.2%;top:49.4%;width:16.8%;height:18.1%"></button>
@@ -197,6 +250,22 @@
   <button class="alt back" data-open="home">‹ Menu</button>
   <h2>My Collection</h2>
   <div class="grid" id="cards"></div>
+</section>
+
+<section id="adventure" class="screen adv" aria-label="Spud Adventure" style="display:none">
+  <div class="advtop">
+    <button class="alt" data-open="home">‹ Main menu</button>
+    <div class="advtitle"><img src="../artwork/brand/spudtastics-logo.png" alt="Spudtastics"><div><b>Spud Adventure</b><small>The Quest for the Spudtastic Crown</small></div></div>
+    <div class="advstats" id="advstats"></div>
+  </div>
+  <nav class="advnav" aria-label="Adventure">
+    <button type="button" class="go" data-av="continue">▶ Continue Adventure</button>
+    <button type="button" data-av="map">🗺 World Map</button>
+    <button type="button" data-av="team">🃏 My Team</button>
+    <button type="button" data-av="rewards">🏅 Rewards</button>
+    <button type="button" data-av="champion" id="champbtn" aria-pressed="false" hidden>👑 Champion's Challenge</button>
+  </nav>
+  <div id="advview"></div>
 </section>
 
 <section id="deck" class="screen deckb" aria-label="Deck Builder" style="display:none">
@@ -292,6 +361,7 @@
   <section class="side" id="side1"></section>
   <section id="middle">
     <div class="panel">
+      <div id="advbar" hidden></div>
       <div id="banner" role="status" aria-live="polite"></div>
       <div id="hint"></div>
       <div id="actions"></div>
@@ -304,9 +374,10 @@
 <dialog id="prompt"></dialog>
 
 <script src="engine.js"></script>
+<script src="adventure.js"></script>
 <script>
 const ARENA_DIR = '../arenas/';
-const SCREENS = { home: '', collection: '', deck: '', learn: '', settings: '', setup: '', board: 'grid' };
+const SCREENS = { home: '', adventure: '', collection: '', deck: '', learn: '', settings: '', setup: '', board: 'grid' };
 function showScreen(name) {
   for (const k in SCREENS) document.getElementById(k).style.display = k === name ? SCREENS[k] : 'none';
   if (name === 'setup') { slides.scrollTo({ left: arena * slides.clientWidth, behavior: 'instant' }); showArena(); }
@@ -316,6 +387,7 @@ function showScreen(name) {
   if (name === 'learn' && DATA) $('ablist').innerHTML = DATA.characters.map(c => `<article>${cardPic(c)}<div><b>${esc(c.name)}</b> —
     <i>${esc(c.ability.name)}</i><br>${esc(c.ability.displayText || 'Ability text coming soon — this Spud has no ability yet.')}</div></article>`).join('');
   if (name === 'settings') drawSettings();
+  if (name === 'adventure' && DATA && !adv) openAdventure();
   scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
@@ -446,12 +518,14 @@ function showBoard(a) {
   showScreen('board');
 }
 function backToMenu() {
+  adv = null;
   closePrompt(); showScreen('home');
   document.body.style.backgroundImage = ''; theme.currentTime = 0; menuMusic();
   $('ojoin').hidden = false; $('waiting').hidden = true;
 }
 
 function newMatch() {
+  adv = null;
   const names = [0, 1].map(i => $('n' + i).value.trim() || `Player ${i + 1}`);
   if (vsCPU) names[cpuSide] = 'Computer';
   const teams = ['Mash Attack', 'Spud Defenders'].map((name, i) => ({ name,
@@ -466,6 +540,7 @@ function newMatch() {
 const netSend = m => net && net.ws.readyState === 1 && net.ws.send(JSON.stringify(m));
 const netStatus = t => { $(onBoard() ? 'hint' : 'ostatus').textContent = t; };
 function startOnline(first) {
+  adv = null;
   if (net) leaveOnline();
   net = { ws: null, seat: null, code: null, token: null, rev: 0, room: null, left: false };
   $('ostatus').textContent = 'Connecting…';
@@ -608,6 +683,7 @@ function render() {
   $('log').innerHTML = S.log.map(l => `<li>${esc(l)}</li>`).join('');
   $('log').scrollTop = 1e9;
   $('hint').textContent = '';
+  advBar();
   const A = $('actions'); A.innerHTML = '';
   const btn = (label, cls, fn, ok = true) => {
     const b = document.createElement('button'); b.textContent = label; b.className = cls || '';
@@ -616,8 +692,9 @@ function render() {
 
   if (S.phase === 'over') {
     const r = S.result;
-    $('banner').textContent = r.winner === null ? `🤝 Draw — ${r.reason}` : `🏆 ${S.players[r.winner].name} wins!`;
+    $('banner').textContent = r.winner === null ? `🤝 Draw — ${r.reason}` : (adv ? (r.winner === 0 ? '🏆 You win!' : `${S.players[1].name} wins this time!`) : `🏆 ${S.players[r.winner].name} wins!`);
     $('hint').textContent = r.winner === null ? '' : `Reason: ${r.reason}.`;
+    if (adv) { btn('See results ▶', 'go', advFinish); closePrompt(); return; }
     if (net) {
       const asked = (net.room && net.room.rematch) || [], foe = S.players[1 - net.seat].name;
       if (asked.includes(1 - net.seat)) $('hint').textContent += ` ${foe} wants a rematch!`;
@@ -636,7 +713,7 @@ function render() {
     $('banner').textContent = `🤖 ${pl.name} is thinking…`;
     closePrompt();
     clearTimeout(cpuTimer);
-    cpuTimer = setTimeout(() => send(cpuSide, Spud.chooseAction(S, cpuSide)), SPEEDS[settings.speed]);
+    cpuTimer = setTimeout(() => send(cpuSide, adv ? Spud.chooseActionLevel(S, cpuSide, adv.level) : Spud.chooseAction(S, cpuSide)), SPEEDS[settings.speed]);
     return;
   }
   if (S.phase === 'setup') {
@@ -726,6 +803,214 @@ function pick(el) {
   else if (mode) send(controller(), { type: 'ABILITY', target: i });
   else send(p, { type: 'SWITCH', slot: i });
 }
+// ---- Spud Adventure (campaign rules live in adventure.js) ----
+let ADV = null, advSave = null, advChamp = false, adv = null, advTeam = [], advTeamBack = null;
+const TIPS = [
+  'Damage is Power minus Defense. Send a high-Power Spud against an enemy with low Defense.',
+  'Switch a badly hurt Spud out before it gets Mashed: every Mashed Spud costs 2 Hearts.',
+  'Abilities work once per game. Save them for the moment they matter most.',
+  'Try a different team in My Team. You unlock new Spuds as you win.',
+  'Healing is best on a Spud that has lost a lot of Health.',
+  'For 3 stars, keep 2 Spuds alive and finish with 6 or more Hearts.',
+];
+const LEVEL_NAME = { easy: 'Easy', normal: 'Normal', hard: 'Hard', boss: 'Boss' };
+const saveAdv = s => { advSave = s; localStorage.setItem('spudAdventure', JSON.stringify(s)); };
+const starIcons = (n, of = 3) => '★'.repeat(n) + '☆'.repeat(of - n);
+const advRec = () => advChamp ? advSave.champion : advSave;
+const leader = b => char(b.boss || b.enemyTeam[0]).name;
+
+async function openAdventure() {
+  if (!ADV) {
+    $('advview').innerHTML = '<p class="lead">Loading…</p>';
+    try { ADV = await (await fetch('../data/adventure.json')).json(); }
+    catch { $('advview').innerHTML = '<p class="lead">Could not load the adventure.</p>'; return; }
+  }
+  advSave = Adventure.load(localStorage.getItem('spudAdventure'), ADV, DATA.characters.map(c => c.id));
+  if (advChamp && !advSave.championModeUnlocked) advChamp = false;
+  advView(advSave.seenOpening ? 'map' : 'story');
+}
+
+function advHeader() {
+  const frag = [1, 2, 3, 4, 5].map(n => `<span class="${advSave.crownFragments.includes(n) ? 'got' : ''}" aria-hidden="true">👑</span>`).join('');
+  $('advstats').innerHTML = `<span title="Spud Coins">🪙 ${advSave.spudCoins}</span>
+    <span title="Stars">⭐ ${Adventure.countStars(advSave)}/75</span>
+    <span class="frags" role="img" aria-label="${advSave.crownFragments.length} of 5 Crown Fragments">${frag}</span>
+    <span title="Spuds collected">🥔 ${advSave.unlockedCharacters.length}/24</span>
+    <span title="Battles won">🏁 ${advSave.completedBattles.length}/25</span>`;
+  $('champbtn').hidden = !advSave.championModeUnlocked;
+  $('champbtn').setAttribute('aria-pressed', advChamp);
+  $('adventure').classList.toggle('champ', advChamp);
+}
+
+function advView(view, arg) {
+  advHeader();
+  const V = $('advview'), at = ADV.chapters;
+  if (view === 'story') {
+    const end = arg === 'ending';
+    V.innerHTML = `<div class="story panel"><h2>${end ? '👑 The Crown is Restored!' : esc(ADV.story.title)}</h2>
+      <p>${esc(end ? ADV.story.ending : ADV.story.opening)}</p>${end ? '' : `<p><b>Your quest:</b> ${esc(ADV.story.objective)}</p>`}
+      <button class="go" data-av="${end ? 'rewards' : 'begin'}">${end ? 'See my rewards' : '⚔ Begin the quest'}</button></div>`;
+  }
+  if (view === 'map') {
+    V.innerHTML = (advChamp ? `<p class="lead champnote">👑 <b>Champion's Challenge</b>: every battle against the toughest computer. Separate stars, no coins.</p>` : '')
+      + `<div class="map">${at.map((ch, k) => {
+        const st = Adventure.chapterState(advSave, ch, advChamp), rec = advRec().battleStarRecords;
+        const stars = ch.battles.reduce((a, b) => a + (rec[b.id] || 0), 0), boss = char(ch.battles[4].boss);
+        const label = { locked: '🔒 Locked', available: 'New!', in_progress: 'In progress', completed: '✓ Completed', mastered: '🌟 Mastered' }[st];
+        const why = st === 'locked' ? `Beat “${esc(at[k - 1].battles[4].name)}” to open` : esc(ch.story);
+        return `<button type="button" class="chap ${st}" data-chap="${k}" ${st === 'locked' ? 'aria-disabled="true"' : ''}
+          style="background-image:linear-gradient(90deg,#000c,#0005 70%,#0000),url('${ARENA_DIR}${ARENAS.find(a => a.startsWith(ch.battleMat))}.png')">
+          <span class="chaptxt"><small>Chapter ${k + 1} · ${label}</small><b>${esc(ch.name)}</b><span>${why}</span>
+          <span class="chapstars">⭐ ${stars}/15 ${advSave.crownFragments.includes(k + 1) ? '· 👑 Fragment found' : ''}</span></span>
+          <span class="boss"><img src="../${boss.cardImage || boss.artwork.path}" alt="">Boss: ${esc(boss.name)}</span></button>`;
+      }).join('')}</div>`;
+  }
+  if (view === 'chapter') {
+    const ch = at[arg], rec = advRec().battleStarRecords;
+    V.innerHTML = `<div class="panel chapintro"><small>Chapter ${arg + 1}</small><h2>${esc(ch.name)}</h2><p>${esc(ch.story)}</p></div>
+      <div class="nodes">${ch.battles.map((b, i) => {
+        const open = Adventure.battleUnlocked(advSave, ch, i, advChamp);
+        return `<button type="button" class="node ${b.boss ? 'bossnode' : ''}" data-battle="${arg}:${i}" ${open ? '' : 'disabled'}>
+          <small>Battle ${i + 1}${b.boss ? ' · 👑 BOSS' : ''}</small><b>${esc(b.name)}</b>
+          <span class="stars" aria-label="${rec[b.id] || 0} of 3 stars">${open ? starIcons(rec[b.id] || 0) : '🔒'}</span></button>`;
+      }).join('')}</div><div class="row" style="justify-content:center"><button class="alt" data-av="map">‹ World Map</button></div>`;
+  }
+  if (view === 'battle') {
+    const [k, i] = arg, ch = at[k], b = ch.battles[i], best = advRec().battleStarRecords[b.id] || 0;
+    const claimed = advChamp || advSave.claimedRewards.includes(b.id);
+    const prize = [b.rewardCoins && `🪙 ${b.rewardCoins} Spud Coins`, b.unlockCharacter && !advSave.unlockedCharacters.includes(b.unlockCharacter) && `🥔 a new Spud`,
+      b.crownFragment && `👑 Crown Fragment ${b.crownFragment}`].filter(Boolean).join(' · ');
+    const line = b.finalBoss ? `${leader(b)}: “The crown is MINE! Join the Dark Mash, or be Mashed!”`
+      : b.boss ? `${leader(b)}: “So you want my Crown Fragment? You'll have to Mash me first!”`
+      : `${leader(b)}: “Ready for ${b.name}? Let's see what your Spuds can do!”`;
+    V.innerHTML = `<div class="panel prebattle"><small>Chapter ${k + 1}: ${esc(ch.name)} · Battle ${i + 1} of 5 · Computer: ${LEVEL_NAME[Adventure.level(ch, i, advChamp)]}</small>
+      <h2>${b.boss ? '👑 ' : ''}${esc(b.name)}</h2><p class="say">${esc(line)}</p>
+      <h3>${b.boss ? 'The boss and their team' : 'Your opponents'}</h3><div class="teamrow">${b.enemyTeam.map(id => cardPic(char(id))).join('')}</div>
+      <h3>Your team <button class="alt small" data-av="team" data-back="${k}:${i}">Edit team</button></h3>
+      <div class="teamrow">${advSave.selectedTeam.map(id => cardPic(char(id))).join('')}</div>
+      <h3>Stars</h3><ul class="goals"><li class="${best >= 1 ? 'met' : ''}">⭐ Win the battle</li>
+        <li class="${best >= 2 ? 'met' : ''}">⭐ Win with at least 2 Spuds left</li><li class="${best >= 3 ? 'met' : ''}">⭐ Win with at least 6 Hearts left</li></ul>
+      <p>${claimed ? (advChamp ? 'Champion records only, no coins.' : '✓ Rewards collected. Replay to earn more stars.') : `First win: ${prize}`}</p>
+      ${b.tutorialHints ? `<div class="tips"><b>How to battle</b><ol><li>Pick your starting Spud.</li><li>Press <b>⚔ Attack</b>. Damage = your Power − their Defense.</li>
+        <li>Tap a glowing Backup to switch, and use <b>✨ abilities</b> once per game.</li><li>Mash their Spuds to take their Hearts. Press <b>End turn</b> when done.</li></ol></div>` : ''}
+      <div class="row" style="justify-content:center"><button class="go big" data-fight="${k}:${i}">⚔ Start battle</button>
+      <button class="alt" data-chap="${k}">‹ Back</button></div></div>`;
+  }
+  if (view === 'team') {
+    if (arg !== undefined) advTeamBack = arg;
+    const all = DATA.characters, have = id => advSave.unlockedCharacters.includes(id);
+    const where = id => { for (const ch of at) for (const b of ch.battles) if (b.unlockCharacter === id) return b.name; return ''; };
+    V.innerHTML = `<h2>My Team</h2><p class="lead">Pick 4 different Spuds. Your team saves as soon as it has 4.</p>
+      <div class="slots">${[0, 1, 2, 3].map(i => advTeam[i] ? `<button type="button" class="slot" data-tdrop="${i}" aria-label="Remove ${esc(char(advTeam[i]).name)}">${cardPic(char(advTeam[i]))}</button>`
+        : `<div class="slot">${i + 1}</div>`).join('')}</div>
+      <div id="tstatus" role="status" aria-live="polite">${advTeam.length === 4 ? '✓ Team saved.' : `${4 - advTeam.length} more to pick.`}</div>
+      <div class="row" style="justify-content:center"><button class="go" data-av="teamdone" ${advTeam.length === 4 ? '' : 'disabled'}>Done</button></div>
+      <div class="grid" id="tpool">${all.map(c => have(c.id)
+        ? `<button type="button" data-tpick="${c.id}" aria-pressed="${advTeam.includes(c.id)}" aria-label="${esc(c.name)}">${cardPic(c)}</button>`
+        : `<div class="lockedspud" aria-label="Locked Spud"><span>🔒</span><small>Win “${esc(where(c.id))}”</small></div>`).join('')}</div>`;
+  }
+  if (view === 'rewards') {
+    V.innerHTML = `<h2>Rewards</h2><div class="rewardtop">
+      <div class="panel"><b>🪙 ${advSave.spudCoins}</b>Spud Coins<small>A shop for card backs, battle mats and profile icons is coming soon.</small></div>
+      <div class="panel"><b>⭐ ${Adventure.countStars(advSave)}/75</b>Stars${advSave.championModeUnlocked ? `<small>Champion's Challenge: ${Adventure.countStars(advSave, true)}/75</small>` : ''}</div>
+      <div class="panel"><b>${[1, 2, 3, 4, 5].map(n => advSave.crownFragments.includes(n) ? '👑' : '◌').join('')}</b>Crown Fragments</div></div>
+      <h3 class="abh">Achievements</h3><div class="achs">${ADV.achievements.map(a => {
+        const got = advSave.unlockedAchievements.includes(a.id);
+        return `<div class="ach ${got ? 'got' : ''}"><span>${got ? '🏅' : '🔒'}</span><b>${esc(a.name)}</b><small>${esc(a.text)}</small></div>`;
+      }).join('')}</div>
+      <div class="row" style="justify-content:center;margin-top:18px"><button class="alt" data-av="story">📜 Read the story again</button>
+      ${advSave.campaignCompleted ? '<button class="alt" data-av="ending">📜 The ending</button>' : ''}
+      <button class="alt" data-av="reset">🗑 Start the adventure over</button></div>`;
+  }
+  if (view === 'result') {
+    const { k, i, got, stars, champion } = arg, ch = at[k], b = ch.battles[i];
+    const next = Adventure.nextBattle(advSave, ADV, champion);
+    if (stars < 1) {
+      V.innerHTML = `<div class="panel result lose"><h2>Try Again, Spud!</h2><p>${esc(ADV.defeatMessage)}</p>
+        <p class="tip">💡 ${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</p>
+        <div class="row" style="justify-content:center"><button class="go" data-fight="${k}:${i}">↻ Retry battle</button>
+        <button class="alt" data-av="team" data-back="${k}:${i}">Edit team</button><button class="alt" data-av="map">World Map</button>
+        <button class="alt" data-open="home">Main menu</button></div></div>`;
+    } else {
+      const extra = [
+        got.coins && `<p class="prize">🪙 +${got.coins} Spud Coins</p>`,
+        got.unlock && `<div class="prize unlock"><p>🥔 New Spud unlocked: <b>${esc(char(got.unlock).name)}</b>!</p>${cardPic(char(got.unlock))}</div>`,
+        got.fragment && `<p class="prize">👑 Crown Fragment ${got.fragment} of 5!</p>`,
+        ...got.achievements.map(a => `<p class="prize">🏅 Achievement: <b>${esc(a.name)}</b></p>`),
+        got.championUnlocked && `<p class="prize">👑 Champion's Challenge unlocked!</p>`,
+        !got.firstWin && !champion && '<p>Rewards for this battle were already collected.</p>',
+      ].filter(Boolean).join('');
+      V.innerHTML = `<div class="panel result win"><h2>Victory!</h2><p class="bigstars" aria-label="${stars} of 3 stars">${starIcons(stars)}</p>
+        ${stars > got.bestBefore && got.bestBefore ? '<p><b>New best!</b></p>' : ''}
+        <p class="say">${esc(b.boss ? `${leader(b)}: “You are truly Spudtastic. The fragment is yours!”` : `${leader(b)}: “Great battle! You're getting stronger.”`)}</p>
+        ${extra}<h3>Your winning team</h3><div class="teamrow">${advSave.selectedTeam.map(id => cardPic(char(id))).join('')}</div>
+        <div class="row" style="justify-content:center">${got.ending ? '<button class="go" data-av="ending">📜 The ending</button>' : ''}
+        ${next ? `<button class="go" data-battle="${at.indexOf(next.chapter)}:${next.index}">Next battle ▶</button>` : ''}
+        <button class="alt" data-fight="${k}:${i}">↻ Replay battle</button><button class="alt" data-av="map">World Map</button>
+        <button class="alt" data-open="home">Main menu</button></div></div>`;
+    }
+  }
+  scrollTo(0, 0);
+}
+
+$('adventure').addEventListener('click', e => {
+  const t = e.target.closest('[data-av],[data-chap],[data-battle],[data-fight],[data-tpick],[data-tdrop]'); if (!t) return;
+  const d = t.dataset, pair = v => v.split(':').map(Number);
+  if (d.chap !== undefined) { if (!t.classList.contains('locked')) advView('chapter', +d.chap); return; }
+  if (d.battle) return advView('battle', pair(d.battle));
+  if (d.fight) return startAdvBattle(...pair(d.fight));
+  if (d.tpick) {
+    const id = d.tpick;
+    if (advTeam.includes(id)) advTeam = advTeam.filter(x => x !== id); else if (advTeam.length < 4) advTeam.push(id);
+    if (Adventure.validTeam(advTeam, advSave.unlockedCharacters)) saveAdv({ ...advSave, selectedTeam: [...advTeam] });
+    return advView('team');
+  }
+  if (d.tdrop) { advTeam.splice(+d.tdrop, 1); return advView('team'); }
+  const v = d.av;
+  if (v === 'begin') { saveAdv({ ...advSave, seenOpening: true }); return advView('map'); }
+  if (v === 'continue') {
+    const n = Adventure.nextBattle(advSave, ADV, advChamp);
+    return n ? advView('battle', [ADV.chapters.indexOf(n.chapter), n.index]) : advView('map');
+  }
+  if (v === 'team') { advTeam = [...advSave.selectedTeam]; return advView('team', d.back ? pair(d.back) : null); }
+  if (v === 'teamdone') return advTeamBack ? advView('battle', advTeamBack) : advView('map');
+  if (v === 'champion') { advChamp = !advChamp; return advView('map'); }
+  if (v === 'ending') return advView('story', 'ending');
+  if (v === 'reset') {
+    if (!confirm('Start Spud Adventure over? Your stars, coins, Spuds and Crown Fragments from the adventure will be lost.')) return;
+    localStorage.removeItem('spudAdventure'); advChamp = false; return openAdventure();
+  }
+  advView(v);
+});
+
+function startAdvBattle(k, i) {
+  if (net) leaveOnline();
+  const ch = ADV.chapters[k], b = ch.battles[i];
+  if (!Adventure.battleUnlocked(advSave, ch, i, advChamp)) return advView('map');
+  adv = { k, i, champion: advChamp, level: Adventure.level(ch, i, advChamp) };
+  vsCPU = true; online = false; cpuSide = 1;
+  S = Spud.newGame(DATA, [{ name: 'Your Team', ids: advSave.selectedTeam }, { name: b.name, ids: b.enemyTeam }],
+    ['You', b.boss ? `👑 ${char(b.boss).name}` : 'Rival Spuds'], Math.random() < 0.5 ? 0 : 1);
+  arena = ARENAS.findIndex(a => a.startsWith(ch.battleMat));
+  showBoard(arena); render();
+}
+
+function advFinish() {
+  const a = adv, b = ADV.chapters[a.k].battles[a.i], stars = Adventure.starsFor(S);
+  const { save, got } = Adventure.record(advSave, ADV, b.id, stars, a.champion);
+  saveAdv(save); // one write, after every reward is worked out
+  adv = null; closePrompt(); document.body.style.backgroundImage = '';
+  showScreen('adventure'); advView('result', { ...a, got, stars });
+}
+
+function advBar() {
+  $('advbar').hidden = !adv; if (!adv) return;
+  const ch = ADV.chapters[adv.k], b = ch.battles[adv.i], me = S.players[0];
+  const alive = me.spuds.filter(sp => !sp.mashed).length, ok = c => c ? 'met' : '';
+  $('advbar').innerHTML = `<span>${adv.champion ? '👑 Champion · ' : ''}Chapter ${adv.k + 1} · Battle ${adv.i + 1}/5${b.boss ? ' · <b>BOSS</b>' : ''}: ${esc(b.name)}</span>
+    <span class="goals"><span>⭐ Win</span><span class="${ok(alive >= 2)}">⭐ 2+ Spuds (${alive})</span><span class="${ok(me.hearts >= 6)}">⭐ 6+ Hearts (${me.hearts})</span></span>`;
+}
+
 $('board').onclick = e => pick(e.target);
 $('board').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } };
 </script>

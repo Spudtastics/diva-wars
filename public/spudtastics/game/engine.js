@@ -423,12 +423,59 @@
     return { type: 'END_TURN' };
   }
 
+  // Who has to act next (setup picks, reactions, draw offers, normal turns).
+  function toMove(s) {
+    if (s.phase === 'setup') return s.players[s.first].active === null ? s.first : other(s.first);
+    if (s.pending) return s.pending.player;
+    if (s.drawOffer !== null) return other(s.drawOffer);
+    return s.turn;
+  }
+
+  // Computer skill levels for Spud Adventure. All of them only make legal moves.
+  // easy: attacks or ends the turn, never uses abilities or switches on purpose.
+  // normal: chooseAction. hard / boss: try every legal move and play the game forward
+  // (2 turns / 3 turns) with chooseAction for both sides, then keep the best result.
+  function chooseActionLevel(s, p, level) {
+    if (level === 'easy') {
+      if (s.phase === 'setup' || s.pending || s.drawOffer !== null) {
+        const c = chooseAction(s, p);
+        return c.type === 'REACT' && s.pending.kind !== 'dash' ? { type: 'REACT', use: false } : c;
+      }
+      return !check(s, p, { type: 'ATTACK' }) ? { type: 'ATTACK' } : { type: 'END_TURN' };
+    }
+    if (level !== 'hard' && level !== 'boss') return chooseAction(s, p);
+    if (s.phase !== 'play' || s.pending || s.drawOffer !== null) return chooseAction(s, p);
+    const turns = level === 'boss' ? 3 : 2, runs = level === 'boss' ? 4 : 2, slots = [0, 1, 2, 3];
+    const moves = [{ type: 'ATTACK' }, { type: 'ATTACK', boost: true }, { type: 'END_TURN' }, { type: 'ABILITY' },
+      ...slots.map(slot => ({ type: 'SWITCH', slot })), ...slots.map(target => ({ type: 'ABILITY', target }))]
+      .filter(m => !check(s, p, m))
+      // Never pass up a legal attack: two computers that both prefer to wait would never finish.
+      .filter((m, _, all) => m.type !== 'END_TURN' || !all.some(x => x.type === 'ATTACK'));
+    const value = t => {
+      if (t.phase === 'over') return t.result.winner === p ? 1000 : t.result.winner === null ? 0 : -1000;
+      const side = q => t.players[q].hearts * 4 + living(t.players[q]).reduce((n, i) => n + t.players[q].spuds[i].hp, 0);
+      return side(p) - side(other(p));
+    };
+    let best = chooseAction(s, p), bestV = -Infinity;
+    for (const m of moves) {
+      let v = 0;
+      for (let run = 0; run < runs; run++) { // several runs because of coin flips (Mikey's ability)
+        const t = JSON.parse(JSON.stringify(s)), stop = t.turnNo + turns;
+        act(t, p, m);
+        for (let n = 0; n < 300 && t.phase !== 'over' && t.turnNo < stop; n++) { const q = toMove(t); act(t, q, chooseAction(t, q)); }
+        v += value(t);
+      }
+      if (v > bestV) { bestV = v; best = m; }
+    }
+    return best;
+  }
+
   // Ability names come from the card data; call once with the loaded data (newGame does it too).
   function setData(data) { abilityNames = Object.fromEntries(data.characters.map(c => [c.id, c.ability.name])); }
   const _newGame = newGame;
   const newGameWithNames = (data, ...rest) => { setData(data); return _newGame(data, ...rest); };
   const abilityOf = id => ABILITIES[id] || null;
 
-  const api = { newGame: newGameWithNames, act, check, chooseAction, ABILITY, ABILITIES, abilityOf, living, FOE_TARGET: [...FOE_TARGET] };
+  const api = { newGame: newGameWithNames, act, check, chooseAction, chooseActionLevel, toMove, ABILITY, ABILITIES, abilityOf, living, FOE_TARGET: [...FOE_TARGET] };
   if (typeof module !== 'undefined') module.exports = api; else root.Spud = api;
 })(this);

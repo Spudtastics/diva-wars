@@ -1,0 +1,82 @@
+{
+  "module": "spud_adventure",
+  "version": "1.0.0",
+  "displayName": "Spud Adventure",
+  "subtitle": "The Quest for the Spudtastic Crown",
+  "note": "Campaign data from the spud_adventure 1.0.0 specification (chapters, story, starting collection, achievements). The page reads this file.",
+  "story": {
+    "title": "The Quest for the Spudtastic Crown",
+    "opening": "For generations, the Spudtastic Crown has united the five great potato kingdoms. But Darth Tater has stolen the crown and scattered its five golden fragments across the land. Assemble your team, challenge the guardians and restore peace to the Spudtastics universe.",
+    "objective": "Collect all five Crown Fragments and defeat Darth Tater.",
+    "ending": "The five fragments are reunited, the crown is restored and the potato kingdoms celebrate their newest champion."
+  },
+  "startingCollection": ["SP01-003", "SP01-004", "SP01-012", "SP01-016"],
+  "defeatMessage": "Every great champion learns from a challenge.",
+  "chapters": [
+    {
+      "id": "ADV-01", "name": "The Great Potato Field", "battleMat": "SP-MAT-005", "difficulty": "easy", "unlockRequirement": null,
+      "story": "Your journey begins in the peaceful potato fields, where the local heroes prepare you for the challenges ahead.",
+      "battles": [
+        { "id": "ADV-01-01", "name": "The First Mash", "enemyTeam": ["SP01-003", "SP01-016", "SP01-012", "SP01-004"], "tutorialHints": true, "rewardCoins": 50, "unlockCharacter": "SP01-007" },
+        { "id": "ADV-01-02", "name": "Speedy Harvest", "enemyTeam": ["SP01-008", "SP01-012", "SP01-003", "SP01-021"], "rewardCoins": 75, "unlockCharacter": "SP01-008" },
+        { "id": "ADV-01-03", "name": "The Sheriff's Challenge", "enemyTeam": ["SP01-019", "SP01-007", "SP01-004", "SP01-016"], "rewardCoins": 100, "unlockCharacter": "SP01-019" },
+        { "id": "ADV-01-04", "name": "Sweet Potato Showdown", "enemyTeam": ["SP01-002", "SP01-016", "SP01-017", "SP01-022"], "rewardCoins": 125, "unlockCharacter": "SP01-002" },
+        { "id": "ADV-01-05", "name": "The Hero of the Harvest", "boss": "SP01-010", "enemyTeam": ["SP01-010", "SP01-004", "SP01-007", "SP01-018"], "rewardCoins": 250, "unlockCharacter": "SP01-010", "crownFragment": 1 }
+      ]
+    },
+    {
+      "id": "ADV-02", "name": "Enchanted Forest", "battleMat": "SP-MAT-002", "difficulty": "easy_normal", "unlockRequirement": "ADV-01-05",
+      "story": "Deep within the enchanted woods, magical Spuds guard the second fragment of the crown.",
+      "battles": [
+        { "id": "ADV-02-01", "name": "Seven Little Spuds", "enemyTeam": ["SP01-022", "SP01-016", "SP01-007", "SP01-012"], "rewardCoins": 100, "unlockCharacter": "SP01-022" },
+        { "id": "ADV-02-02", "name": "Aloha Adventure", "enemyTeam": ["SP01-017", "SP01-002", "SP01-016", "SP01-022"], "rewardCoins": 125, "unlockCharacter": "SP01-017" },
+        { "id": "ADV-02-03", "name": "Royal Rescue", "enemyTeam": ["SP01-023", "SP01-022", "SP01-007", "SP01-003"], "rewardCoins": 150, "unlockCharacter": "SP01-023" },
+        { "id": "ADV-02-04", "name": "The Enchanted Warrior", "enemyTeam": ["SP01-015", "SP01-022", "SP01-023", "SP01-007"], "rewardCoins": 175, "unlockCharacter": "SP01-015" },
+        { "id": "ADV-02-05", "name": "The Wizard of Mash", "boss": "SP01-005", "enemyTeam": ["SP01-005", "SP01-015", "SP01-022", "SP01-023"], "rewardCoins": 350, "unlockCharacter": "SP01-005", "crownFragment": 2 }
+      ]
+    },
+    {
+      "id": "ADV-03", "name": "Temple of the Mash", "battleMat": "SP-MAT-004", "difficulty": "normal", "unlockRequirement": "ADV-02-05",
+      "story": "Ancient masters teach that strength alone cannot win every battle. Learn patience, timing and strategy.",
+      "battles": [
+        { "id": "ADV-03-01", "name": "Ninja Tater Training", "enemyTeam": ["SP01-021", "SP01-008", "SP01-012", "SP01-019"], "rewardCoins": 150, "unlockCharacter": "SP01-021" },
+        { "id": "ADV-03-02", "name": "The Art of Dodging", "enemyTeam": ["SP01-018", "SP01-004", "SP01-008", "SP01-021"], "rewardCoins": 175, "unlockCharacter": "SP01-018" },
+        { "id": "ADV-03-03", "name": "Thunder Training", "enemyTeam": ["SP01-020", "SP01-021", "SP01-019", "SP01-007"], "rewardCoins": 200, "unlockCharacter": "SP01-020" },
+        { "id": "ADV-03-04", "name": "The Guardian's Trial", "enemyTeam": ["SP01-006", "SP01-007", "SP01-019", "SP01-018"], "rewardCoins": 225, "unlockCharacter": "SP01-006" },
+        { "id": "ADV-03-05", "name": "Master of the Mash", "boss": "SP01-013", "enemyTeam": ["SP01-013", "SP01-021", "SP01-019", "SP01-018"], "rewardCoins": 450, "unlockCharacter": "SP01-013", "crownFragment": 3 }
+      ]
+    },
+    {
+      "id": "ADV-04", "name": "Inferno Arena", "battleMat": "SP-MAT-001", "difficulty": "normal_hard", "unlockRequirement": "ADV-03-05",
+      "story": "Beyond the mountains lies a fiery arena where the strongest Spuds compete for glory.",
+      "battles": [
+        { "id": "ADV-04-01", "name": "Machines of the Mash", "enemyTeam": ["SP01-014", "SP01-006", "SP01-007", "SP01-020"], "rewardCoins": 200, "unlockCharacter": "SP01-014" },
+        { "id": "ADV-04-02", "name": "Power Surge", "enemyTeam": ["SP01-015", "SP01-014", "SP01-003", "SP01-020"], "rewardCoins": 225 },
+        { "id": "ADV-04-03", "name": "Heroes of the Inferno", "enemyTeam": ["SP01-010", "SP01-014", "SP01-004", "SP01-018"], "rewardCoins": 250 },
+        { "id": "ADV-04-04", "name": "Legendary Power", "enemyTeam": ["SP01-010", "SP01-015", "SP01-006", "SP01-013"], "rewardCoins": 300 },
+        { "id": "ADV-04-05", "name": "King of the Monsters", "boss": "SP01-001", "enemyTeam": ["SP01-001", "SP01-015", "SP01-014", "SP01-020"], "rewardCoins": 600, "unlockCharacter": "SP01-001", "crownFragment": 4 }
+      ]
+    },
+    {
+      "id": "ADV-05", "name": "Galactic Showdown", "battleMat": "SP-MAT-003", "difficulty": "hard", "unlockRequirement": "ADV-04-05",
+      "story": "Travel beyond the stars to confront Darth Tater and recover the final fragment of the Spudtastic Crown.",
+      "battles": [
+        { "id": "ADV-05-01", "name": "To Infinity and Beyond the Mash", "enemyTeam": ["SP01-009", "SP01-017", "SP01-006", "SP01-014"], "rewardCoins": 300, "unlockCharacter": "SP01-009" },
+        { "id": "ADV-05-02", "name": "Galactic Guardians", "enemyTeam": ["SP01-009", "SP01-024", "SP01-017", "SP01-006"], "rewardCoins": 350 },
+        { "id": "ADV-05-03", "name": "The Way of the Fry", "enemyTeam": ["SP01-024", "SP01-009", "SP01-013", "SP01-010"], "rewardCoins": 400, "unlockCharacter": "SP01-024" },
+        { "id": "ADV-05-04", "name": "Rise of the Dark Mash", "enemyTeam": ["SP01-011", "SP01-014", "SP01-015", "SP01-006"], "rewardCoins": 500 },
+        { "id": "ADV-05-05", "name": "The Final Mash", "boss": "SP01-011", "finalBoss": true, "enemyTeam": ["SP01-011", "SP01-001", "SP01-015", "SP01-014"], "rewardCoins": 1000, "unlockCharacter": "SP01-011", "crownFragment": 5, "unlockCampaignEnding": true, "unlockChampionMode": true }
+      ]
+    }
+  ],
+  "achievements": [
+    { "id": "ADV-ACH-001", "name": "First Mash", "condition": "win_first_battle", "text": "Win your first battle" },
+    { "id": "ADV-ACH-002", "name": "Harvest Hero", "condition": "complete_chapter_1", "text": "Complete Chapter 1" },
+    { "id": "ADV-ACH-003", "name": "Enchanted Champion", "condition": "complete_chapter_2", "text": "Complete Chapter 2" },
+    { "id": "ADV-ACH-004", "name": "Master of Spud Fu", "condition": "complete_chapter_3", "text": "Complete Chapter 3" },
+    { "id": "ADV-ACH-005", "name": "Inferno Conqueror", "condition": "complete_chapter_4", "text": "Complete Chapter 4" },
+    { "id": "ADV-ACH-006", "name": "Galactic Guardian", "condition": "complete_chapter_5", "text": "Complete Chapter 5" },
+    { "id": "ADV-ACH-007", "name": "The Complete Harvest", "condition": "collect_all_24_characters", "text": "Collect all 24 Spuds" },
+    { "id": "ADV-ACH-008", "name": "Spudtastic Champion", "condition": "collect_all_75_stars", "text": "Collect all 75 stars" }
+  ]
+}
