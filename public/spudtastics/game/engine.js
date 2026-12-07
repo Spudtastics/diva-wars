@@ -239,6 +239,46 @@
     log(s, winner === null ? `The match is a draw (${reason}).` : `${s.players[winner].name} wins (${reason})!`);
   }
 
-  const api = { newGame, act, check, ABILITY, living };
+  // Computer player: returns one legal intent for player p. Simple greedy play, no lookahead.
+  function chooseAction(s, p) {
+    const pl = s.players[p], opp = s.players[other(p)];
+    const ok = it => !check(s, p, it);
+    const score = i => pl.spuds[i].hp + pl.spuds[i].power;
+    const best = keep => living(pl).filter(keep).sort((a, b) => score(b) - score(a))[0];
+    if (s.phase === 'setup') return { type: 'SELECT_ACTIVE', slot: pl.spuds.map((_, i) => i).sort((a, b) => score(b) - score(a))[0] };
+    if (s.drawOffer === other(p)) return { type: 'DECLINE_DRAW' };
+    const backup = best(i => i !== pl.active);
+    if (s.pending) {
+      const k = s.pending.kind;
+      if (k === 'replace') return { type: 'REPLACE', slot: backup };
+      if (k === 'dash') return backup !== undefined && pl.spuds[backup].hp > pl.spuds[pl.active].hp
+        ? { type: 'REACT', use: true, slot: backup } : { type: 'REACT', use: false };
+      return { type: 'REACT', use: true }; // Yam Strength, Thunder Tater: always worth it
+    }
+    const me = pl.spuds[pl.active], foe = opp.spuds[opp.active];
+    // Get a Stunned or nearly Mashed Spud out of the way.
+    if ((me.stunTurn !== null || me.hp <= 2) && backup !== undefined && pl.spuds[backup].hp > me.hp) {
+      if (me.id === ABILITY.SLING && ok({ type: 'ABILITY', target: backup })) return { type: 'ABILITY', target: backup };
+      if (ok({ type: 'SWITCH', slot: backup })) return { type: 'SWITCH', slot: backup };
+    }
+    if (me.id === ABILITY.HEAL) {
+      const hurt = living(pl).filter(i => pl.spuds[i].max - pl.spuds[i].hp >= 2)
+        .sort((a, b) => (pl.spuds[b].max - pl.spuds[b].hp) - (pl.spuds[a].max - pl.spuds[a].hp))[0];
+      if (hurt !== undefined && ok({ type: 'ABILITY', target: hurt })) return { type: 'ABILITY', target: hurt };
+    }
+    if (me.id === ABILITY.SHIELD && backup !== undefined && ok({ type: 'ABILITY', target: backup })) return { type: 'ABILITY', target: backup };
+    if (ok({ type: 'ATTACK' })) {
+      if (ok({ type: 'ATTACK', boost: true })) {
+        const plain = Math.max(1, me.power - foe.def);
+        const boosted = me.id === ABILITY.MEGA ? Math.max(1, me.power + 3 - foe.def) : me.power;
+        // Save the once-per-game boost for a knockout, unless this Spud may not get another turn.
+        if ((boosted >= foe.hp && plain < foe.hp) || me.hp <= 3) return { type: 'ATTACK', boost: true };
+      }
+      return { type: 'ATTACK' };
+    }
+    return { type: 'END_TURN' };
+  }
+
+  const api = { newGame, act, check, chooseAction, ABILITY, living };
   if (typeof module !== 'undefined') module.exports = api; else root.Spud = api;
 })(this);

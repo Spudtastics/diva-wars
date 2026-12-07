@@ -6,6 +6,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Added
 - **Spudtastics starter battle** as a separate static page at `/spudtastics/game/index.html` (files in `public/spudtastics/`). Two players on one screen; it does not use the Diva Wars engine or server.
+- Spudtastics: optional computer opponent for Player 2 (choose it on the menu).
 
 ## [0.3.0] — 2026-12-05
 

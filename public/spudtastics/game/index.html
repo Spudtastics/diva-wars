@@ -94,6 +94,13 @@
     <p><strong>Starter Battle</strong> — two players, one screen. Take turns on this device. Rules: Starter Revision 1.1.</p>
     <label for="n0">Player 1 (Mash Attack)</label>
     <input id="n0" value="Player 1" maxlength="20" autocomplete="off">
+    <fieldset style="border:0;padding:0;margin:12px 0 0">
+      <legend style="font-weight:700">Player 2 is…</legend>
+      <div class="row" style="margin-top:4px">
+        <label style="margin:0"><input type="radio" name="p2" value="human" checked style="width:auto"> A friend (same screen)</label>
+        <label style="margin:0"><input type="radio" name="p2" value="cpu" style="width:auto"> The computer</label>
+      </div>
+    </fieldset>
     <label for="n1">Player 2 (Spud Defenders)</label>
     <input id="n1" value="Player 2" maxlength="20" autocomplete="off">
     <label id="arena-label">Battle arena</label>
@@ -127,7 +134,7 @@ const TEAM_COLOR = ['var(--mash)', 'var(--defn)'];
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 
-let DATA, S, mode = null, arena = 0;
+let DATA, S, mode = null, arena = 0, vsCPU = false, cpuTimer = null;
 const char = id => DATA.characters.find(c => c.id === id);
 
 // ---- setup ----
@@ -155,7 +162,10 @@ $('music').onclick = e => {
 menuMusic(); document.addEventListener('pointerdown', menuMusic, { once: true });
 
 function newMatch() {
-  theme.pause();
+  theme.pause(); clearTimeout(cpuTimer);
+  vsCPU = document.querySelector('input[name=p2]:checked').value === 'cpu';
+  if (vsCPU && $('n1').value === 'Player 2') $('n1').value = 'Computer';
+  if (!vsCPU && $('n1').value === 'Computer') $('n1').value = 'Player 2';
   const names = [0, 1].map(i => $('n' + i).value.trim() || `Player ${i + 1}`);
   const teams = ['Mash Attack', 'Spud Defenders'].map(name => ({ name, ids: DATA.starterTeams[name] }));
   const first = Math.random() < 0.5 ? 0 : 1; // shortcut: local coin flip; a server must own randomness once networked
@@ -219,7 +229,7 @@ function cardHTML(p, i, big) {
 
 function isPickable(p, i) {
   if (S.phase === 'over') return false;
-  const me = controller(); if (p !== me) return false;
+  const me = controller(); if (p !== me || (vsCPU && me === 1)) return false;
   if (S.phase === 'setup') return legal(p, { type: 'SELECT_ACTIVE', slot: i });
   if (S.pending || S.drawOffer !== null) return false;
   if (mode) return legal(p, { type: 'ABILITY', target: i });
@@ -260,6 +270,13 @@ function render() {
     btn('Rematch', 'go', newMatch);
     btn('Main menu', 'alt', () => { $('board').style.display = 'none'; $('setup').style.display = 'block'; theme.currentTime = 0; menuMusic(); });
     closePrompt(); return;
+  }
+  if (vsCPU && me === 1) {
+    $('banner').textContent = `🤖 ${pl.name} is thinking…`;
+    closePrompt();
+    clearTimeout(cpuTimer);
+    cpuTimer = setTimeout(() => send(1, Spud.chooseAction(S, 1)), 900);
+    return;
   }
   if (S.phase === 'setup') {
     $('banner').textContent = `${pl.name}: choose your starting Active Spud`;
