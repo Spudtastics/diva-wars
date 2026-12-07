@@ -20,16 +20,60 @@
   .wordmark { font-weight:900; letter-spacing:.06em; color:var(--gold); text-shadow:2px 2px 0 var(--shadow), -1px -1px 0 var(--shadow); }
   .panel { background:var(--parch); border:4px solid var(--shadow); border-radius:18px; padding:20px; }
 
-  /* home menu */
+  /* home menu: sunny potato-field scene, gold logo, 3x2 tiles, real cards fanned around */
   .screen { min-height:100vh; min-height:100svh; background:linear-gradient(#120c08 0%, #30251E 35%, #30251E 100%); color:var(--parch); padding:24px 16px 32px; }
-  .home h1 { margin:40px 0 0; text-align:center; font-size:clamp(36px, 9vw, 64px); font-weight:900; letter-spacing:.04em; color:#f0cf7a; text-shadow:0 3px 0 #000; }
-  .home .sub { text-align:center; font-weight:800; font-size:clamp(16px, 4vw, 24px); letter-spacing:.06em; margin:6px 0 22px; }
-  .menu { display:grid; gap:14px; max-width:620px; margin:0 auto; }
-  .menu button { display:flex; align-items:center; gap:16px; text-align:left; color:#fff; border:3px solid var(--gold); border-radius:18px; padding:14px 18px; min-height:84px; }
-  .menu .ic { font-size:32px; width:40px; text-align:center; }
-  .menu b { display:block; font-size:clamp(20px, 5.5vw, 30px); font-weight:900; letter-spacing:.02em; }
-  .menu small { font-size:15px; font-weight:500; }
-  .menu .chev { margin-left:auto; font-size:30px; opacity:.85; }
+  .home { position:relative; overflow:hidden; padding:56px 16px 24px; color:var(--shadow);
+    background:
+      radial-gradient(ellipse at 50% 22%, rgba(255,246,190,.95) 0, rgba(255,224,130,.55) 16%, transparent 42%),
+      repeating-conic-gradient(from 0deg at 50% 22%, rgba(255,255,255,.14) 0 5deg, transparent 5deg 13deg),
+      linear-gradient(#2f7fd6 0%, #86ccff 40%, #9fd36a 52%, #5f9a34 64%, #8a5f34 82%, #6b4526 100%); }
+  .home::before { content:""; position:absolute; inset:6px; border:5px solid #e8b93c; border-radius:18px; pointer-events:none;
+    box-shadow:inset 0 0 0 3px #7a4a12, 0 0 0 3px #7a4a12; z-index:3; }
+  .logo { position:relative; z-index:2; text-align:center; margin:0 auto; }
+  .logo h1 { margin:0; font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif; font-weight:900; font-style:italic;
+    font-size:clamp(46px, 12vw, 104px); line-height:1; letter-spacing:.01em;
+    background:linear-gradient(#fff3b0 0%, #ffd23f 45%, #e8961c 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke:3px #5a2e0c; filter:drop-shadow(0 5px 0 #5a2e0c) drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
+  .logo h1 .pot { -webkit-text-stroke:0; font-style:normal; font-size:.6em; vertical-align:middle; }
+  .ribbon { display:inline-block; margin-top:10px; padding:6px 26px; font-weight:900; letter-spacing:.06em; font-size:clamp(14px, 3.6vw, 26px);
+    color:#4a2408; background:linear-gradient(#fff0b8, #e8b93c 60%, #c98c1e); border:3px solid #6b3a0f; border-radius:8px;
+    box-shadow:0 4px 0 #6b3a0f; clip-path:polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+  .menu { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(10px, 2vw, 22px);
+    max-width:920px; margin:clamp(18px, 4vh, 40px) auto 0; }
+  .menu button { --c1:#c0392b; --c2:#6e1410; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding:10px 8px 0; min-height:0; aspect-ratio:1.45; overflow:hidden; border-radius:22px; color:#fff;
+    background:radial-gradient(ellipse at 50% 35%, var(--c1), var(--c2)); border:5px solid #f2c94c;
+    box-shadow:inset 0 0 0 3px #7a4a12, 0 0 0 3px #7a4a12, 0 8px 18px rgba(0,0,0,.4); transition:transform .12s; }
+  .menu button:hover { transform:translateY(-3px) scale(1.02); }
+  .menu .ic { font-size:clamp(28px, 6vw, 52px); line-height:1; filter:drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
+  .menu b { display:block; margin-top:4px; font-style:italic; font-weight:900; font-size:clamp(16px, 3.6vw, 32px); line-height:1; text-align:center;
+    -webkit-text-stroke:1.5px #2a1405; text-shadow:0 3px 0 #2a1405; letter-spacing:.01em; }
+  .menu small { margin-top:auto; align-self:stretch; padding:6px 6px 8px; font-size:clamp(11px, 1.8vw, 15px); font-weight:800; line-height:1.15; text-align:center;
+    color:#3a1d06; background:linear-gradient(#fff0b8, #f0c24a); border-top:3px solid #7a4a12; }
+  .side-card { position:absolute; z-index:1; width:clamp(120px, 15vw, 210px); border-radius:12px; box-shadow:0 10px 24px rgba(0,0,0,.5); display:none; }
+  .fan { position:relative; z-index:2; display:flex; justify-content:center; margin:clamp(18px, 4vh, 36px) auto 0; height:clamp(110px, 22vw, 190px); }
+  .fan img { width:clamp(70px, 14vw, 128px); margin:0 clamp(-26px, -3vw, -14px); border-radius:8px; box-shadow:0 6px 14px rgba(0,0,0,.5);
+    transform-origin:50% 120%; transform:rotate(var(--r)); }
+  .footer-ribbon { position:relative; z-index:2; text-align:center; margin-top:-8px; }
+  .footer-ribbon span { display:inline-block; padding:8px 28px; font-weight:900; letter-spacing:.05em; font-size:clamp(13px, 2.6vw, 22px); color:#ffe9a6;
+    background:linear-gradient(#5a2e0c, #3a1d06); border:3px solid #e8b93c; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,.4); }
+  @media (min-width:1100px) and (min-height:640px) {
+    .side-card { display:block; }
+  }
+  @media (orientation:landscape) and (max-height:560px) { /* phone held sideways: everything above the fold */
+    .home { padding:16px 56px 16px; }
+    .logo h1 { font-size:46px; -webkit-text-stroke:2px #5a2e0c; } .ribbon { margin-top:4px; padding:3px 18px; font-size:13px; }
+    .menu { margin-top:10px; gap:10px; }
+    .menu button { aspect-ratio:auto; height:calc((100svh - 150px) / 2); padding-top:6px; }
+    .menu .ic { font-size:24px; } .menu b { font-size:18px; } .menu small { font-size:11px; padding:3px 4px 4px; }
+  }
+  @media (max-width:600px) {
+    .menu { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .menu button { aspect-ratio:1.15; }
+  }
+  .collection h2 { text-align:center; margin:40px 0 16px; color:#f0cf7a; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; max-width:1100px; margin:0 auto; }
+  .grid img { width:100%; display:block; border-radius:10px; }
   .back { position:absolute; top:12px; left:12px; z-index:5; padding:8px 14px; min-height:40px; }
   .collection h2 { text-align:center; margin:40px 0 16px; color:#f0cf7a; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; max-width:1100px; margin:0 auto; }
@@ -157,16 +201,24 @@
 <button id="music" class="alt" aria-pressed="true">🔊 Music on</button>
 
 <section id="home" class="screen home" aria-label="Main menu">
-  <h1>SPUDTASTICS</h1>
-  <div class="sub">TRADING CARD GAME</div>
-  <nav class="menu">
-    <button type="button" data-open="setup" style="background:#a8433a"><span class="ic">⚔️</span><span><b>SPUD SHOWDOWN</b><small>Battle other players or the computer</small></span><span class="chev">›</span></button>
-    <button type="button" data-soon="Spud Adventure" style="background:#3a8a5a"><span class="ic">🗺️</span><span><b>SPUD ADVENTURE</b><small>Explore the world of Spudtastics</small></span><span class="chev">›</span></button>
-    <button type="button" data-open="collection" style="background:#2a5d97"><span class="ic">📚</span><span><b>MY COLLECTION</b><small>Discover your collectible Spuds</small></span><span class="chev">›</span></button>
-    <button type="button" data-soon="Deck Builder" style="background:#8150a3"><span class="ic">🃏</span><span><b>DECK BUILDER</b><small>Build your four-Spud battle team</small></span><span class="chev">›</span></button>
-    <button type="button" data-soon="Learn to Play" style="background:#70543B"><span class="ic">🎓</span><span><b>LEARN TO PLAY</b><small>Training and tutorials</small></span><span class="chev">›</span></button>
-    <button type="button" data-soon="Settings" style="background:#4a3f38"><span class="ic">⚙️</span><span><b>SETTINGS</b><small>Game preferences</small></span><span class="chev">›</span></button>
+  <img class="side-card" src="../artwork/cards/SP01-011.png" alt="" style="left:2%;top:90px;transform:rotate(-10deg)">
+  <img class="side-card" src="../artwork/cards/SP01-015.png" alt="" style="left:5%;bottom:60px;transform:rotate(8deg)">
+  <img class="side-card" src="../artwork/cards/SP01-019.png" alt="" style="right:2%;top:90px;transform:rotate(10deg)">
+  <img class="side-card" src="../artwork/cards/SP01-024.png" alt="" style="right:5%;bottom:60px;transform:rotate(-8deg)">
+  <div class="logo">
+    <h1><span class="pot" aria-hidden="true">🥔</span> Spudtastics <span class="pot" aria-hidden="true">🥔</span></h1>
+    <div class="ribbon">TRADING CARD GAME</div>
+  </div>
+  <nav class="menu" aria-label="Main menu">
+    <button type="button" data-open="setup" style="--c1:#d23a2a;--c2:#6e1410"><span class="ic" aria-hidden="true">⚔️</span><b>SPUD<br>SHOWDOWN</b><small>Battle other players or the computer</small></button>
+    <button type="button" data-soon="Spud Adventure" style="--c1:#2fa043;--c2:#0f4a18"><span class="ic" aria-hidden="true">🗺️</span><b>SPUD<br>ADVENTURE</b><small>Explore the world of Spudtastics</small></button>
+    <button type="button" data-open="collection" style="--c1:#2f6fd6;--c2:#0f2a66"><span class="ic" aria-hidden="true">🃏</span><b>MY<br>COLLECTION</b><small>Discover your collectible Spuds</small></button>
+    <button type="button" data-soon="Deck Builder" style="--c1:#8a45c9;--c2:#3a0f5e"><span class="ic" aria-hidden="true">📦</span><b>DECK<br>BUILDER</b><small>Build your four-Spud battle team</small></button>
+    <button type="button" data-soon="Learn to Play" style="--c1:#b8862a;--c2:#4a2e08"><span class="ic" aria-hidden="true">🎓</span><b>LEARN<br>TO PLAY</b><small>Training and tutorials</small></button>
+    <button type="button" data-soon="Settings" style="--c1:#5a5f6a;--c2:#1e2128"><span class="ic" aria-hidden="true">⚙️</span><b>SETTINGS</b><small>Game preferences and options</small></button>
   </nav>
+  <div class="fan" aria-hidden="true"><img src="../artwork/cards/SP01-020.png" alt="" style="--r:-24deg"><img src="../artwork/cards/SP01-002.png" alt="" style="--r:-12deg"><img src="../artwork/cards/SP01-001.png" alt="" style="--r:0deg"><img src="../artwork/cards/SP01-004.png" alt="" style="--r:12deg"><img src="../artwork/cards/SP01-021.png" alt="" style="--r:24deg"></div>
+  <div class="footer-ribbon"><span id="founding">FOUNDING COLLECTION • 24 CHARACTERS</span></div>
 </section>
 
 <section id="collection" class="screen collection" aria-label="My collection" style="display:none">
