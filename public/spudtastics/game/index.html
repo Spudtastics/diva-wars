@@ -27,10 +27,6 @@
   .slide { flex:0 0 100%; height:100%; scroll-snap-align:center; background:#000 center/cover no-repeat; position:relative; }
   .slide::after { content:""; position:absolute; inset:0;
     background:linear-gradient(to bottom, rgba(18,12,8,.75) 0%, rgba(18,12,8,0) 28%, rgba(18,12,8,0) 45%, rgba(18,12,8,.9) 100%); }
-  .menu-top { position:absolute; top:0; left:0; right:0; text-align:center; padding:18px 70px 0; pointer-events:none; z-index:2; }
-  .menu-top h1 { font-size:clamp(40px,9vw,96px); margin:0; line-height:1; }
-  .menu-top p { margin:6px 0 0; font-weight:800; letter-spacing:.2em; text-transform:uppercase; font-size:clamp(12px,1.6vw,16px);
-    text-shadow:1px 1px 3px #000; }
   .arena-name { position:absolute; left:0; right:0; z-index:2; text-align:center; bottom:calc(var(--panel-h, 260px) + 22px); pointer-events:none; }
   .arena-name > * { pointer-events:auto; }
   .arena-name .cap { display:inline-block; background:rgba(18,12,8,.72); border:2px solid var(--gold); border-radius:16px; padding:6px 22px 10px; }
@@ -60,7 +56,7 @@
     .nav { top:30%; width:44px; height:44px; font-size:24px; }
     .modes .ic { font-size:26px; } .modes b { font-size:15px; } .modes span span { display:none; }
     .names { grid-template-columns:1fr; gap:4px; } .names .vs { display:none; }
-    .menu-top { padding:62px 12px 0; } #music { padding:8px 12px; min-height:40px; font-size:14px; }
+    #music { padding:8px 12px; min-height:40px; font-size:14px; }
   }
 
   /* board */
@@ -124,7 +120,6 @@
 
 <section id="setup" aria-label="Main menu">
   <div class="slides" id="arenas" tabindex="0" aria-label="Battle arenas. Scroll or use the arrows to choose."></div>
-  <div class="menu-top"><h1 class="wordmark">SPUDTASTICS</h1><p>Starter Battle</p></div>
   <button class="nav prev" id="prev" aria-label="Previous arena">‹</button>
   <button class="nav next" id="next" aria-label="Next arena">›</button>
   <div class="arena-name"><div class="cap"><small id="arena-count"></small><strong id="arena-title" aria-live="polite"></strong>
