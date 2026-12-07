@@ -7,6 +7,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createGate } from './auth.ts';
 import { attachGameServer } from './game-server.ts';
+import { attachSpudServer } from './spud-server.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const TYPES: Record<string, string> = {
@@ -62,8 +63,9 @@ const server = createServer(async (req, res) => {
 });
 
 attachGameServer(server, { authorize: (req) => gate.allowed(req) });
+attachSpudServer(server, { authorize: (req) => gate.allowed(req) });
 server.on('upgrade', (req, socket) => {
-  if (!req.url?.startsWith('/ws')) socket.destroy(); // only the game socket is served here
+  if (!req.url?.startsWith('/ws')) socket.destroy(); // only the game sockets (/ws, /ws/spudtastics) are served here
 });
 
 const port = Number(process.env.PORT ?? 8787);

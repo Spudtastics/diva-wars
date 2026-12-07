@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPUDTASTICS — Starter Battle</title>
+<title>SPUDTASTICS — Trading Card Game</title>
 <style>
   :root { --gold:#C4A054; --brown:#70543B; --shadow:#30251E; --parch:#F3E8D3;
     --hp:#2f8a57; --pow:#c0652f; --def:#2a5d97; --mash:#d9482b; --defn:#3d73b8; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--shadow);
-    background:#1c1611 center/cover fixed no-repeat; min-height:100vh; }
+    background:#1c1611 center/contain fixed no-repeat; min-height:100vh; }
   body::before { content:""; position:fixed; inset:0; background:rgba(20,14,10,.35); z-index:-1; }
   button { font:inherit; font-weight:700; border:0; border-radius:12px; padding:12px 18px; cursor:pointer;
     background:var(--gold); color:var(--shadow); min-height:48px; }
@@ -20,25 +20,41 @@
   .wordmark { font-weight:900; letter-spacing:.06em; color:var(--gold); text-shadow:2px 2px 0 var(--shadow), -1px -1px 0 var(--shadow); }
   .panel { background:var(--parch); border:4px solid var(--shadow); border-radius:18px; padding:20px; }
 
-  /* main menu: full-screen arena slides you scroll through, launch panel on top */
-  #setup { position:relative; height:100vh; height:100svh; overflow:hidden; background:#120c08; color:var(--parch); }
+  /* home menu */
+  .screen { min-height:100vh; min-height:100svh; background:linear-gradient(#120c08 0%, #30251E 35%, #30251E 100%); color:var(--parch); padding:24px 16px 32px; }
+  .home h1 { margin:40px 0 0; text-align:center; font-size:clamp(36px, 9vw, 64px); font-weight:900; letter-spacing:.04em; color:#f0cf7a; text-shadow:0 3px 0 #000; }
+  .home .sub { text-align:center; font-weight:800; font-size:clamp(16px, 4vw, 24px); letter-spacing:.06em; margin:6px 0 22px; }
+  .menu { display:grid; gap:14px; max-width:620px; margin:0 auto; }
+  .menu button { display:flex; align-items:center; gap:16px; text-align:left; color:#fff; border:3px solid var(--gold); border-radius:18px; padding:14px 18px; min-height:84px; }
+  .menu .ic { font-size:32px; width:40px; text-align:center; }
+  .menu b { display:block; font-size:clamp(20px, 5.5vw, 30px); font-weight:900; letter-spacing:.02em; }
+  .menu small { font-size:15px; font-weight:500; }
+  .menu .chev { margin-left:auto; font-size:30px; opacity:.85; }
+  .back { position:absolute; top:12px; left:12px; z-index:5; padding:8px 14px; min-height:40px; }
+  .collection h2 { text-align:center; margin:40px 0 16px; color:#f0cf7a; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; max-width:1100px; margin:0 auto; }
+  .grid img { width:100%; display:block; border-radius:10px; }
+
+  /* battle setup: full-screen arena slides you scroll through, launch panel on top */
+  #setup { height:100vh; height:100svh; overflow:hidden; background:#120c08; color:var(--parch);
+    display:flex; flex-direction:column; gap:10px; padding:10px; }
+  .stage { position:relative; flex:1; min-height:0; }
   .slides { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
   .slides::-webkit-scrollbar { display:none; }
-  .slide { flex:0 0 100%; height:100%; scroll-snap-align:center; background:#000 center/cover no-repeat; position:relative; }
-  .slide::after { content:""; position:absolute; inset:0;
-    background:linear-gradient(to bottom, rgba(18,12,8,.75) 0%, rgba(18,12,8,0) 28%, rgba(18,12,8,0) 45%, rgba(18,12,8,.9) 100%); }
-  .arena-name { position:absolute; left:0; right:0; z-index:2; text-align:center; bottom:calc(var(--panel-h, 260px) + 26px); pointer-events:none; }
+  .slide { flex:0 0 100%; height:100%; scroll-snap-align:center; background:center/contain no-repeat; }
+  .arena-name { position:absolute; left:0; right:0; z-index:2; text-align:center; bottom:6px; pointer-events:none; }
   .arena-name > * { pointer-events:auto; }
   .dots { display:inline-flex; gap:8px; justify-content:center; pointer-events:auto; background:rgba(18,12,8,.65); padding:8px 12px; border-radius:20px; }
   .dots button { width:14px; height:14px; min-height:0; padding:0; border-radius:50%; background:#fff6; border:2px solid #fff; }
   .dots button[aria-current=true] { background:var(--gold); transform:scale(1.25); }
-  .nav { position:absolute; top:42%; z-index:3; width:56px; height:56px; border-radius:50%; font-size:30px; line-height:1; padding:0;
+  .nav { position:absolute; top:calc(50% - 28px); z-index:3; width:56px; height:56px; border-radius:50%; font-size:30px; line-height:1; padding:0;
     background:rgba(18,12,8,.6); color:var(--parch); border:2px solid var(--gold); }
   .nav.prev { left:14px; } .nav.next { right:14px; }
-  .launch { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); width:min(820px, calc(100% - 24px)); z-index:3;
+  .launch { flex:none; align-self:center; width:min(820px, 100%); max-height:100%; overflow:auto;
     background:rgba(243,232,211,.95); color:var(--shadow); border:4px solid var(--shadow); border-radius:22px; padding:14px;
     box-shadow:0 10px 40px rgba(0,0,0,.6); }
-  .modes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  [hidden] { display:none !important; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .modes button { display:flex; align-items:center; gap:12px; text-align:left; background:#fff; border:3px solid var(--brown); padding:12px 14px; }
   .modes button[aria-pressed=true] { background:var(--gold); border-color:var(--shadow); box-shadow:inset 0 0 0 2px #fff8; }
   .modes .ic { font-size:34px; }
@@ -53,11 +69,29 @@
   .teampick button[aria-pressed=true] { background:var(--gold); border-color:var(--shadow); }
   .cpu-name { padding:11px 10px; border:2px dashed var(--brown); border-radius:10px; margin-top:3px; font-weight:700; }
   #start { width:100%; font-size:20px; min-height:56px; }
+  .online { margin-top:10px; }
+  .online .row2 { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:end; margin-top:8px; }
+  .online label { font-weight:800; font-size:13px; display:block; }
+  .online input { font:inherit; width:100%; padding:10px; border:2px solid var(--brown); border-radius:10px; margin-top:3px; }
+  #ocode { text-transform:uppercase; letter-spacing:.2em; font-weight:800; }
+  #ostatus { min-height:1.3em; margin-top:6px; font-weight:700; color:var(--mash); }
+  .waiting { text-align:center; }
+  #wcode { font-size:44px; font-weight:900; letter-spacing:.25em; margin:4px 0; }
+  .flip #side0 { order:1; } .flip #middle { order:2; } .flip #side1 { order:3; }
   @media (max-width:640px) {
-    .nav { top:30%; width:44px; height:44px; font-size:24px; }
-    .modes .ic { font-size:26px; } .modes b { font-size:15px; } .modes span span { display:none; }
+    .nav { top:calc(50% - 22px); width:44px; height:44px; font-size:24px; }
+    .modes .ic { font-size:26px; } .modes b { font-size:14px; } .modes button { flex-direction:column; text-align:center; gap:2px; padding:8px 6px; } .modes span span { display:none; }
     .names { grid-template-columns:1fr; gap:4px; } .names .vs { display:none; }
     #music { padding:8px 12px; min-height:40px; font-size:14px; }
+  }
+
+  @media (orientation:landscape) and (max-height:560px) { /* phone held sideways: mat on the left, menu on the right */
+    #setup { flex-direction:row; }
+    .launch { width:min(380px, 46%); align-self:stretch; padding:10px; }
+    .modes { grid-template-columns:1fr; gap:6px; }
+    .modes button { flex-direction:row; text-align:left; padding:6px 10px; min-height:40px; }
+    .modes .ic { font-size:22px; } .modes span span { display:none; }
+    .names { grid-template-columns:1fr; gap:4px; margin:8px 0; } .names .vs { display:none; }
   }
 
   /* board */
@@ -89,6 +123,9 @@
   .card.face img.full { aspect-ratio:1064/1478; background:none; border-radius:8px; }
   .card.face .status { background:var(--parch); border-radius:6px; margin-top:4px; padding:3px; font-weight:800; }
   #music { position:fixed; top:12px; right:12px; z-index:5; }
+  @media (orientation:landscape) and (max-height:560px) {
+    #music { top:auto; bottom:12px; left:12px; right:auto; padding:6px 10px; min-height:36px; font-size:13px; }
+  }
   .ko { position:absolute; inset:35% 6px auto; background:var(--shadow); color:var(--parch); font-weight:900; font-size:16px; border-radius:8px; padding:6px; }
   .active-card { font-size:13px; }
   .active-card .nm { font-size:18px; }
@@ -119,22 +156,60 @@
 <audio id="theme" src="../audio/theme.mp3" loop preload="auto"></audio>
 <button id="music" class="alt" aria-pressed="true">🔊 Music on</button>
 
-<section id="setup" aria-label="Main menu">
+<section id="home" class="screen home" aria-label="Main menu">
+  <h1>SPUDTASTICS</h1>
+  <div class="sub">TRADING CARD GAME</div>
+  <nav class="menu">
+    <button type="button" data-open="setup" style="background:#a8433a"><span class="ic">⚔️</span><span><b>SPUD SHOWDOWN</b><small>Battle other players or the computer</small></span><span class="chev">›</span></button>
+    <button type="button" data-soon="Spud Adventure" style="background:#3a8a5a"><span class="ic">🗺️</span><span><b>SPUD ADVENTURE</b><small>Explore the world of Spudtastics</small></span><span class="chev">›</span></button>
+    <button type="button" data-open="collection" style="background:#2a5d97"><span class="ic">📚</span><span><b>MY COLLECTION</b><small>Discover your collectible Spuds</small></span><span class="chev">›</span></button>
+    <button type="button" data-soon="Deck Builder" style="background:#8150a3"><span class="ic">🃏</span><span><b>DECK BUILDER</b><small>Build your four-Spud battle team</small></span><span class="chev">›</span></button>
+    <button type="button" data-soon="Learn to Play" style="background:#70543B"><span class="ic">🎓</span><span><b>LEARN TO PLAY</b><small>Training and tutorials</small></span><span class="chev">›</span></button>
+    <button type="button" data-soon="Settings" style="background:#4a3f38"><span class="ic">⚙️</span><span><b>SETTINGS</b><small>Game preferences</small></span><span class="chev">›</span></button>
+  </nav>
+</section>
+
+<section id="collection" class="screen collection" aria-label="My collection" style="display:none">
+  <button class="alt back" data-open="home">‹ Menu</button>
+  <h2>My Collection</h2>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="setup" aria-label="Spud Showdown" style="display:none">
+  <button class="alt back" data-open="home">‹ Menu</button>
+  <div class="stage">
   <div class="slides" id="arenas" tabindex="0" aria-label="Battle arenas. Scroll or use the arrows to choose."></div>
   <button class="nav prev" id="prev" aria-label="Previous arena">‹</button>
   <button class="nav next" id="next" aria-label="Next arena">›</button>
   <div class="arena-name"><div class="dots" id="dots"></div></div>
+  </div>
   <div class="launch" id="launch">
     <div class="modes" role="group" aria-label="Game mode">
       <button type="button" data-mode="pvp" aria-pressed="true"><span class="ic">🧑‍🤝‍🧑</span><span><b>Player vs Player</b><span>Two players, one screen</span></span></button>
       <button type="button" data-mode="cpu" aria-pressed="false"><span class="ic">🤖</span><span><b>Player vs Computer</b><span>Battle the computer</span></span></button>
+      <button type="button" data-mode="online" aria-pressed="false"><span class="ic">🌐</span><span><b>Online</b><span>Play a friend with a room code</span></span></button>
     </div>
     <div class="teampick" id="teampick" role="group" aria-label="Your team" hidden>
       <span>You play:</span>
       <button type="button" data-side="1" aria-pressed="true">🔥 Mash Attack</button>
       <button type="button" data-side="0" aria-pressed="false">🛡 Spud Defenders</button>
     </div>
-    <div class="names">
+    <div class="online" id="online" hidden>
+      <div id="ojoin">
+        <div class="row2"><div><label for="oname">Your name</label><input id="oname" value="Player" maxlength="20" autocomplete="off"></div>
+          <button class="go" id="create" type="button">Create a room</button></div>
+        <div class="row2"><div><label for="ocode">Or join with a code</label><input id="ocode" maxlength="6" autocomplete="off" placeholder="ABC123"></div>
+          <button id="join" type="button">Join</button></div>
+      </div>
+      <div class="waiting" id="waiting" hidden>
+        <div>Room code — send it to your friend:</div>
+        <div id="wcode"></div>
+        <div class="row" style="justify-content:center"><button id="copy" type="button">📋 Copy invite link</button><button class="alt" id="cancel" type="button">Cancel</button></div>
+        <div style="margin-top:8px">Waiting for your friend to join…</div>
+      </div>
+      <div id="ostatus" role="status" aria-live="polite"></div>
+    </div>
+    <div class="names" id="names">
       <div><label for="n0">🔥 Mash Attack</label><input id="n0" value="Player 1" maxlength="20" autocomplete="off">
         <div class="cpu-name" id="cpu-name0" hidden>🤖 Computer</div></div>
       <div class="vs">VS</div>
@@ -163,6 +238,19 @@
 <script src="engine.js"></script>
 <script>
 const ARENA_DIR = '../arenas/';
+const SCREENS = { home: '', collection: '', setup: '', board: 'grid' };
+function showScreen(name) {
+  for (const k in SCREENS) document.getElementById(k).style.display = k === name ? SCREENS[k] : 'none';
+  if (name === 'setup') { slides.scrollTo({ left: arena * slides.clientWidth, behavior: 'instant' }); showArena(); }
+  if (name === 'collection' && DATA) $('cards').innerHTML = DATA.characters.filter(c => c.cardImage)
+    .map(c => `<img src="../${c.cardImage}" alt="${esc(c.name)}" loading="lazy">`).join('');
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'), soon = e.target.closest('[data-soon]');
+  if (o) showScreen(o.dataset.open);
+  if (soon) alert(`${soon.dataset.soon} is coming soon!`);
+});
 const ARENAS = ['SP-MAT-001_Inferno_Arena','SP-MAT-002_Enchanted_Forest','SP-MAT-003_Galactic_Showdown',
   'SP-MAT-004_Temple_of_the_Mash','SP-MAT-005_The_Great_Potato_Field'];
 const RARITY = { Common:['#888',1], Uncommon:['#3a9a4a',2], Rare:['#2a6fc2',3], Epic:['#8a3fbf',4], Legendary:['#c99a1a',5] };
@@ -170,7 +258,8 @@ const TEAM_COLOR = ['var(--mash)', 'var(--defn)'];
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 
-let DATA, S, mode = null, arena = 0, vsCPU = false, cpuSide = 1, cpuTimer = null;
+let DATA, S, mode = null, arena = 0, vsCPU = false, online = false, cpuSide = 1, cpuTimer = null;
+let net = null; // online match: { ws, seat, code, token, rev, room, left }
 const char = id => DATA.characters.find(c => c.id === id);
 
 // ---- setup ----
@@ -181,24 +270,24 @@ slides.innerHTML = ARENAS.map((a, i) => `<div class="slide" role="img" aria-labe
 $('dots').innerHTML = ARENAS.map((_, i) => `<button type="button" data-go="${i}" aria-label="${esc(arenaName(i))}"></button>`).join('');
 const goTo = i => slides.scrollTo({ left: ((i + ARENAS.length) % ARENAS.length) * slides.clientWidth });
 function showArena() {
+  if (!slides.clientWidth) return; // hidden
   arena = Math.round(slides.scrollLeft / slides.clientWidth);
   document.querySelectorAll('[data-go]').forEach((d, i) => d.setAttribute('aria-current', i === arena));
   if (DATA) $('start').textContent = `⚔ Battle in ${arenaName(arena)}`;
 }
 slides.onscroll = showArena;
+addEventListener('resize', () => goTo(arena)); // stay on the same mat when the phone turns
 $('prev').onclick = () => goTo(arena - 1);
 $('next').onclick = () => goTo(arena + 1);
 $('dots').onclick = e => { const d = e.target.closest('[data-go]'); if (d) goTo(+d.dataset.go); };
 slides.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); goTo(arena + (e.key === 'ArrowRight' ? 1 : -1)); } };
-// Keep the arena title clear of the launch panel, whatever its height.
-new ResizeObserver(() => $('setup').style.setProperty('--panel-h', $('launch').offsetHeight + 'px')).observe($('launch'));
 document.querySelector('.modes').onclick = e => {
   const b = e.target.closest('[data-mode]'); if (!b) return;
-  vsCPU = b.dataset.mode === 'cpu';
+  vsCPU = b.dataset.mode === 'cpu'; online = b.dataset.mode === 'online';
   document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
   showSides();
 };
-// In vs Computer, data-side is the side the computer takes (the team you did not pick).
+// data-side is the side the opponent takes (the team you did not pick), in vs Computer and Online.
 $('teampick').onclick = e => {
   const b = e.target.closest('[data-side]'); if (!b) return;
   cpuSide = +b.dataset.side;
@@ -206,18 +295,21 @@ $('teampick').onclick = e => {
   showSides();
 };
 function showSides() {
-  $('teampick').hidden = !vsCPU;
+  $('teampick').hidden = !(vsCPU || online);
+  $('online').hidden = !online; $('names').hidden = online; $('start').hidden = online;
   [0, 1].forEach(i => { const cpu = vsCPU && cpuSide === i; $('n' + i).hidden = cpu; $('cpu-name' + i).hidden = !cpu; });
 }
 showArena();
 fetch('../data/characters.json').then(r => r.json()).then(d => {
   DATA = d; $('start').disabled = false; showArena();
+  const saved = JSON.parse(sessionStorage.getItem('spudRoom') || 'null'); // back into a match after a page reload
+  if (saved) startOnline(() => ({ t: 'resume', code: saved.code, token: saved.token }));
 }).catch(() => { $('start').textContent = 'Could not load character data — open via a local web server'; });
 $('start').onclick = () => newMatch();
 
 // Theme song on the main menu. Browsers block sound until the first click, so retry then.
 const theme = $('theme'); let musicOn = true;
-const menuMusic = () => { if (musicOn && $('setup').style.display !== 'none') theme.play().catch(() => {}); };
+const menuMusic = () => { if (musicOn && $('board').style.display !== 'grid') theme.play().catch(() => {}); };
 $('music').onclick = e => {
   e.stopPropagation(); musicOn = !musicOn;
   $('music').textContent = musicOn ? '🔊 Music on' : '🔇 Music off'; $('music').setAttribute('aria-pressed', musicOn);
@@ -225,21 +317,94 @@ $('music').onclick = e => {
 };
 menuMusic(); document.addEventListener('pointerdown', menuMusic, { once: true });
 
+const onBoard = () => $('board').style.display === 'grid';
+function showBoard(a) {
+  theme.pause(); clearTimeout(cpuTimer); mode = null;
+  document.body.style.backgroundImage = `url('${ARENA_DIR}${ARENAS[a]}.png')`;
+  $('board').classList.toggle('flip', !!net && net.seat === 1); // your own side at the bottom
+  showScreen('board');
+}
+function backToMenu() {
+  closePrompt(); showScreen('home');
+  document.body.style.backgroundImage = ''; theme.currentTime = 0; menuMusic();
+  $('ojoin').hidden = false; $('waiting').hidden = true;
+}
+
 function newMatch() {
-  theme.pause(); clearTimeout(cpuTimer);
   const names = [0, 1].map(i => $('n' + i).value.trim() || `Player ${i + 1}`);
   if (vsCPU) names[cpuSide] = 'Computer';
   const teams = ['Mash Attack', 'Spud Defenders'].map(name => ({ name, ids: DATA.starterTeams[name] }));
   const first = Math.random() < 0.5 ? 0 : 1; // shortcut: local coin flip; a server must own randomness once networked
   S = Spud.newGame(DATA, teams, names, first);
-  mode = null;
-  document.body.style.backgroundImage = `url('${ARENA_DIR}${ARENAS[arena]}.png')`;
-  $('setup').style.display = 'none'; $('board').style.display = 'grid';
+  showBoard(arena);
   render();
 }
 
+// ---- online rooms (served by the Diva Wars server; the server holds the match and checks every move) ----
+const netSend = m => net && net.ws.readyState === 1 && net.ws.send(JSON.stringify(m));
+const netStatus = t => { $(onBoard() ? 'hint' : 'ostatus').textContent = t; };
+function startOnline(first) {
+  if (net) leaveOnline();
+  net = { ws: null, seat: null, code: null, token: null, rev: 0, room: null, left: false };
+  $('ostatus').textContent = 'Connecting…';
+  openSocket(first);
+}
+function openSocket(first) {
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/spudtastics`);
+  net.ws = ws;
+  ws.onopen = () => { if (!onBoard()) $('ostatus').textContent = ''; ws.send(JSON.stringify(first())); };
+  ws.onmessage = e => onNet(JSON.parse(e.data));
+  ws.onclose = ev => {
+    if (!net || net.ws !== ws || net.left) return;
+    if (ev.code === 4000) { net.left = true; return netStatus('This match was opened in another tab.'); }
+    if (!net.token) { net = null; return netStatus('Could not reach the game server. Online play works on the hosted site.'); }
+    netStatus('Connection lost — reconnecting…');
+    setTimeout(() => { if (net && net.ws === ws) openSocket(() => ({ t: 'resume', code: net.code, token: net.token })); }, 1500);
+  };
+}
+function leaveOnline() {
+  if (!net) return;
+  net.left = true; netSend({ t: 'leave' }); net.ws.close(); net = null;
+  sessionStorage.removeItem('spudRoom');
+}
+function onNet(m) {
+  if (!net) return;
+  if (m.t === 'joined') {
+    Object.assign(net, { seat: m.seat, code: m.code, token: m.token });
+    sessionStorage.setItem('spudRoom', JSON.stringify({ code: m.code, token: m.token }));
+  } else if (m.t === 'room') {
+    net.room = m.room;
+    if (!m.room.started) { $('ojoin').hidden = true; $('waiting').hidden = false; $('wcode').textContent = m.room.code; }
+    else if (onBoard() && S) render();
+  } else if (m.t === 'state') {
+    S = m.state; net.rev = m.rev; mode = null;
+    if (!onBoard()) showBoard(net.room ? net.room.arena : arena);
+    render();
+  } else if (m.t === 'error') {
+    if (!m.fatal) return netStatus(m.message);
+    net.left = true; net.ws.close(); net = null; sessionStorage.removeItem('spudRoom');
+    backToMenu(); $('ostatus').textContent = m.message;
+  }
+}
+const oname = () => $('oname').value.trim() || 'Player';
+$('create').onclick = () => startOnline(() => ({ t: 'create', name: oname(), team: 1 - cpuSide, arena }));
+$('join').onclick = () => {
+  const code = $('ocode').value.trim().toUpperCase();
+  if (!code) return ($('ostatus').textContent = 'Type the room code first.');
+  startOnline(() => ({ t: 'join', code, name: oname() }));
+};
+$('ocode').onkeydown = e => { if (e.key === 'Enter') $('join').click(); };
+$('cancel').onclick = () => { leaveOnline(); $('ojoin').hidden = false; $('waiting').hidden = true; $('ostatus').textContent = ''; };
+$('copy').onclick = () => {
+  const link = `${location.origin}${location.pathname}?room=${net.code}`;
+  navigator.clipboard.writeText(link).then(() => { $('copy').textContent = '✓ Link copied'; }, () => prompt('Copy this link:', link));
+};
+const roomParam = new URLSearchParams(location.search).get('room');
+if (roomParam) { showScreen('setup'); document.querySelector('[data-mode="online"]').click(); $('ocode').value = roomParam.toUpperCase().slice(0, 6); }
+
 // ---- actions ----
 function send(p, intent) {
+  if (net) { netSend({ t: 'act', intent, rev: net.rev }); mode = null; return; } // the server answers with the new state
   const r = Spud.act(S, p, intent);
   if (!r.ok) { $('hint').textContent = r.error; return; }
   mode = null; render();
@@ -291,7 +456,7 @@ function cardHTML(p, i, big) {
 
 function isPickable(p, i) {
   if (S.phase === 'over') return false;
-  const me = controller(); if (p !== me || (vsCPU && me === cpuSide)) return false;
+  const me = controller(); if (p !== me || (vsCPU && me === cpuSide) || (net && me !== net.seat)) return false;
   if (S.phase === 'setup') return legal(p, { type: 'SELECT_ACTIVE', slot: i });
   if (S.pending || S.drawOffer !== null) return false;
   if (mode) return legal(p, { type: 'ABILITY', target: i });
@@ -329,9 +494,19 @@ function render() {
     const r = S.result;
     $('banner').textContent = r.winner === null ? `🤝 Draw — ${r.reason}` : `🏆 ${S.players[r.winner].name} wins!`;
     $('hint').textContent = r.winner === null ? '' : `Reason: ${r.reason}.`;
-    btn('Rematch', 'go', newMatch);
-    btn('Main menu', 'alt', () => { $('board').style.display = 'none'; $('setup').style.display = 'block'; document.body.style.backgroundImage = ''; theme.currentTime = 0; menuMusic(); });
+    if (net) {
+      const asked = (net.room && net.room.rematch) || [], foe = S.players[1 - net.seat].name;
+      if (asked.includes(1 - net.seat)) $('hint').textContent += ` ${foe} wants a rematch!`;
+      if (asked.includes(net.seat)) btn(`Waiting for ${foe}…`, 'go', null, false);
+      else btn('Rematch', 'go', () => netSend({ t: 'rematch' }));
+    } else btn('Rematch', 'go', newMatch);
+    btn('Main menu', 'alt', () => { leaveOnline(); backToMenu(); });
     closePrompt(); return;
+  }
+  if (net) {
+    const foe = net.room && net.room.players[1 - net.seat];
+    if (foe && !foe.connected) $('hint').textContent = `${foe.name} lost connection — they have 60 seconds to come back.`;
+    if (me !== net.seat) { $('banner').textContent = `⏳ Waiting for ${pl.name}…`; closePrompt(); return; }
   }
   if (vsCPU && me === cpuSide) {
     $('banner').textContent = `🤖 ${pl.name} is thinking…`;
@@ -342,7 +517,7 @@ function render() {
   }
   if (S.phase === 'setup') {
     $('banner').textContent = `${pl.name}: choose your starting Active Spud`;
-    $('hint').textContent = `${S.players[S.first].name} won the coin flip and will go first. Click a glowing card.`;
+    if (!$('hint').textContent) $('hint').textContent = `${S.players[S.first].name} won the coin flip and will go first. Click a glowing card.`;
     closePrompt(); return;
   }
   if (S.pending || S.drawOffer !== null) { $('banner').textContent = `${pl.name}: decide`; return openPrompt(); }
@@ -359,7 +534,7 @@ function render() {
   const hints = [];
   if (legal(me, { type: 'SWITCH', slot: pl.spuds.findIndex((s, i) => i !== pl.active && !s.mashed) })) hints.push('click a glowing Backup to switch');
   if (act.stunTurn !== null) hints.push(`${act.name} is Stunned — switch to attack with another Spud`);
-  $('hint').textContent = hints.length ? `Tip: ${hints.join('; ')}.` : '';
+  if (!$('hint').textContent) $('hint').textContent = hints.length ? `Tip: ${hints.join('; ')}.` : '';
 
   btn(`⚔ Attack with ${act.name}`, 'go', () => send(me, { type: 'ATTACK' }), legal(me, { type: 'ATTACK' }));
   if (id === AB.MEGA || id === AB.STOMP)

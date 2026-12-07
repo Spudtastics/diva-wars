@@ -9,6 +9,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - Spudtastics: optional computer opponent for Player 2 (choose it on the menu).
 - Spudtastics: new main menu with full-screen arena slides and Player vs Player / Player vs Computer choice.
 - Spudtastics: against the computer you can play either team (Mash Attack or Spud Defenders).
+- Spudtastics: **online play with room codes**. One player creates a room and shares the 6-letter code or invite link; the other joins. The server (`server/spud-server.ts`, WebSocket `/ws/spudtastics`) runs the same rules file, flips the coin and checks every move. Reconnecting within 60 seconds resumes the match; staying away concedes. Rematches need both players.
+- Spudtastics: home menu (Spud Showdown, My Collection with all 22 cards; Adventure, Deck Builder, Learn to Play and Settings marked coming soon).
+- Spudtastics: the whole arena mat now fits on screen, including a side-by-side layout for phones held sideways.
 
 ## [0.3.0] — 2026-12-05
 
