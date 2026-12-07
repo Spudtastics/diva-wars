@@ -1,0 +1,805 @@
+{
+  "game": "SPUDTASTICS",
+  "collection": "SP01",
+  "balanceVersion": "1.0",
+  "productionApproved": false,
+  "characters": [
+    {
+      "id": "SP01-001",
+      "name": "Spudzilla",
+      "rarity": "Legendary",
+      "type": "Fire",
+      "stats": {
+        "health": 9,
+        "power": 9,
+        "defense": 3
+      },
+      "ability": {
+        "name": "Mega Mash",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "Active; immediately before ordinary attack; bonus applies only to that attack.",
+        "timing": "before_attack",
+        "displayText": "Before attacking, gain +3 Power for that attack.",
+        "implementationStatus": "starter_specified"
+      },
+      "affiliation": "Monster Mash",
+      "role": "Heavy Attacker",
+      "characterClass": "Monster",
+      "artwork": {
+        "candidate": "1000001334.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "09e49022ee84e882d893b83d0af14c78c3f94ee10c67433e93fea4fb185c7954",
+        "verified": false,
+        "selectionApproved": true,
+        "path": "artwork/1000001334.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-001.png"
+    },
+    {
+      "id": "SP01-002",
+      "name": "Tater Swift",
+      "rarity": "Epic",
+      "type": "Classic",
+      "stats": {
+        "health": 8,
+        "power": 5,
+        "defense": 5
+      },
+      "ability": {
+        "name": "Shake It Spud",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Sweet Potatoes",
+      "role": "Supporter",
+      "characterClass": "Performer",
+      "artwork": {
+        "candidate": "1000001344.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "9bed1630c7f952f49e826e8fe43c884fd88ffeedff28f36d5aa4e7120c1a4761",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001344.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-002.png"
+    },
+    {
+      "id": "SP01-003",
+      "name": "Super Mashio",
+      "rarity": "Rare",
+      "type": "Fire",
+      "stats": {
+        "health": 7,
+        "power": 6,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Super Stomp",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "Active; immediately before ordinary attack; use current Power; prevention still applies.",
+        "timing": "before_attack",
+        "displayText": "Before attacking, make your next attack ignore the opposing Spud’s Defense.",
+        "implementationStatus": "starter_specified"
+      },
+      "affiliation": "The Speedy Spuds",
+      "role": "All-Rounder",
+      "characterClass": "Adventurer",
+      "artwork": {
+        "candidate": "1000001345.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "b179fb68947e2ff368d6aba5bcaa9616164160242ee007a87534f38d416c602e",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001345.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-003.png"
+    },
+    {
+      "id": "SP01-004",
+      "name": "Spuder-Man",
+      "rarity": "Rare",
+      "type": "Classic",
+      "stats": {
+        "health": 6,
+        "power": 7,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Web Spud Sling",
+        "usesPerGame": 1,
+        "timing": "own_turn",
+        "displayText": "Once per game, you may switch positions with another one of your Spuds.",
+        "implementationStatus": "card_text"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Trickster",
+      "characterClass": "Superhero",
+      "artwork": {
+        "candidate": "1000001346.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "0e65d8848b32570429e64ebc91ab3e0acac9dc5888f32f345e6fc8c97293a4c3",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001346.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-004.png"
+    },
+    {
+      "id": "SP01-005",
+      "name": "Harry Totter",
+      "rarity": "Epic",
+      "type": "Magic",
+      "stats": {
+        "health": 7,
+        "power": 7,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Expecto Potato",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Enchanted Harvest",
+      "role": "Trickster",
+      "characterClass": "Wizard",
+      "artwork": {
+        "candidate": "1000001347.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "53ebc0a1405899837804f1b6806a0fec323ef14ba40bffc5b578291d06ef7cba",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001347.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-005.png"
+    },
+    {
+      "id": "SP01-006",
+      "name": "Optimus the Mashformer",
+      "rarity": "Epic",
+      "type": "Tech",
+      "stats": {
+        "health": 10,
+        "power": 4,
+        "defense": 6
+      },
+      "ability": {
+        "name": "Mash and Roll Out",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Mash Machines",
+      "role": "Defender",
+      "characterClass": "Robot",
+      "artwork": {
+        "candidate": "1000001348.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "9f3cdd36266039c3cc8ab3b8306e4a576b4b0254c033859628cf5763c0ebb8bb",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001348.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-006.png"
+    },
+    {
+      "id": "SP01-007",
+      "name": "Mashed Knight",
+      "rarity": "Rare",
+      "type": "Classic",
+      "stats": {
+        "health": 7,
+        "power": 6,
+        "defense": 5
+      },
+      "ability": {
+        "name": "Mashed Armour",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Trickster",
+      "characterClass": "Knight",
+      "artwork": {
+        "candidate": "1000001349.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "ffae2d5ac83c5e7414e3cdc616543a41b397b27b57a4460f9a2283bdc99ee43d",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001349.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false
+    },
+    {
+      "id": "SP01-008",
+      "name": "Sonic the Wedgehog",
+      "rarity": "Rare",
+      "type": "Classic",
+      "stats": {
+        "health": 6,
+        "power": 7,
+        "defense": 3
+      },
+      "ability": {
+        "name": "Supersonic Sprint",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Speedy Spuds",
+      "role": "Speedster",
+      "characterClass": "Speedster",
+      "artwork": {
+        "candidate": "1000001351.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "a6f068af90a0e4b52cb02e048a98b769c9b155a3bbfa81ef70a999b5e8f38fea",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001351.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-008.png"
+    },
+    {
+      "id": "SP01-009",
+      "name": "Spud Lightyear",
+      "rarity": "Epic",
+      "type": "Cosmic",
+      "stats": {
+        "health": 8,
+        "power": 7,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Infinity Boost",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "Galactic Taters",
+      "role": "All-Rounder",
+      "characterClass": "Space Explorer",
+      "artwork": {
+        "candidate": "1000001352.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "eeaacf2a45b16d70f9b8e1d65464768e4e129ee426366a08bfe4a7978627f957",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001352.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-009.png"
+    },
+    {
+      "id": "SP01-010",
+      "name": "Super Yam",
+      "rarity": "Legendary",
+      "type": "Classic",
+      "stats": {
+        "health": 9,
+        "power": 8,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Yam Strength",
+        "usesPerTurn": 1,
+        "timing": "damage_prevention",
+        "displayText": "Once per turn, you may reduce damage from an attack by 2.",
+        "implementationStatus": "card_text"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Heavy Attacker",
+      "characterClass": "Superhero",
+      "artwork": {
+        "candidate": "1000001353.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "2697ae008327f73c5cafa7bcc29878e3015b879e7a978a9913910e77bd5d86bc",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001353.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-010.png"
+    },
+    {
+      "id": "SP01-011",
+      "name": "Darth Tater",
+      "rarity": "Legendary",
+      "type": "Cosmic",
+      "stats": {
+        "health": 8,
+        "power": 8,
+        "defense": 4
+      },
+      "ability": {
+        "name": "The Dark Mash",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "Galactic Taters",
+      "role": "Heavy Attacker",
+      "characterClass": "Warrior",
+      "artwork": {
+        "candidate": "1000001354.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "0b47af76bb5e5948a8f5eb7a84e63c3f84334e2fca5938238fd5b4dc314c8f31",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001354.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-011.png"
+    },
+    {
+      "id": "SP01-012",
+      "name": "Potato Jockie",
+      "rarity": "Uncommon",
+      "type": "Nature",
+      "stats": {
+        "health": 6,
+        "power": 6,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Chicken Dash",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "After all reactions, must survive and remain Active; swap with living Backup; no extra attack or normal switch consumption.",
+        "timing": "post_attack",
+        "displayText": "After attacking, switch with one of your Backup Spuds.",
+        "implementationStatus": "starter_specified"
+      },
+      "affiliation": "The Speedy Spuds",
+      "role": "Speedster",
+      "characterClass": "Rider",
+      "artwork": {
+        "candidate": "1000001355.jpg",
+        "width": 1227,
+        "height": 1536,
+        "sha256": "8a9beeea234a9322b2e5b816ffe54a535b959ac3d8d5115e22cfaf84243785f5",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000001355.jpg"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-012.png"
+    },
+    {
+      "id": "SP01-013",
+      "name": "SpudFu Panda",
+      "rarity": "Epic",
+      "type": "Classic",
+      "stats": {
+        "health": 8,
+        "power": 6,
+        "defense": 5
+      },
+      "ability": {
+        "name": "The Wuxi Potato Hold",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Counterattacker",
+      "characterClass": "Martial Artist",
+      "artwork": {
+        "candidate": "1000006164.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "905c493eac6ce11d44d6766e7c918930523dcc79e626a7a6619aa72d890b3e85",
+        "verified": false,
+        "selectionApproved": true,
+        "path": "artwork/1000006164.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-013.png"
+    },
+    {
+      "id": "SP01-014",
+      "name": "Iron Yam",
+      "rarity": "Epic",
+      "type": "Tech",
+      "stats": {
+        "health": 7,
+        "power": 8,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Arc Potato Blast",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Mash Machines",
+      "role": "Heavy Attacker",
+      "characterClass": "Superhero",
+      "artwork": {
+        "candidate": "1000006165.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "e1437362ff5ed6987f77693f0eaef3846bb80c37cc6958dfb228ef4ca90bb25b",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006165.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-014.png"
+    },
+    {
+      "id": "SP01-015",
+      "name": "He-Spud",
+      "rarity": "Legendary",
+      "type": "Magic",
+      "stats": {
+        "health": 8,
+        "power": 9,
+        "defense": 3
+      },
+      "ability": {
+        "name": "By the Power of Grayspud!",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Enchanted Harvest",
+      "role": "Heavy Attacker",
+      "characterClass": "Warrior",
+      "artwork": {
+        "candidate": "1000006166.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "43c1c7cb1fa424d8db0a337f64d90f170abe6b19b1d9a7d318dd16f11a522ad8",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006166.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-015.png"
+    },
+    {
+      "id": "SP01-016",
+      "name": "Spuddington",
+      "rarity": "Common",
+      "type": "Classic",
+      "stats": {
+        "health": 8,
+        "power": 4,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Marmalade Mash",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "Active on own turn; living self or Backup; cap at max Health; independent attack and switch.",
+        "timing": "before_attack",
+        "displayText": "Once per game, restore 2 Health to one friendly Spud in play (you may choose Spuddington).",
+        "implementationStatus": "card_text"
+      },
+      "affiliation": "The Sweet Potatoes",
+      "role": "Supporter",
+      "characterClass": "Adventurer",
+      "artwork": {
+        "candidate": "1000006178.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "5dcfdeef98ae0f7ac46d5228c0b4d4332ff5a781030ccf3b8b1a36995ee3a00f",
+        "verified": false,
+        "selectionApproved": true,
+        "path": "artwork/1000006178.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-016.png"
+    },
+    {
+      "id": "SP01-017",
+      "name": "Starch",
+      "rarity": "Uncommon",
+      "type": "Cosmic",
+      "stats": {
+        "health": 7,
+        "power": 5,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Aloha Spirit",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "Active before attack; choose living Backup; shield follows recipient even if source Mashed; consume at applicable prevention window even if complete prevention; not if canceled or redirected away.",
+        "timing": "before_attack",
+        "displayText": "Give one Backup Spud a shield that reduces its next incoming attack by 2 damage.",
+        "implementationStatus": "starter_specified"
+      },
+      "affiliation": "The Sweet Potatoes",
+      "role": "Supporter",
+      "characterClass": "Alien",
+      "artwork": {
+        "candidate": "1000006521.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "d4b5c7bd85649f5ef632a6ab670831e5b45e3637bea634486c3d626d316e595b",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006521.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true
+    },
+    {
+      "id": "SP01-018",
+      "name": "Spudder-Gwen",
+      "rarity": "Rare",
+      "type": "Classic",
+      "stats": {
+        "health": 6,
+        "power": 7,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Spud-Sense",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Speedster",
+      "characterClass": "Superhero",
+      "artwork": {
+        "candidate": "1000006196.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "60fadc772262e8cdd22d313ecc46cee40b8dacd61a629b6520183b5ced024809",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006196.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-018.png"
+    },
+    {
+      "id": "SP01-019",
+      "name": "Sheriff Spudy",
+      "rarity": "Uncommon",
+      "type": "Classic",
+      "stats": {
+        "health": 7,
+        "power": 6,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Quick Draw",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "Counterattacker",
+      "characterClass": "Sheriff",
+      "artwork": {
+        "candidate": "1000006197.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "eace874ecfd39ca396e014aabcde72d8d047194eda386487e5af975ee5d09e15",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006197.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-019.png"
+    },
+    {
+      "id": "SP01-020",
+      "name": "Pika-spud",
+      "rarity": "Rare",
+      "type": "Electric",
+      "stats": {
+        "health": 6,
+        "power": 7,
+        "defense": 3
+      },
+      "ability": {
+        "name": "Thunder Tater",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": "Requires actual Health loss and surviving eligible target; prevents that character attacking during its controller’s next turn; persists switching; expires end of that turn; no stacking or refreshing.",
+        "timing": "post_damage",
+        "displayText": "When your attack damages a surviving opponent, Stun it. It cannot attack on its next turn.",
+        "implementationStatus": "starter_specified"
+      },
+      "affiliation": "Monster Mash",
+      "role": "Trickster",
+      "characterClass": "Creature",
+      "artwork": {
+        "candidate": "1000006198.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "dad7856b7c3e69e0932a8998693f568740ba2ab24236894d3cd2de8d1634401b",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006198.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": true,
+      "cardImage": "artwork/cards/SP01-020.png"
+    },
+    {
+      "id": "SP01-021",
+      "name": "Mikey The Ninja Tater",
+      "rarity": "Uncommon",
+      "type": "Classic",
+      "stats": {
+        "health": 7,
+        "power": 6,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Cowabunga Crunch",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Spud Squad",
+      "role": "All-Rounder",
+      "characterClass": "Ninja",
+      "artwork": {
+        "candidate": "1000006199.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "6d674c9f50500a077dae7e1975fbde5e2e6d33185cec2b6398f759fa9697c5dc",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006199.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-021.png"
+    },
+    {
+      "id": "SP01-022",
+      "name": "Spud White",
+      "rarity": "Uncommon",
+      "type": "Nature",
+      "stats": {
+        "health": 7,
+        "power": 4,
+        "defense": 5
+      },
+      "ability": {
+        "name": "Seven Little Spuds",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Enchanted Harvest",
+      "role": "Supporter",
+      "characterClass": "Princess",
+      "artwork": {
+        "candidate": "1000006201.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "006faf8273fad2a26b823ebe35ce9748a59b9958117e7c3f76f10a02065cc555",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006201.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-022.png"
+    },
+    {
+      "id": "SP01-023",
+      "name": "Princess Peel",
+      "rarity": "Rare",
+      "type": "Magic",
+      "stats": {
+        "health": 8,
+        "power": 5,
+        "defense": 4
+      },
+      "ability": {
+        "name": "Royal Rescue",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "The Enchanted Harvest",
+      "role": "Supporter",
+      "characterClass": "Princess",
+      "artwork": {
+        "candidate": "1000006202.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "018196829880d25169943a37d20ce6bf54e4c6c340c899f0971830dd1b29b4c5",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006202.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-023.png"
+    },
+    {
+      "id": "SP01-024",
+      "name": "Luke Frywalker",
+      "rarity": "Legendary",
+      "type": "Cosmic",
+      "stats": {
+        "health": 8,
+        "power": 7,
+        "defense": 5
+      },
+      "ability": {
+        "name": "May the Fries Be With You!",
+        "usesPerGame": 1,
+        "verifiedFullRulesText": null,
+        "implementationStatus": "deferred_exact_codex_text_required"
+      },
+      "affiliation": "Galactic Taters",
+      "role": "All-Rounder",
+      "characterClass": "Warrior",
+      "artwork": {
+        "candidate": "1000006203.png",
+        "width": 1536,
+        "height": 1536,
+        "sha256": "403a5b81bc0eb5feb3ef7a3a111f727e88756b1358e956de3dbe59390a33109d",
+        "verified": false,
+        "selectionApproved": false,
+        "path": "artwork/1000006203.png"
+      },
+      "cardBackId": "SP-BACK-001",
+      "starterKit": false,
+      "cardImage": "artwork/cards/SP01-024.png"
+    }
+  ],
+  "dataVersion": "1.2-new-cards",
+  "rulesVersion": "Starter Revision 1.1",
+  "starterTeams": {
+    "Mash Attack": [
+      "SP01-001",
+      "SP01-003",
+      "SP01-012",
+      "SP01-016"
+    ],
+    "Spud Defenders": [
+      "SP01-010",
+      "SP01-004",
+      "SP01-017",
+      "SP01-020"
+    ]
+  },
+  "startingHearts": 10
+}

@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow the alpha milestones.
 
+## [Unreleased]
+
+### Added
+- **Spudtastics starter battle** as a separate static page at `/spudtastics/game/index.html` (files in `public/spudtastics/`). Two players on one screen; it does not use the Diva Wars engine or server.
+
 ## [0.3.0] — 2026-12-05
 
 ### Added
