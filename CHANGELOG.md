@@ -14,7 +14,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - Spudtastics: the whole arena mat now fits on screen, including a side-by-side layout for phones held sideways.
 - Spudtastics: all 24 Spuds now use the names, stats and abilities printed on the cards, and every ability works (Mashed Knight's card has no ability text yet).
 - Spudtastics: **Deck Builder**. Pick 4 different Spuds, save them on this device, and choose "My Deck" in Spud Showdown, including online rooms (the server checks the deck).
-- Spudtastics: **Learn to Play** with the rules, a practice button and every Spud's ability.
+- Spudtastics: **Learn to Play** with the rules, a practice button and every Spud's ability. Tap any card in the ability list to see it full-screen; tap again to put it back.
 - Spudtastics: **Settings** for menu music, volume and computer speed.
 - Spudtastics: **Spud Adventure**, a 5-chapter, 25-battle campaign against the computer (`public/spudtastics/data/adventure.json`, rules in `game/adventure.js`). Story, world map, 3 stars per battle, Spud Coins, Spud unlocks, Crown Fragments, achievements, My Team, victory and defeat screens, and Champion's Challenge after the final boss. Progress is saved on the device.
 - Spudtastics: computer skill levels Easy, Normal, Hard and Boss (Hard and Boss test each legal move a few turns ahead). They only make legal moves.

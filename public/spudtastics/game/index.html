@@ -102,6 +102,12 @@
   .abilities { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; max-width:1100px; margin:0 auto; }
   .abilities article { display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:start; padding:10px; font-size:14px; }
   .abilities img { width:72px; border-radius:6px; display:block; } .abilities .tile { padding:2px; font-size:0; }
+  .zoomable { padding:0; min-height:0; background:none; border:0; border-radius:6px; cursor:zoom-in; box-shadow:0 3px 8px #0005; transition:transform .15s; }
+  .zoomable:hover, .zoomable:focus-visible { transform:scale(1.08) rotate(-2deg); }
+  .zoomback { position:fixed; inset:0; z-index:50; background:#000b; cursor:zoom-out; }
+  .zoomed { position:fixed; margin:0; transform-origin:0 0; border-radius:18px; box-shadow:0 20px 60px #000c; object-fit:contain; }
+  .zoomed img { width:100% !important; }
+  .zoomed.tile { line-height:1.2; } .zoomed.tile img { height:calc(100% - 2.9em); aspect-ratio:auto; object-fit:cover; }
   .setlist { max-width:560px; margin:0 auto; display:grid; gap:4px; color:var(--shadow); }
   .setrow { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 4px; border-bottom:1px solid #0002; font-weight:800; }
   .setrow:last-child { border-bottom:0; }
@@ -282,7 +288,7 @@
   <button class="alt back" data-open="home">‹ Menu</button>
   <h2>Learn to Play</h2>
   <div class="lessons">
-    <article><h3>🎯 How to win</h3><p>Each player has <b>10 Spud Hearts</b> and a team of <b>4 Spuds</b>: one <b>Active</b> Spud that fights and three <b>Backups</b>. Every time one of your Spuds is Mashed you lose <b>2 Hearts</b>. You win when your opponent has <b>no Hearts</b> or <b>no Spuds</b> left, or concedes.</p></article>
+    <article><h3>🎯 How to win</h3><p>Each player has <b>10 Spud Hearts</b> and a team of <b>4 Spuds</b>: one <b>Active</b> Spud that fights and three <b>Backups</b>. Every time one of your Spuds is Mashed you lose <b>2 Hearts</b>. You win when your opponent has <b>no Hearts</b> or <b>no Spuds</b> left, or quits.</p></article>
     <article><h3>🪙 Setting up</h3><p>Both players choose a starting Active Spud. A coin flip decides who goes first, and the first player may attack straight away.</p></article>
     <article><h3>🔁 Your turn</h3><ol><li><b>Switch</b> (optional): once, swap your Active with a living Backup — only <i>before</i> you attack.</li><li><b>Ability</b> (optional): use your Active Spud’s ability if its timing allows.</li><li><b>Attack</b> (optional): once per turn, against the opposing Active Spud.</li><li><b>End turn.</b></li></ol></article>
     <article><h3>💥 Counting damage</h3><p><b>Damage = Power − Defense</b>, but always at least 1. Example: Power 9 against Defense 4 deals 5. Some abilities ignore Defense or reduce damage, even to 0. A Spud at 0 Health is <b>Mashed</b> and goes to the Mashed Pile.</p></article>
@@ -384,7 +390,7 @@ function showScreen(name) {
   if (name === 'setup') showSides();
   if (name === 'collection' && DATA) $('cards').innerHTML = DATA.characters.map(cardPic).join('');
   if (name === 'deck' && DATA) { picks = myDeck() ? [...myDeck()] : []; $('dstatus').textContent = ''; drawDeck(); }
-  if (name === 'learn' && DATA) $('ablist').innerHTML = DATA.characters.map(c => `<article>${cardPic(c)}<div><b>${esc(c.name)}</b> —
+  if (name === 'learn' && DATA) $('ablist').innerHTML = DATA.characters.map(c => `<article><button type="button" class="zoomable" aria-label="Make the ${esc(c.name)} card bigger">${cardPic(c)}</button><div><b>${esc(c.name)}</b> —
     <i>${esc(c.ability.name)}</i><br>${esc(c.ability.displayText || 'Ability text coming soon — this Spud has no ability yet.')}</div></article>`).join('');
   if (name === 'settings') drawSettings();
   if (name === 'adventure' && DATA && !adv) openAdventure();
@@ -1010,6 +1016,31 @@ function advBar() {
   $('advbar').innerHTML = `<span>${adv.champion ? '👑 Champion · ' : ''}Chapter ${adv.k + 1} · Battle ${adv.i + 1}/5${b.boss ? ' · <b>BOSS</b>' : ''}: ${esc(b.name)}</span>
     <span class="goals"><span>⭐ Win</span><span class="${ok(alive >= 2)}">⭐ 2+ Spuds (${alive})</span><span class="${ok(me.hearts >= 6)}">⭐ 6+ Hearts (${me.hearts})</span></span>`;
 }
+
+// Learn to Play: a card lifts off the list and grows to fill the screen; tap (or Escape) to put it back.
+function zoomCard(btn) {
+  const src = btn.firstElementChild, r = src.getBoundingClientRect(), ratio = r.height / r.width;
+  const w = Math.min(innerWidth * 0.9, innerHeight * 0.9 / ratio), h = w * ratio, x = (innerWidth - w) / 2, y = (innerHeight - h) / 2;
+  const back = document.createElement('div'), big = src.cloneNode(true);
+  back.className = 'zoomback'; big.classList.add('zoomed');
+  back.setAttribute('role', 'dialog'); back.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Make the ', '').replace(' bigger', '') + ', tap to close');
+  Object.assign(big.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', fontSize: Math.round(w / 14) + 'px' }); // only matters for Spuds without a printed card
+  back.append(big); document.body.append(back); src.style.visibility = 'hidden';
+  const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
+  const small = `translate(${r.left - x}px, ${r.top - y}px) scale(${r.width / w})`;
+  const frames = [{ transform: small }, { transform: `translate(${w * 0.03}px, -${h * 0.04}px) rotate(-4deg) scale(1.02)`, offset: 0.7 }, { transform: 'none' }];
+  big.animate(frames, { duration: ms, easing: 'ease-out' }); back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms });
+  const close = () => {
+    removeEventListener('keydown', esc_);
+    const now = btn.firstElementChild.getBoundingClientRect(), home = `translate(${now.left - x}px, ${now.top - y}px) scale(${now.width / w})`;
+    big.animate([{ transform: 'none' }, { transform: home }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
+    back.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' })
+      .finished.then(() => { back.remove(); src.style.visibility = ''; btn.focus(); });
+  };
+  const esc_ = e => { if (e.key === 'Escape') close(); };
+  back.onclick = close; addEventListener('keydown', esc_); back.tabIndex = -1; back.focus();
+}
+$('ablist').onclick = e => { const b = e.target.closest('.zoomable'); if (b) zoomCard(b); };
 
 $('board').onclick = e => pick(e.target);
 $('board').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } };
