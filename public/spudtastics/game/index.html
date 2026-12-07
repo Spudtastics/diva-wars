@@ -50,6 +50,9 @@
   .names label { font-weight:800; font-size:13px; display:block; }
   .names input { font:inherit; width:100%; padding:10px; border:2px solid var(--brown); border-radius:10px; margin-top:3px; }
   .names .vs { font-weight:900; font-size:22px; color:var(--mash); }
+  .teampick { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-weight:800; }
+  .teampick button { flex:1; min-height:44px; padding:8px 12px; background:#fff; border:3px solid var(--brown); }
+  .teampick button[aria-pressed=true] { background:var(--gold); border-color:var(--shadow); }
   .cpu-name { padding:11px 10px; border:2px dashed var(--brown); border-radius:10px; margin-top:3px; font-weight:700; }
   #start { width:100%; font-size:20px; min-height:56px; }
   @media (max-width:640px) {
@@ -129,11 +132,17 @@
       <button type="button" data-mode="pvp" aria-pressed="true"><span class="ic">🧑‍🤝‍🧑</span><span><b>Player vs Player</b><span>Two players, one screen</span></span></button>
       <button type="button" data-mode="cpu" aria-pressed="false"><span class="ic">🤖</span><span><b>Player vs Computer</b><span>Battle the computer</span></span></button>
     </div>
+    <div class="teampick" id="teampick" role="group" aria-label="Your team" hidden>
+      <span>You play:</span>
+      <button type="button" data-side="1" aria-pressed="true">🔥 Mash Attack</button>
+      <button type="button" data-side="0" aria-pressed="false">🛡 Spud Defenders</button>
+    </div>
     <div class="names">
-      <div><label for="n0">🔥 Mash Attack</label><input id="n0" value="Player 1" maxlength="20" autocomplete="off"></div>
+      <div><label for="n0">🔥 Mash Attack</label><input id="n0" value="Player 1" maxlength="20" autocomplete="off">
+        <div class="cpu-name" id="cpu-name0" hidden>🤖 Computer</div></div>
       <div class="vs">VS</div>
       <div><label for="n1">🛡 Spud Defenders</label><input id="n1" value="Player 2" maxlength="20" autocomplete="off">
-        <div class="cpu-name" id="cpu-name" hidden>🤖 Computer</div></div>
+        <div class="cpu-name" id="cpu-name1" hidden>🤖 Computer</div></div>
     </div>
     <button class="go" id="start" disabled>Loading Spuds…</button>
   </div>
@@ -164,7 +173,7 @@ const TEAM_COLOR = ['var(--mash)', 'var(--defn)'];
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 
-let DATA, S, mode = null, arena = 0, vsCPU = false, cpuTimer = null;
+let DATA, S, mode = null, arena = 0, vsCPU = false, cpuSide = 1, cpuTimer = null;
 const char = id => DATA.characters.find(c => c.id === id);
 
 // ---- setup ----
@@ -192,8 +201,19 @@ document.querySelector('.modes').onclick = e => {
   const b = e.target.closest('[data-mode]'); if (!b) return;
   vsCPU = b.dataset.mode === 'cpu';
   document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('n1').hidden = vsCPU; $('cpu-name').hidden = !vsCPU;
+  showSides();
 };
+// In vs Computer, data-side is the side the computer takes (the team you did not pick).
+$('teampick').onclick = e => {
+  const b = e.target.closest('[data-side]'); if (!b) return;
+  cpuSide = +b.dataset.side;
+  document.querySelectorAll('[data-side]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  showSides();
+};
+function showSides() {
+  $('teampick').hidden = !vsCPU;
+  [0, 1].forEach(i => { const cpu = vsCPU && cpuSide === i; $('n' + i).hidden = cpu; $('cpu-name' + i).hidden = !cpu; });
+}
 showArena();
 fetch('../data/characters.json').then(r => r.json()).then(d => {
   DATA = d; $('start').disabled = false; showArena();
@@ -213,7 +233,7 @@ menuMusic(); document.addEventListener('pointerdown', menuMusic, { once: true })
 function newMatch() {
   theme.pause(); clearTimeout(cpuTimer);
   const names = [0, 1].map(i => $('n' + i).value.trim() || `Player ${i + 1}`);
-  if (vsCPU) names[1] = 'Computer';
+  if (vsCPU) names[cpuSide] = 'Computer';
   const teams = ['Mash Attack', 'Spud Defenders'].map(name => ({ name, ids: DATA.starterTeams[name] }));
   const first = Math.random() < 0.5 ? 0 : 1; // shortcut: local coin flip; a server must own randomness once networked
   S = Spud.newGame(DATA, teams, names, first);
@@ -276,7 +296,7 @@ function cardHTML(p, i, big) {
 
 function isPickable(p, i) {
   if (S.phase === 'over') return false;
-  const me = controller(); if (p !== me || (vsCPU && me === 1)) return false;
+  const me = controller(); if (p !== me || (vsCPU && me === cpuSide)) return false;
   if (S.phase === 'setup') return legal(p, { type: 'SELECT_ACTIVE', slot: i });
   if (S.pending || S.drawOffer !== null) return false;
   if (mode) return legal(p, { type: 'ABILITY', target: i });
@@ -318,11 +338,11 @@ function render() {
     btn('Main menu', 'alt', () => { $('board').style.display = 'none'; $('setup').style.display = 'block'; document.body.style.backgroundImage = ''; theme.currentTime = 0; menuMusic(); });
     closePrompt(); return;
   }
-  if (vsCPU && me === 1) {
+  if (vsCPU && me === cpuSide) {
     $('banner').textContent = `🤖 ${pl.name} is thinking…`;
     closePrompt();
     clearTimeout(cpuTimer);
-    cpuTimer = setTimeout(() => send(1, Spud.chooseAction(S, 1)), 900);
+    cpuTimer = setTimeout(() => send(cpuSide, Spud.chooseAction(S, cpuSide)), 900);
     return;
   }
   if (S.phase === 'setup') {
