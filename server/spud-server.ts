@@ -30,7 +30,7 @@ function loadEngine(): SpudEngine {
   return sandbox.Spud;
 }
 
-interface Player { name: string; token: string; socket: WebSocket | null; forfeitTimer?: ReturnType<typeof setTimeout> }
+interface Player { name: string; deck: string[] | null; token: string; socket: WebSocket | null; forfeitTimer?: ReturnType<typeof setTimeout> }
 interface Room {
   code: string;
   arena: number;
@@ -65,6 +65,11 @@ export function attachSpudServer(http: Server, opts: SpudServerOptions = {}) {
   const Spud = loadEngine();
   const data = JSON.parse(readFileSync(new URL('data/characters.json', GAME_DIR), 'utf8'));
   const TEAMS = ['Mash Attack', 'Spud Defenders'].map((name) => ({ name, ids: data.starterTeams[name] as string[] }));
+  const IDS = new Set<string>(data.characters.map((c: { id: string }) => c.id));
+  /** A custom deck: exactly 4 different known Spuds, else null (play the starter team). */
+  const cleanDeck = (raw: unknown): string[] | null =>
+    Array.isArray(raw) && raw.length === 4 && raw.every((id) => typeof id === 'string' && IDS.has(id)) && new Set(raw).size === 4
+      ? [...raw] : null;
   const rooms = new Map<string, Room>();
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4 * 1024 });
 
@@ -98,7 +103,8 @@ export function attachSpudServer(http: Server, opts: SpudServerOptions = {}) {
   }
 
   function startGame(r: Room) {
-    r.state = Spud.newGame(data, TEAMS, r.seats.map((p) => p!.name), randomInt(2) as Seat); // server coin flip
+    const teams = TEAMS.map((t, i) => ({ name: t.name, ids: r.seats[i]!.deck ?? t.ids }));
+    r.state = Spud.newGame(data, teams, r.seats.map((p) => p!.name), randomInt(2) as Seat); // server coin flip
     r.rev = 0;
     r.rematch.clear();
     broadcastRoom(r); // room first, so clients know the arena before the board opens
@@ -181,7 +187,7 @@ export function attachSpudServer(http: Server, opts: SpudServerOptions = {}) {
           const team: Seat = msg.team === 1 ? 1 : 0;
           const arena = Number.isInteger(msg.arena) && (msg.arena as number) >= 0 && (msg.arena as number) < ARENAS ? (msg.arena as number) : 0;
           const r: Room = { code: newCode(), arena, seats: [null, null], state: null, rev: 0, rematch: new Set() };
-          r.seats[team] = { name: cleanName(msg.name), token: randomUUID(), socket: null };
+          r.seats[team] = { name: cleanName(msg.name), deck: cleanDeck(msg.deck), token: randomUUID(), socket: null };
           rooms.set(r.code, r);
           bind(r, team);
           return broadcastRoom(r);
@@ -195,7 +201,7 @@ export function attachSpudServer(http: Server, opts: SpudServerOptions = {}) {
           const other = r.seats[1 - free]!;
           let name = cleanName(msg.name);
           if (name === other.name) name = `${name.slice(0, 16)} (2)`;
-          r.seats[free] = { name, token: randomUUID(), socket: null };
+          r.seats[free] = { name, deck: cleanDeck(msg.deck), token: randomUUID(), socket: null };
           bind(r, free as Seat);
           return startGame(r);
         }

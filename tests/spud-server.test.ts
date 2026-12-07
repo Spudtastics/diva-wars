@@ -139,6 +139,20 @@ describe('Spudtastics online rooms', () => {
     a.close(); b.close();
   });
 
+  it('uses a valid custom deck and ignores a bad one', async () => {
+    const a = new Client(), b = new Client();
+    await Promise.all([a.open(), b.open()]);
+    const joined = a.next('joined');
+    a.send({ t: 'create', name: 'Ann', team: 1, arena: 0, deck: ['SP01-024', 'SP01-023', 'SP01-022', 'SP01-021'] });
+    const { code } = await joined;
+    const st = b.next('state');
+    b.send({ t: 'join', code, name: 'Ben', deck: ['SP01-001', 'SP01-001', 'SP01-002', 'NOPE'] });
+    const { state } = await st;
+    expect(state.players[1].spuds.map((s: any) => s.id)).toEqual(['SP01-024', 'SP01-023', 'SP01-022', 'SP01-021']);
+    expect(state.players[0].spuds.map((s: any) => s.id)).toEqual(['SP01-001', 'SP01-003', 'SP01-012', 'SP01-016']);
+    a.close(); b.close();
+  });
+
   it('refuses unknown and full rooms', async () => {
     const { a, b, code } = await pair();
     const c = new Client();

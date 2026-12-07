@@ -12,6 +12,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - Spudtastics: **online play with room codes**. One player creates a room and shares the 6-letter code or invite link; the other joins. The server (`server/spud-server.ts`, WebSocket `/ws/spudtastics`) runs the same rules file, flips the coin and checks every move. Reconnecting within 60 seconds resumes the match; staying away concedes. Rematches need both players.
 - Spudtastics: painted home menu artwork with tappable tiles ( Spud Showdown, My Collection with all 22 cards; Adventure, Deck Builder, Learn to Play and Settings marked coming soon).
 - Spudtastics: the whole arena mat now fits on screen, including a side-by-side layout for phones held sideways.
+- Spudtastics: all 24 Spuds now use the names, stats and abilities printed on the cards, and every ability works (Mashed Knight's card has no ability text yet).
+- Spudtastics: **Deck Builder**. Pick 4 different Spuds, save them on this device, and choose "My Deck" in Spud Showdown, including online rooms (the server checks the deck).
+- Spudtastics: **Learn to Play** with the rules, a practice button and every Spud's ability.
+- Spudtastics: **Settings** for menu music, volume and computer speed.
 
 ## [0.3.0] — 2026-12-05
 
